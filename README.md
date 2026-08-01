@@ -2,6 +2,9 @@
 
 A Svelte 5 + SvelteKit + Tailwind CSS 4 design-system site and reusable component package built from every specimen in `docs/source-materials`.
 
+- Live site: https://kdmasterlol.github.io/design-component-library/
+- Repository: https://github.com/KDmasterLOL/design-component-library
+
 ## What the site contains
 
 - All 12 supplied HTML source libraries
@@ -26,6 +29,16 @@ The atlas loads one source library at a time and renders 12 preview frames per p
 - Lucide Svelte
 - `clsx` and `tailwind-merge`
 - `@sveltejs/package` for the reusable `src/lib` package
+
+## GitHub Pages deployment
+
+Pushes to `main` run `.github/workflows/deploy-pages.yml`, which validates the project, builds it with the `/design-component-library` base path, and deploys the static `build/` output to GitHub Pages.
+
+Local Pages-compatible build:
+
+```fish
+just pages-build
+```
 
 ## Run
 
