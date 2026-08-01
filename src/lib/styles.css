@@ -1,0 +1,359 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@source './components';
+@source '../routes';
+
+@theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  --color-brand-50: #ecfeff;
+  --color-brand-100: #cffafe;
+  --color-brand-200: #a5f3fc;
+  --color-brand-300: #67e8f9;
+  --color-brand-400: #22d3ee;
+  --color-brand-500: #06b6d4;
+  --color-brand-600: #0891b2;
+  --color-brand-700: #0e7490;
+  --color-brand-800: #155e75;
+  --color-brand-900: #164e63;
+
+  --color-ink-50: #f8fafc;
+  --color-ink-100: #f1f5f9;
+  --color-ink-200: #e2e8f0;
+  --color-ink-300: #cbd5e1;
+  --color-ink-400: #94a3b8;
+  --color-ink-500: #64748b;
+  --color-ink-600: #475569;
+  --color-ink-700: #334155;
+  --color-ink-800: #1e293b;
+  --color-ink-900: #0f172a;
+  --color-ink-950: #07111f;
+
+  --color-punch-yellow: #ffef5c;
+  --color-punch-pink: #ff8db3;
+  --color-punch-blue: #8be9ff;
+  --color-punch-lime: #b8ff70;
+  --color-punch-violet: #cbb8ff;
+  --color-paper: #f8f3e7;
+
+  --radius-control: 0.625rem;
+  --radius-panel: 0.875rem;
+  --shadow-panel: 0 1px 2px rgb(15 23 42 / 0.06), 0 14px 36px rgb(15 23 42 / 0.08);
+  --shadow-float: 0 20px 55px rgb(15 23 42 / 0.18);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --site-font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-paper);
+  }
+
+  body {
+    min-width: 320px;
+    margin: 0;
+    background-color: var(--color-paper);
+    background-image:
+      linear-gradient(rgb(7 17 31 / 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(7 17 31 / 0.055) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--color-ink-900);
+    font-family: var(--site-font-family, var(--font-sans));
+  }
+
+  ::selection {
+    background: var(--color-brand-200);
+    color: var(--color-ink-950);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink-950);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-punch-yellow);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .library-panel {
+    border: 1px solid rgb(203 213 225 / 0.8);
+    border-radius: var(--radius-panel);
+    background: rgb(255 255 255 / 0.86);
+    box-shadow: var(--shadow-panel);
+    backdrop-filter: blur(14px);
+  }
+
+  .library-grid {
+    background-image:
+      linear-gradient(rgb(8 145 178 / 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(8 145 178 / 0.055) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+/* Site appearance ------------------------------------------------------- */
+html[data-site-theme='dark'] {
+  color-scheme: dark;
+  background: #090f1a;
+}
+
+html[data-site-theme='dark'] body {
+  background-color: #090f1a;
+  background-image:
+    linear-gradient(rgb(139 233 255 / 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(139 233 255 / 0.055) 1px, transparent 1px);
+  color: #edf4ff;
+}
+
+html[data-site-theme='dark'] .site-theme-root {
+  background: #090f1a !important;
+  color: #edf4ff !important;
+}
+
+html[data-site-theme='dark'] .site-header {
+  border-color: #dbe8f6 !important;
+  background: #101827 !important;
+  color: #edf4ff !important;
+}
+
+html[data-site-theme='dark'] .site-theme-toggle,
+html[data-site-theme='dark'] .site-font-control {
+  border-color: #dbe8f6 !important;
+  background: #172235 !important;
+  color: #edf4ff !important;
+  box-shadow: 3px 3px 0 #8be9ff !important;
+}
+
+html[data-site-theme='dark'] .site-hero {
+  border-color: #dbe8f6 !important;
+  background: #28204b !important;
+  box-shadow: 10px 10px 0 #8be9ff !important;
+}
+
+html[data-site-theme='dark'] .atlas-intro {
+  border-color: #dbe8f6 !important;
+  background: #153b49 !important;
+  box-shadow: 8px 8px 0 #8be9ff !important;
+}
+
+html[data-site-theme='dark'] :is(.atlas-control-panel,.specimen-card) {
+  border-color: #dbe8f6 !important;
+  background: #101827 !important;
+  color: #edf4ff !important;
+  box-shadow: 7px 7px 0 #5f718d !important;
+}
+
+html[data-site-theme='dark'] .atlas-library-button:not([aria-current='true']) {
+  border-color: #dbe8f6 !important;
+  background: #141e2f !important;
+  color: #edf4ff !important;
+  box-shadow: 5px 5px 0 #5f718d !important;
+}
+
+html[data-site-theme='dark'] .atlas-library-button[aria-current='true'] {
+  color: #07111f !important;
+}
+
+/* Compact per-card variant selector ------------------------------------- */
+.specimen-variant-panel {
+  container-name: variant-panel;
+  container-type: inline-size;
+}
+
+.specimen-variant-panel > summary::-webkit-details-marker {
+  display: none;
+}
+
+.specimen-variant-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-height: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-0.35rem);
+  transition:
+    max-height 180ms ease,
+    padding-bottom 180ms ease,
+    opacity 120ms ease,
+    transform 180ms ease;
+}
+
+.specimen-variant-panel:hover .specimen-variant-grid {
+  max-height: 20rem;
+  padding-bottom: 0.75rem;
+  overflow-y: auto;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition-delay: 420ms, 420ms, 320ms, 420ms;
+}
+
+.specimen-variant-panel:is(:focus-within, [open]) .specimen-variant-grid {
+  max-height: 20rem;
+  padding-bottom: 0.75rem;
+  overflow-y: auto;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition-delay: 0ms;
+}
+
+@container variant-panel (min-width: 34rem) {
+  .specimen-variant-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container variant-panel (min-width: 46rem) {
+  .specimen-variant-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+html[data-site-theme='dark'] .specimen-variant-panel {
+  border-color: #aebbd0 !important;
+  background: #241f3e !important;
+  box-shadow: 4px 4px 0 #715fa8 !important;
+}
+
+html[data-site-theme='dark'] .specimen-font-panel {
+  border-color: #aebbd0 !important;
+  background: #182641 !important;
+  box-shadow: 4px 4px 0 #477ca8 !important;
+}
+
+html[data-site-theme='dark'] .specimen-mode-panel {
+  border-color: #aebbd0 !important;
+  background: #302918 !important;
+  box-shadow: 4px 4px 0 #9b7c2d !important;
+}
+
+html[data-site-theme='dark'] .specimen-availability-panel {
+  border-color: #aebbd0 !important;
+  background: #152d35 !important;
+  box-shadow: 4px 4px 0 #34798a !important;
+}
+
+html[data-site-theme='dark'] .site-theme-root .bg-white {
+  background-color: #141e2f !important;
+  color: #edf4ff !important;
+}
+
+html[data-site-theme='dark'] .site-theme-root :is(.bg-ink-50,.bg-ink-100) {
+  background-color: #111a2a !important;
+}
+
+html[data-site-theme='dark'] .site-theme-root :is(.text-ink-950,.text-ink-900,.text-ink-800,.text-ink-700) {
+  color: #edf4ff !important;
+}
+
+html[data-site-theme='dark'] .site-theme-root :is(.text-ink-600,.text-ink-500,.text-ink-400) {
+  color: #a8b5c7 !important;
+}
+
+html[data-site-theme='dark'] .site-theme-root :is(.border-ink-950,.border-ink-900,.border-ink-400) {
+  border-color: #dbe8f6 !important;
+}
+
+html[data-site-theme='dark'] .site-theme-root input,
+html[data-site-theme='dark'] .site-theme-root select,
+html[data-site-theme='dark'] .site-theme-root textarea {
+  border-color: #91a0b7 !important;
+  background: #0f1928 !important;
+  color: #edf4ff !important;
+}
+
+html[data-site-theme='dark'] .site-theme-root .site-font-control select {
+  background: transparent !important;
+  color: #edf4ff !important;
+}
+
+html[data-site-theme='dark'] .site-theme-root .site-font-control option {
+  background: #101827;
+  color: #edf4ff;
+}
+
+html[data-site-theme='dark'] .site-theme-root input::placeholder,
+html[data-site-theme='dark'] .site-theme-root textarea::placeholder {
+  color: #7f8da2 !important;
+}
+
+html[data-site-theme='dark'] .site-theme-root :is(a,button,span)[class*='bg-[#ffef5c]'],
+html[data-site-theme='dark'] .site-theme-root :is(a,button,span)[class*='bg-[#ff8db3]'],
+html[data-site-theme='dark'] .site-theme-root :is(a,button,span)[class*='bg-[#8be9ff]'],
+html[data-site-theme='dark'] .site-theme-root :is(a,button,span)[class*='bg-[#b8ff70]'],
+html[data-site-theme='dark'] .site-theme-root :is(a,button,span)[class*='bg-[#cbb8ff]'],
+html[data-site-theme='dark'] .site-theme-root :is(a,button,span)[class*='bg-[#ffb86c]'],
+html[data-site-theme='dark'] .site-theme-root :is(a,button,span)[class*='bg-[#ffcf70]'],
+html[data-site-theme='dark'] .site-theme-root .dark-ink-on-accent,
+html[data-site-theme='dark'] .site-theme-root .dark-ink-on-accent :is(.text-ink-950,.text-ink-900,.text-ink-800,.text-ink-700,.text-ink-600,.text-ink-500) {
+  color: #07111f !important;
+}
+
+html[data-site-theme='dark'] .site-theme-root .atlas-switch-track.bg-white,
+html[data-site-theme='dark'] .site-theme-root .atlas-switch-thumb {
+  background: #fff !important;
+}
+
+html[data-site-theme='dark'] .site-theme-root .source-panel {
+  background: #050914 !important;
+  color: #f5f8ff !important;
+  border-color: #dbe8f6 !important;
+}
+
+html[data-site-theme='dark'] .site-theme-root .source-tab[data-active='true'],
+html[data-site-theme='dark'] .site-theme-root .source-copy {
+  background: #f5f8ff !important;
+  color: #07111f !important;
+  border-color: #f5f8ff !important;
+}
+
+html[data-site-theme='dark'] .site-theme-root .source-tab:not([data-active='true']) {
+  background: transparent !important;
+  color: #f5f8ff !important;
+}
+
+html[data-site-theme='dark'] .site-theme-root :is(.site-hero,.atlas-intro) :is(h1,h2,h3,p,span,a) {
+  text-shadow: none;
+}
+
+html[data-site-theme='dark'] .site-theme-root .site-hero > div:first-child,
+html[data-site-theme='dark'] .site-theme-root .atlas-intro > div > div:first-child {
+  color: #f5f8ff !important;
+}
+
+html[data-site-theme='dark'] .site-footer {
+  border-color: #dbe8f6 !important;
+  background: #050914 !important;
+}
+
+html[data-site-theme='dark'] ::selection {
+  background: #8be9ff;
+  color: #07111f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

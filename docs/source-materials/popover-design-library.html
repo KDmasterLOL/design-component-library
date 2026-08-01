@@ -1,0 +1,1566 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="A standalone library of accessible popover designs, patterns, themes, and positioning behaviors.">
+  <title>Popover Design Library</title>
+  <style>
+    @layer reset, tokens, base, layout, components, popovers, utilities;
+
+    @layer reset {
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body, h1, h2, h3, p, ul, ol, figure { margin: 0; }
+      button, input, select, textarea { font: inherit; }
+      button { color: inherit; }
+      img, svg { display: block; max-width: 100%; }
+      a { color: inherit; }
+      [hidden] { display: none !important; }
+    }
+
+    @layer tokens {
+      :root {
+        --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        --page-bg: #07080c;
+        --page-bg-2: #10131c;
+        --surface: rgba(18, 21, 31, 0.82);
+        --surface-solid: #12151f;
+        --surface-raised: #181c28;
+        --text: #f7f8fc;
+        --text-muted: #9da6b8;
+        --text-subtle: #6f788b;
+        --border: rgba(255, 255, 255, 0.1);
+        --border-strong: rgba(255, 255, 255, 0.18);
+        --accent: #7c6cff;
+        --accent-2: #45d5ff;
+        --accent-soft: rgba(124, 108, 255, 0.14);
+        --success: #54d890;
+        --warning: #f8c45c;
+        --danger: #ff6b7a;
+        --shadow-sm: 0 6px 18px rgba(0,0,0,.18);
+        --shadow-md: 0 18px 50px rgba(0,0,0,.32);
+        --shadow-lg: 0 30px 90px rgba(0,0,0,.48);
+        --radius-xs: 6px;
+        --radius-sm: 10px;
+        --radius-md: 16px;
+        --radius-lg: 24px;
+        --radius-xl: 32px;
+        --space-1: 4px;
+        --space-2: 8px;
+        --space-3: 12px;
+        --space-4: 16px;
+        --space-5: 20px;
+        --space-6: 24px;
+        --space-8: 32px;
+        --space-10: 40px;
+        --space-12: 48px;
+        --content-width: 1440px;
+        --control-h: 38px;
+        --duration-fast: 120ms;
+        --duration: 190ms;
+        --ease-out: cubic-bezier(.2,.8,.2,1);
+      }
+
+      html[data-theme="light"] {
+        --page-bg: #f5f6fa;
+        --page-bg-2: #e9edf5;
+        --surface: rgba(255, 255, 255, 0.82);
+        --surface-solid: #ffffff;
+        --surface-raised: #f7f8fb;
+        --text: #171a22;
+        --text-muted: #596274;
+        --text-subtle: #7b8495;
+        --border: rgba(17, 24, 39, 0.1);
+        --border-strong: rgba(17, 24, 39, 0.18);
+        --accent-soft: rgba(105, 87, 255, 0.1);
+        --shadow-sm: 0 6px 18px rgba(30, 40, 70, .08);
+        --shadow-md: 0 18px 50px rgba(30, 40, 70, .14);
+        --shadow-lg: 0 30px 90px rgba(30, 40, 70, .2);
+      }
+
+      html[data-density="compact"] {
+        --control-h: 32px;
+        --space-3: 10px;
+        --space-4: 13px;
+        --space-5: 16px;
+        --space-6: 20px;
+      }
+
+      html[data-motion="reduced"] {
+        --duration-fast: 0ms;
+        --duration: 0ms;
+      }
+    }
+
+    @layer base {
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        font-family: var(--font-sans);
+        color: var(--text);
+        background:
+          radial-gradient(circle at 15% 0%, rgba(124,108,255,.17), transparent 30%),
+          radial-gradient(circle at 85% 10%, rgba(69,213,255,.11), transparent 28%),
+          linear-gradient(180deg, var(--page-bg-2), var(--page-bg));
+        line-height: 1.5;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: .25;
+        background-image:
+          linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+        background-size: 32px 32px;
+        mask-image: linear-gradient(to bottom, black, transparent 68%);
+      }
+
+      button, input, select {
+        border: 0;
+      }
+
+      button, [role="button"] { cursor: pointer; }
+
+      :focus-visible {
+        outline: 3px solid color-mix(in srgb, var(--accent), white 22%);
+        outline-offset: 3px;
+      }
+
+      ::selection { background: var(--accent); color: white; }
+    }
+
+    @layer layout {
+      .shell { width: min(calc(100% - 32px), var(--content-width)); margin-inline: auto; }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid var(--border);
+        background: color-mix(in srgb, var(--page-bg) 74%, transparent);
+        backdrop-filter: blur(18px) saturate(150%);
+      }
+
+      .topbar__inner {
+        min-height: 64px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .brand { display: flex; align-items: center; gap: 10px; min-width: max-content; }
+      .brand__mark {
+        width: 34px; height: 34px; display: grid; place-items: center;
+        border-radius: 11px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        box-shadow: 0 10px 30px rgba(124,108,255,.32);
+      }
+      .brand__mark svg { width: 19px; }
+      .brand__title { font-weight: 740; letter-spacing: -.02em; }
+      .brand__meta { color: var(--text-subtle); font-size: 12px; }
+
+      .topbar__tools { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+
+      .hero {
+        padding: clamp(64px, 8vw, 116px) 0 52px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr);
+        gap: 48px;
+        align-items: center;
+      }
+
+      .hero__eyebrow { color: var(--accent-2); font-size: 13px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+      .hero h1 { margin-top: 12px; max-width: 880px; font-size: clamp(44px, 7vw, 92px); line-height: .96; letter-spacing: -.065em; }
+      .hero__lead { max-width: 750px; margin-top: 24px; color: var(--text-muted); font-size: clamp(17px, 2vw, 22px); }
+      .hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+
+      .hero__panel {
+        position: relative;
+        min-height: 360px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        background: linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.025));
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+      }
+      .hero__panel::before {
+        content: ""; position: absolute; inset: 0;
+        background: radial-gradient(circle at 60% 30%, rgba(124,108,255,.34), transparent 38%);
+      }
+      .orbit { position: absolute; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; }
+      .orbit:nth-child(1) { width: 320px; height: 320px; top: 20px; left: 34px; }
+      .orbit:nth-child(2) { width: 220px; height: 220px; top: 70px; left: 84px; }
+      .orbit:nth-child(3) { width: 120px; height: 120px; top: 120px; left: 134px; }
+      .hero-trigger { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+
+      main { padding-bottom: 90px; }
+      .section { padding: 46px 0; }
+      .section__header { display: flex; gap: 24px; align-items: end; justify-content: space-between; margin-bottom: 22px; }
+      .section__header h2 { font-size: clamp(28px, 4vw, 48px); line-height: 1.05; letter-spacing: -.04em; }
+      .section__header p { color: var(--text-muted); max-width: 680px; }
+
+      .filters { display: grid; grid-template-columns: minmax(200px, 1fr) auto auto; gap: 10px; margin-bottom: 24px; }
+      .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+      .lab {
+        display: grid;
+        grid-template-columns: minmax(260px, .65fr) minmax(420px, 1.35fr);
+        gap: 18px;
+      }
+      .lab__controls, .lab__stage, .reference-card {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        backdrop-filter: blur(16px);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+      }
+      .lab__controls { padding: 22px; }
+      .lab__stage { min-height: 430px; display: grid; place-items: center; position: relative; overflow: hidden; }
+      .lab__stage::before {
+        content: ""; position: absolute; inset: 0;
+        background-image: radial-gradient(circle, var(--border-strong) 1px, transparent 1px);
+        background-size: 24px 24px;
+        mask-image: radial-gradient(circle at center, black, transparent 74%);
+      }
+      .lab__target { position: relative; z-index: 1; }
+      .control-group + .control-group { margin-top: 20px; }
+      .control-group__label { display: block; margin-bottom: 9px; font-size: 12px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--text-subtle); }
+      .segmented { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+
+      .principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .reference-card { padding: 22px; }
+      .reference-card h3 { font-size: 17px; margin-bottom: 8px; }
+      .reference-card p { color: var(--text-muted); font-size: 14px; }
+      .reference-card code { font-family: var(--font-mono); color: var(--accent-2); }
+
+      footer { border-top: 1px solid var(--border); padding: 34px 0 60px; color: var(--text-muted); }
+      .sources { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-size: 13px; }
+      .sources a:hover { color: var(--text); }
+
+      @media (max-width: 1180px) {
+        .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .principles { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 900px) {
+        .hero { grid-template-columns: 1fr; }
+        .hero__panel { min-height: 310px; }
+        .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .lab { grid-template-columns: 1fr; }
+        .topbar__inner { flex-wrap: wrap; padding-block: 10px; }
+        .topbar__tools { width: 100%; margin-left: 0; }
+      }
+      @media (max-width: 620px) {
+        .shell { width: min(calc(100% - 20px), var(--content-width)); }
+        .gallery, .principles { grid-template-columns: 1fr; }
+        .filters { grid-template-columns: 1fr; }
+        .hero { padding-top: 48px; }
+        .hero h1 { font-size: 48px; }
+        .section__header { align-items: start; flex-direction: column; }
+        .topbar__tools { overflow-x: auto; padding-bottom: 2px; }
+      }
+    }
+
+    @layer components {
+      .btn {
+        min-height: var(--control-h);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 14px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        background: color-mix(in srgb, var(--surface-solid) 86%, transparent);
+        box-shadow: 0 1px 0 rgba(255,255,255,.05) inset;
+        font-size: 13px;
+        font-weight: 700;
+        transition: transform var(--duration-fast), border-color var(--duration-fast), background var(--duration-fast);
+      }
+      .btn:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); background: var(--surface-raised); }
+      .btn:active { transform: translateY(1px); }
+      .btn--primary { background: linear-gradient(135deg, var(--accent), #6250e9); color: white; border-color: transparent; }
+      .btn--ghost { background: transparent; }
+      .btn--danger { color: #fff; background: #d83b4d; border-color: transparent; }
+      .btn--icon { width: var(--control-h); padding: 0; }
+      .btn svg { width: 16px; height: 16px; }
+      .btn[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-soft); }
+
+      .field, .select {
+        width: 100%; min-height: var(--control-h); padding: 0 12px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--surface-solid);
+        color: var(--text);
+      }
+      .field::placeholder { color: var(--text-subtle); }
+
+      .search { position: relative; }
+      .search svg { position: absolute; left: 12px; top: 50%; translate: 0 -50%; width: 17px; color: var(--text-subtle); pointer-events: none; }
+      .search .field { padding-left: 38px; }
+
+      .badge {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 4px 8px; border: 1px solid var(--border);
+        border-radius: 999px; color: var(--text-muted); font-size: 11px; font-weight: 720;
+        background: color-mix(in srgb, var(--surface-solid) 75%, transparent);
+      }
+      .badge__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); }
+
+      .showcase-card {
+        min-width: 0;
+        min-height: 230px;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        padding: 16px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: linear-gradient(145deg, color-mix(in srgb, var(--surface) 93%, white 2%), color-mix(in srgb, var(--surface) 95%, transparent));
+        box-shadow: var(--shadow-sm);
+        overflow: clip;
+        transition: transform var(--duration), border-color var(--duration), box-shadow var(--duration);
+      }
+      .showcase-card::before {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--card-accent, var(--accent)) 16%, transparent), transparent 38%);
+      }
+      .showcase-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--card-accent, var(--accent)) 40%, var(--border)); box-shadow: var(--shadow-md); }
+      .showcase-card__top { position: relative; display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+      .showcase-card__index { font-family: var(--font-mono); font-size: 11px; color: var(--text-subtle); }
+      .showcase-card h3 { position: relative; margin-top: 22px; font-size: 19px; letter-spacing: -.025em; }
+      .showcase-card p { position: relative; margin-top: 7px; color: var(--text-muted); font-size: 13px; }
+      .showcase-card__demo { position: relative; margin-top: auto; padding-top: 22px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .showcase-card[data-hidden="true"] { display: none; }
+
+      .mini-icon { width: 18px; height: 18px; }
+      .avatar { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; font-weight: 800; color: white; background: linear-gradient(135deg, #7c6cff, #45d5ff); }
+      .avatar--small { width: 28px; height: 28px; font-size: 11px; }
+      .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 3px var(--surface-solid); }
+
+      .kbd { padding: 2px 6px; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 5px; background: var(--surface-raised); font: 11px var(--font-mono); color: var(--text-muted); }
+      .separator { height: 1px; background: currentColor; opacity: .1; margin: 8px 0; }
+      .muted { color: var(--text-muted); }
+      .mono { font-family: var(--font-mono); }
+      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+      .toast {
+        position: fixed; left: 50%; bottom: 24px; z-index: 1000; translate: -50% 16px;
+        padding: 10px 14px; border: 1px solid var(--border-strong); border-radius: 10px;
+        background: var(--surface-solid); box-shadow: var(--shadow-md); opacity: 0; pointer-events: none;
+        transition: opacity var(--duration), translate var(--duration);
+      }
+      .toast[data-show="true"] { opacity: 1; translate: -50% 0; }
+    }
+
+    @layer popovers {
+      [popover] { color: inherit; }
+
+      .popover {
+        position: fixed;
+        inset: auto;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        border: 0;
+        background: transparent;
+        opacity: 0;
+        transform: translateY(4px) scale(.98);
+        transform-origin: var(--origin-x, 50%) var(--origin-y, 0%);
+        transition:
+          opacity var(--duration) var(--ease-out),
+          transform var(--duration) var(--ease-out),
+          display var(--duration) allow-discrete,
+          overlay var(--duration) allow-discrete;
+      }
+      .popover:popover-open { opacity: 1; transform: translateY(0) scale(1); }
+      @starting-style { .popover:popover-open { opacity: 0; transform: translateY(4px) scale(.98); } }
+      .popover[data-side="top"] { transform-origin: var(--origin-x, 50%) 100%; }
+      .popover[data-side="bottom"] { transform-origin: var(--origin-x, 50%) 0%; }
+      .popover[data-side="left"] { transform-origin: 100% var(--origin-y, 50%); }
+      .popover[data-side="right"] { transform-origin: 0% var(--origin-y, 50%); }
+
+      .popover__surface {
+        position: relative;
+        width: min(var(--popover-width, 320px), calc(100vw - 24px));
+        max-height: min(var(--popover-max-height, 560px), calc(100vh - 24px));
+        overflow: auto;
+        border: 1px solid var(--pop-border, var(--border-strong));
+        border-radius: var(--pop-radius, var(--radius-md));
+        background: var(--pop-bg, var(--surface-solid));
+        color: var(--pop-text, var(--text));
+        box-shadow: var(--pop-shadow, var(--shadow-lg));
+      }
+
+      .popover__arrow {
+        --arrow-size: 10px;
+        position: absolute;
+        width: var(--arrow-size); height: var(--arrow-size);
+        rotate: 45deg;
+        background: var(--pop-bg, var(--surface-solid));
+        border: solid var(--pop-border, var(--border-strong));
+        z-index: -1;
+      }
+      .popover[data-side="bottom"] .popover__arrow { top: calc(var(--arrow-size) / -2); left: var(--arrow-x, 50%); translate: -50% 0; border-width: 1px 0 0 1px; }
+      .popover[data-side="top"] .popover__arrow { bottom: calc(var(--arrow-size) / -2); left: var(--arrow-x, 50%); translate: -50% 0; border-width: 0 1px 1px 0; }
+      .popover[data-side="right"] .popover__arrow { left: calc(var(--arrow-size) / -2); top: var(--arrow-y, 50%); translate: 0 -50%; border-width: 0 0 1px 1px; }
+      .popover[data-side="left"] .popover__arrow { right: calc(var(--arrow-size) / -2); top: var(--arrow-y, 50%); translate: 0 -50%; border-width: 1px 1px 0 0; }
+
+      .pop-pad { padding: 16px; }
+      .pop-title { font-size: 15px; font-weight: 800; letter-spacing: -.015em; }
+      .pop-description { margin-top: 5px; color: var(--pop-muted, var(--text-muted)); font-size: 13px; }
+      .pop-header { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+      .pop-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+      .menu { padding: 6px; }
+      .menu__label { padding: 8px 10px 5px; font-size: 11px; font-weight: 800; color: var(--pop-muted, var(--text-subtle)); text-transform: uppercase; letter-spacing: .08em; }
+      .menu__item {
+        width: 100%; min-height: 36px; display: flex; align-items: center; gap: 10px;
+        padding: 7px 9px; border-radius: 8px; background: transparent; text-align: left;
+        color: var(--pop-text, inherit); font-size: 13px;
+      }
+      .menu__item:hover, .menu__item:focus-visible, .menu__item[data-active="true"] { background: var(--pop-hover, rgba(255,255,255,.08)); outline: none; }
+      .menu__item svg { width: 16px; height: 16px; opacity: .8; }
+      .menu__item .menu__end { margin-left: auto; color: var(--pop-muted, var(--text-subtle)); }
+      .menu__item--danger { color: var(--pop-danger, var(--danger)); }
+      .menu__separator { height: 1px; margin: 5px 7px; background: var(--pop-border, var(--border)); }
+
+      .tooltip-popover { --popover-width: max-content; pointer-events: none; }
+      .tooltip-popover .popover__surface { padding: 7px 9px; border-radius: 7px; font-size: 12px; font-weight: 700; }
+
+      /* 01 — Minimal */
+      .theme-minimal { --pop-bg: #fff; --pop-text: #17191f; --pop-muted: #687080; --pop-border: #e3e6eb; --pop-shadow: 0 12px 36px rgba(16,24,40,.16); --pop-radius: 12px; }
+      .minimal-metric { display: flex; align-items: baseline; gap: 8px; margin-top: 14px; }
+      .minimal-metric strong { font-size: 26px; letter-spacing: -.04em; }
+      .minimal-metric span { color: #168a50; font-size: 12px; font-weight: 750; }
+
+      /* 02 — Material */
+      .theme-material { --pop-bg: #fef7ff; --pop-text: #1d1b20; --pop-muted: #49454f; --pop-border: transparent; --pop-hover: #e8def8; --pop-shadow: 0 3px 8px rgba(0,0,0,.20), 0 8px 24px rgba(0,0,0,.12); --pop-radius: 16px; --popover-width: 280px; }
+      .theme-material .menu__item { border-radius: 12px; min-height: 44px; }
+      .theme-material .menu__item svg { color: #6750a4; }
+
+      /* 03 — Fluent */
+      .theme-fluent { --pop-bg: rgba(255,255,255,.96); --pop-text: #242424; --pop-muted: #616161; --pop-border: #d1d1d1; --pop-hover: #f0f0f0; --pop-shadow: 0 8px 24px rgba(0,0,0,.14), 0 2px 8px rgba(0,0,0,.08); --pop-radius: 8px; --popover-width: 340px; }
+      .fluent-profile { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
+      .fluent-profile .avatar { border-radius: 8px; width: 44px; height: 44px; }
+      .fluent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+      .fluent-actions button { min-height: 34px; border-radius: 4px; background: #f5f5f5; color: #242424; border: 1px solid #d1d1d1; }
+
+      /* 04 — Glass */
+      .theme-glass { --pop-bg: rgba(24,28,40,.68); --pop-text: #fff; --pop-muted: rgba(255,255,255,.7); --pop-border: rgba(255,255,255,.2); --pop-shadow: 0 24px 80px rgba(0,0,0,.48), inset 0 1px rgba(255,255,255,.16); --pop-radius: 22px; --popover-width: 360px; }
+      .theme-glass .popover__surface { backdrop-filter: blur(28px) saturate(180%); }
+      .glass-preview { min-height: 180px; display: flex; flex-direction: column; justify-content: end; padding: 18px; background: radial-gradient(circle at 70% 10%, rgba(99,220,255,.38), transparent 44%), linear-gradient(145deg,#6a55ff,#132032 65%); }
+      .glass-preview__meta { display: flex; justify-content: space-between; gap: 12px; align-items: end; }
+      .glass-pill { padding: 5px 9px; border-radius: 999px; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.18); font-size: 11px; }
+
+      /* 05 — shadcn */
+      .theme-shadcn { --pop-bg: #09090b; --pop-text: #fafafa; --pop-muted: #a1a1aa; --pop-border: #27272a; --pop-hover: #27272a; --pop-shadow: 0 16px 50px rgba(0,0,0,.6); --pop-radius: 10px; --popover-width: 320px; }
+      .shadcn-grid { display: grid; grid-template-columns: 88px 1fr; gap: 10px 12px; align-items: center; margin-top: 14px; }
+      .shadcn-grid label { font-size: 12px; font-weight: 650; }
+      .shadcn-grid input { min-width: 0; height: 32px; border: 1px solid #27272a; border-radius: 6px; background: #09090b; color: white; padding: 0 9px; }
+
+      /* 06 — Carbon */
+      .theme-carbon { --pop-bg: #262626; --pop-text: #f4f4f4; --pop-muted: #c6c6c6; --pop-border: #525252; --pop-hover: #393939; --pop-shadow: 0 12px 40px rgba(0,0,0,.44); --pop-radius: 0px; --popover-width: 320px; }
+      .carbon-link { color: #78a9ff; font-weight: 700; text-decoration: none; }
+      .carbon-link:hover { text-decoration: underline; }
+
+      /* 07 — Primer */
+      .theme-primer { --pop-bg: #0d1117; --pop-text: #f0f6fc; --pop-muted: #8b949e; --pop-border: #30363d; --pop-hover: #161b22; --pop-shadow: 0 16px 48px rgba(1,4,9,.66); --pop-radius: 6px; --popover-width: 300px; }
+      .branch-row { display: flex; align-items: center; gap: 9px; }
+      .branch-row__status { width: 8px; height: 8px; border-radius: 50%; background: #3fb950; }
+
+      /* 08 — Atlassian */
+      .theme-atlassian { --pop-bg: #fff; --pop-text: #172b4d; --pop-muted: #626f86; --pop-border: #091e4224; --pop-hover: #091e420f; --pop-shadow: 0 8px 12px #091e4226, 0 0 1px #091e424f; --pop-radius: 8px; --popover-width: 300px; }
+      .theme-atlassian .menu__item:focus-visible { box-shadow: 0 0 0 2px #0c66e4 inset; }
+      .project-chip { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 7px 10px; border-radius: 6px; background: #e9f2ff; color: #0c66e4; font-size: 12px; font-weight: 700; }
+
+      /* 09 — Neon */
+      .theme-neon { --pop-bg: #05060a; --pop-text: #f5fbff; --pop-muted: #8da3b5; --pop-border: #18e3ff; --pop-shadow: 0 0 0 1px rgba(24,227,255,.2), 0 0 38px rgba(24,227,255,.22), 0 30px 80px rgba(0,0,0,.7); --pop-radius: 14px; --popover-width: 350px; }
+      .theme-neon .popover__surface { background-image: linear-gradient(rgba(24,227,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(24,227,255,.035) 1px, transparent 1px); background-size: 18px 18px; }
+      .neon-chart { display: flex; align-items: end; gap: 6px; height: 92px; margin-top: 18px; }
+      .neon-chart span { flex: 1; min-width: 8px; height: var(--h); background: linear-gradient(#18e3ff,#795cff); border-radius: 3px 3px 1px 1px; box-shadow: 0 0 12px rgba(24,227,255,.35); }
+
+      /* 10 — Paper */
+      .theme-paper { --pop-bg: #fffdf5; --pop-text: #28261f; --pop-muted: #706b5e; --pop-border: #d9d0b8; --pop-shadow: 5px 7px 0 rgba(63,52,30,.17); --pop-radius: 2px; --popover-width: 350px; }
+      .theme-paper .popover__surface { background-image: repeating-linear-gradient(0deg, transparent 0 25px, rgba(75,95,150,.08) 25px 26px); }
+      .paper-note { font-family: Georgia, serif; line-height: 1.65; }
+      .paper-note mark { background: #ffe177; color: inherit; padding: 0 2px; }
+      .paper-sign { margin-top: 12px; font-family: "Segoe Print", cursive; color: #8b3a2a; rotate: -2deg; }
+
+      /* 11 — Brutalist */
+      .theme-brutalist { --pop-bg: #fff; --pop-text: #000; --pop-muted: #333; --pop-border: #000; --pop-shadow: 8px 8px 0 #000; --pop-radius: 0px; --popover-width: 330px; }
+      .theme-brutalist .popover__surface { border-width: 3px; }
+      .brutal-title { font-size: 23px; font-weight: 950; text-transform: uppercase; line-height: .95; }
+      .brutal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+      .brutal-actions button { min-height: 42px; border: 2px solid #000; background: #fff; color: #000; font-weight: 900; text-transform: uppercase; }
+      .brutal-actions button:last-child { background: #ff4e4e; }
+
+      /* 12 — Retro */
+      .theme-retro { --pop-bg: #261447; --pop-text: #fff7d6; --pop-muted: #cdb6eb; --pop-border: #ffcf3f; --pop-shadow: 6px 6px 0 #ff4ca0; --pop-radius: 0px; --popover-width: 300px; }
+      .theme-retro .popover__surface { border-width: 4px; image-rendering: pixelated; font-family: var(--font-mono); }
+      .retro-score { color: #59f2d6; text-shadow: 2px 2px #111; }
+      .retro-option { width: 100%; display: flex; align-items: center; gap: 8px; padding: 8px; background: transparent; color: inherit; text-align: left; }
+      .retro-option:hover::before, .retro-option:focus-visible::before { content: ">"; }
+
+      /* 13 — Terminal */
+      .theme-terminal { --pop-bg: #06110b; --pop-text: #b8f7c8; --pop-muted: #6ea87b; --pop-border: #255c35; --pop-shadow: 0 16px 50px rgba(0,0,0,.7), inset 0 0 28px rgba(65,255,118,.04); --pop-radius: 7px; --popover-width: 410px; }
+      .terminal { padding: 15px; font-family: var(--font-mono); font-size: 12px; }
+      .terminal__bar { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; color: var(--pop-muted); }
+      .terminal__bar i { width: 8px; height: 8px; border-radius: 50%; background: #3d744a; }
+      .terminal__line + .terminal__line { margin-top: 7px; }
+      .terminal__prompt { color: #51f27d; }
+      .terminal__flag { color: #73c7ff; }
+
+      /* 14 — Aurora */
+      .theme-aurora { --pop-bg: #0f1121; --pop-text: #f8f8ff; --pop-muted: #aeb3ce; --pop-border: rgba(255,255,255,.15); --pop-shadow: 0 25px 90px rgba(4,5,15,.72); --pop-radius: 24px; --popover-width: 390px; }
+      .theme-aurora .popover__surface::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 0 0, rgba(153,92,255,.26), transparent 38%), radial-gradient(circle at 100% 100%, rgba(66,220,255,.18), transparent 42%); }
+      .aurora-content { position: relative; }
+      .ai-spark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 12px; background: linear-gradient(135deg,#ad6cff,#3ed7ff); box-shadow: 0 0 30px rgba(128,93,255,.38); }
+      .ai-suggestions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+      .ai-suggestions button { padding: 7px 9px; border-radius: 999px; background: rgba(255,255,255,.07); color: inherit; border: 1px solid rgba(255,255,255,.09); font-size: 11px; }
+
+      /* 15 — Clay */
+      .theme-clay { --pop-bg: #f2efff; --pop-text: #453b67; --pop-muted: #776f93; --pop-border: rgba(104,84,166,.14); --pop-shadow: 12px 14px 30px rgba(95,79,145,.18), inset 2px 2px 0 rgba(255,255,255,.8), inset -3px -3px 8px rgba(104,84,166,.1); --pop-radius: 26px; --popover-width: 320px; }
+      .reaction-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+      .reaction-grid button { aspect-ratio: 1; border-radius: 16px; background: #f2efff; box-shadow: 4px 5px 10px rgba(95,79,145,.15), inset 1px 1px 0 #fff; font-size: 22px; transition: transform var(--duration-fast); }
+      .reaction-grid button:hover { transform: translateY(-3px) rotate(-4deg); }
+
+      /* 16 — Commerce */
+      .theme-commerce { --pop-bg: #fff; --pop-text: #171717; --pop-muted: #737373; --pop-border: #e5e5e5; --pop-shadow: 0 24px 70px rgba(0,0,0,.18); --pop-radius: 18px; --popover-width: 380px; }
+      .product { display: grid; grid-template-columns: 110px 1fr; gap: 14px; }
+      .product__image { min-height: 132px; border-radius: 12px; background: radial-gradient(circle at 70% 20%, #f0b5ff, transparent 40%), linear-gradient(145deg,#442c89,#17102d); display: grid; place-items: center; font-size: 46px; }
+      .price { margin-top: 10px; font-size: 20px; font-weight: 850; }
+      .swatches { display: flex; gap: 7px; margin-top: 10px; }
+      .swatch { width: 22px; height: 22px; border-radius: 50%; background: var(--swatch); border: 3px solid #fff; box-shadow: 0 0 0 1px #d4d4d4; }
+
+      /* 17 — Calendar */
+      .theme-calendar { --pop-bg: #fff; --pop-text: #1e293b; --pop-muted: #64748b; --pop-border: #e2e8f0; --pop-shadow: 0 20px 60px rgba(30,41,59,.18); --pop-radius: 16px; --popover-width: 330px; }
+      .calendar-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+      .calendar-head button { width: 30px; height: 30px; border-radius: 8px; background: #f8fafc; color: #1e293b; }
+      .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
+      .calendar-grid span { font-size: 11px; color: #94a3b8; padding: 5px 0; }
+      .calendar-grid button { aspect-ratio: 1; border-radius: 8px; background: transparent; color: #1e293b; font-size: 12px; }
+      .calendar-grid button:hover { background: #eef2ff; }
+      .calendar-grid button[aria-current="date"] { background: #4f46e5; color: white; }
+
+      /* 18 — Color */
+      .theme-color { --pop-bg: #15171d; --pop-text: #f4f4f5; --pop-muted: #a1a1aa; --pop-border: #30333b; --pop-shadow: 0 25px 80px rgba(0,0,0,.6); --pop-radius: 14px; --popover-width: 300px; }
+      .color-plane { height: 120px; border-radius: 9px; background: linear-gradient(to top,#000,transparent), linear-gradient(to right,#fff,transparent), #7c3aed; position: relative; }
+      .color-cursor { position: absolute; width: 16px; height: 16px; border-radius: 50%; border: 2px solid white; box-shadow: 0 1px 5px #000; left: 67%; top: 22%; }
+      .hue { height: 12px; margin-top: 10px; border-radius: 99px; background: linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00); }
+      .color-value { display: grid; grid-template-columns: 34px 1fr; gap: 8px; margin-top: 12px; }
+      .color-preview { border-radius: 8px; background: #7c3aed; }
+      .color-value input { min-width: 0; height: 34px; border: 1px solid #30333b; border-radius: 8px; background: #0f1015; color: white; padding: 0 9px; font-family: var(--font-mono); }
+
+      /* 19 — Notifications */
+      .theme-notifications { --pop-bg: #11131a; --pop-text: #f7f8fc; --pop-muted: #949db0; --pop-border: #292d38; --pop-hover: #1b1f2a; --pop-shadow: 0 24px 80px rgba(0,0,0,.64); --pop-radius: 18px; --popover-width: 390px; --popover-max-height: 520px; }
+      .notification-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid #292d38; }
+      .notification-list { padding: 6px; }
+      .notification { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; padding: 11px; border-radius: 12px; }
+      .notification:hover { background: #1b1f2a; }
+      .notification__icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #292d38; }
+      .notification p { font-size: 12px; color: #949db0; margin-top: 3px; }
+      .unread { width: 7px; height: 7px; border-radius: 50%; background: #7c6cff; margin-top: 7px; }
+
+      /* 20 — Context */
+      .theme-context { --pop-bg: #202124; --pop-text: #e8eaed; --pop-muted: #9aa0a6; --pop-border: #3c4043; --pop-hover: #303134; --pop-shadow: 0 8px 24px rgba(0,0,0,.45); --pop-radius: 8px; --popover-width: 250px; }
+
+      /* Teaching spotlight */
+      .theme-spotlight { --pop-bg: #ffffff; --pop-text: #172b4d; --pop-muted: #626f86; --pop-border: transparent; --pop-shadow: 0 24px 70px rgba(9,30,66,.34); --pop-radius: 14px; --popover-width: 360px; }
+      .theme-spotlight::backdrop { background: rgba(5,10,22,.7); backdrop-filter: blur(2px); }
+      .spotlight-step { display: inline-flex; padding: 4px 7px; border-radius: 999px; background: #e9f2ff; color: #0c66e4; font-size: 11px; font-weight: 800; }
+
+      @media (max-width: 620px) {
+        .popover[data-mobile-sheet="true"] { left: 10px !important; right: 10px !important; top: auto !important; bottom: 10px !important; }
+        .popover[data-mobile-sheet="true"] .popover__surface { width: 100%; max-width: none; }
+        .popover[data-mobile-sheet="true"] .popover__arrow { display: none; }
+      }
+    }
+
+    @layer utilities {
+      .row { display: flex; align-items: center; gap: 10px; }
+      .row--between { justify-content: space-between; }
+      .stack { display: grid; gap: 10px; }
+      .text-xs { font-size: 11px; }
+      .text-sm { font-size: 13px; }
+      .text-success { color: var(--success); }
+      .w-full { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M7 7h10v7H9l-3 3V8a1 1 0 0 1 1-1Z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </span>
+        <div>
+          <div class="brand__title">Popover Library</div>
+          <div class="brand__meta">20 visual systems · 12 patterns</div>
+        </div>
+      </div>
+      <nav class="topbar__tools" aria-label="Library controls">
+        <button class="btn btn--ghost" id="density-toggle" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Density
+        </button>
+        <button class="btn btn--ghost" id="motion-toggle" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 8 4 4-4 4m6-8 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Motion
+        </button>
+        <button class="btn btn--icon" id="theme-toggle" type="button" aria-label="Switch color theme">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 15.2A8 8 0 0 1 8.8 4 8 8 0 1 0 20 15.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="shell">
+    <section class="hero">
+      <div>
+        <div class="hero__eyebrow">Standalone HTML design reference</div>
+        <h1>Popover patterns beyond a floating box.</h1>
+        <p class="hero__lead">A practical, dependency-free gallery of menus, toggletips, hover cards, previews, pickers, teaching bubbles, contextual actions, and rich interactive overlays.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#gallery">Explore patterns</a>
+          <button class="btn" type="button" popovertarget="spotlight-pop" aria-expanded="false">Open teaching bubble</button>
+        </div>
+      </div>
+      <div class="hero__panel" aria-label="Interactive hero demo">
+        <span class="orbit"></span><span class="orbit"></span><span class="orbit"></span>
+        <button class="btn btn--primary hero-trigger" type="button" popovertarget="hero-pop" aria-expanded="false">
+          Inspect component
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <section class="section shell" id="gallery">
+      <div class="section__header">
+        <div>
+          <span class="badge"><span class="badge__dot"></span> Interactive gallery</span>
+          <h2 style="margin-top:12px">Styles and themes</h2>
+        </div>
+        <p>Each example uses the same positioning engine and native top-layer behavior. Visual identity is isolated through tokens, so surfaces can be reused without coupling interaction logic to a theme.</p>
+      </div>
+
+      <div class="filters">
+        <label class="search">
+          <span class="sr-only">Search patterns</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input class="field" id="pattern-search" type="search" placeholder="Search style, pattern, or use case…">
+        </label>
+        <select class="select" id="pattern-filter" aria-label="Filter by pattern">
+          <option value="all">All patterns</option>
+          <option value="info">Information</option>
+          <option value="menu">Menus</option>
+          <option value="profile">Profiles</option>
+          <option value="picker">Pickers</option>
+          <option value="preview">Previews</option>
+          <option value="confirmation">Confirmations</option>
+        </select>
+        <button class="btn" id="open-random" type="button">Random demo</button>
+      </div>
+
+      <div class="gallery" id="pattern-gallery">
+        <article class="showcase-card" style="--card-accent:#191919" data-kind="info" data-search="minimal analytics information metric clean">
+          <div class="showcase-card__top"><span class="badge">Minimal</span><span class="showcase-card__index">01</span></div>
+          <h3>Quiet metric</h3><p>Low-chrome informational surface with compact hierarchy and a restrained shadow.</p>
+          <div class="showcase-card__demo">
+            <button class="btn" type="button" popovertarget="pop-minimal" aria-expanded="false">View conversion</button>
+            <button class="btn btn--icon btn--ghost copy-pattern" type="button" data-copy="pop-minimal" aria-label="Copy pattern HTML">⧉</button>
+          </div>
+        </article>
+
+        <article class="showcase-card" style="--card-accent:#6750a4" data-kind="menu" data-search="material design action menu tonal rounded">
+          <div class="showcase-card__top"><span class="badge">Material</span><span class="showcase-card__index">02</span></div>
+          <h3>Tonal action menu</h3><p>Large touch targets, rounded containers, and tonal hover states for action selection.</p>
+          <div class="showcase-card__demo">
+            <button class="btn" type="button" popovertarget="pop-material" aria-haspopup="menu" aria-expanded="false">Create new ▾</button>
+            <button class="btn btn--icon btn--ghost copy-pattern" type="button" data-copy="pop-material" aria-label="Copy pattern HTML">⧉</button>
+          </div>
+        </article>
+
+        <article class="showcase-card" style="--card-accent:#0f6cbd" data-kind="profile" data-search="fluent microsoft profile contact card">
+          <div class="showcase-card__top"><span class="badge">Fluent</span><span class="showcase-card__index">03</span></div>
+          <h3>People card</h3><p>Native-feeling profile details with squared geometry and lightweight action controls.</p>
+          <div class="showcase-card__demo">
+            <button class="btn row" type="button" popovertarget="pop-fluent" aria-expanded="false"><span class="avatar avatar--small">KD</span> KDmaster</button>
+            <button class="btn btn--icon btn--ghost copy-pattern" type="button" data-copy="pop-fluent" aria-label="Copy pattern HTML">⧉</button>
+          </div>
+        </article>
+
+        <article class="showcase-card" style="--card-accent:#70dfff" data-kind="preview" data-search="glass apple frosted translucent media preview">
+          <div class="showcase-card__top"><span class="badge">Glass</span><span class="showcase-card__index">04</span></div>
+          <h3>Frosted preview</h3><p>Backdrop blur, layered highlights, and atmospheric imagery for immersive media previews.</p>
+          <div class="showcase-card__demo">
+            <button class="btn" type="button" popovertarget="pop-glass" aria-expanded="false">Preview scene</button>
+            <button class="btn btn--icon btn--ghost copy-pattern" type="button" data-copy="pop-glass" aria-label="Copy pattern HTML">⧉</button>
+          </div>
+        </article>
+
+        <article class="showcase-card" style="--card-accent:#a1a1aa" data-kind="picker" data-search="shadcn radix settings form width height">
+          <div class="showcase-card__top"><span class="badge">shadcn</span><span class="showcase-card__index">05</span></div>
+          <h3>Compact settings form</h3><p>Token-driven dark surface with restrained radius, border, and focused field grouping.</p>
+          <div class="showcase-card__demo">
+            <button class="btn" type="button" popovertarget="pop-shadcn" aria-expanded="false">Dimensions</button>
+            <button class="btn btn--icon btn--ghost copy-pattern" type="button" data-copy="pop-shadcn" aria-label="Copy pattern HTML">⧉</button>
+          </div>
+        </article>
+
+        <article class="showcase-card" style="--card-accent:#78a9ff" data-kind="info" data-search="carbon ibm toggletip disclosure square technical">
+          <div class="showcase-card__top"><span class="badge">Carbon</span><span class="showcase-card__index">06</span></div>
+          <h3>Technical toggletip</h3><p>High-contrast disclosure layer for supplementary text and interactive documentation links.</p>
+          <div class="showcase-card__demo">
+            <button class="btn btn--icon" type="button" popovertarget="pop-carbon" aria-label="Learn about API limits" aria-expanded="false">?</button>
+            <button class="btn btn--icon btn--ghost copy-pattern" type="button" data-copy="pop-carbon" aria-label="Copy pattern HTML">⧉</button>
+          </div>
+        </article>
+
+        <article class="showcase-card" style="--card-accent:#3fb950" data-kind="menu" data-search="github primer branch repository menu developer">
+          <div class="showcase-card__top"><span class="badge">Primer</span><span class="showcase-card__index">07</span></div>
+          <h3>Branch selector</h3><p>Dense developer tooling menu with status affordances and keyboard-first selection.</p>
+          <div class="showcase-card__demo">
+            <button class="btn mono" type="button" popovertarget="pop-primer" aria-haspopup="menu" aria-expanded="false">main ▾</button>
+            <button class="btn btn--icon btn--ghost copy-pattern" type="button" data-copy="pop-primer" aria-label="Copy pattern HTML">⧉</button>
+          </div>
+        </article>
+
+        <article class="showcase-card" style="--card-accent:#0c66e4" data-kind="menu" data-search="atlassian project actions popup menu jira">
+          <div class="showcase-card__top"><span class="badge">Atlassian</span><span class="showcase-card__index">08</span></div>
+          <h3>Project actions</h3><p>Clear enterprise action grouping with subtle blue emphasis and compact menu spacing.</p>
+          <div class="showcase-card__demo">
+            <button class="btn" type="button" popovertarget="pop-atlassian" aria-haspopup="menu" aria-expanded="false">Project actions</button>
+            <button class="btn btn--icon btn--ghost copy-pattern" type="button" data-copy="pop-atlassian" aria-label="Copy pattern HTML">⧉</button>
+          </div>
+        </article>
+
+        <article class="showcase-card" style="--card-accent:#18e3ff" data-kind="info" data-search="neon cyber dashboard chart analytics futuristic">
+          <div class="showcase-card__top"><span class="badge">Neon</span><span class="showcase-card__index">09</span></div>
+          <h3>Live telemetry</h3><p>Glowing borders and data visualization for dark dashboards and technical monitoring.</p>
+          <div class="showcase-card__demo">
+            <button class="btn" type="button" popovertarget="pop-neon" aria-expanded="false">Node metrics</button>
+            <button class="btn btn--icon btn--ghost copy-pattern" type="button" data-copy="pop-neon" aria-label="Copy pattern HTML">⧉</button>
+          </div>
+        </article>
+
+        <article class="showcase-card" style="--card-accent:#ffe177" data-kind="info" data-search="paper editorial annotation note highlight serif">
+          <div class="showcase-card__top"><span class="badge">Editorial</span><span class="showcase-card__index">10</span></div>
+          <h3>Margin annotation</h3><p>Warm paper texture, serif text, and handwritten accents for reading and review tools.</p>
+          <div class="showcase-card__demo">
+            <button class="btn" type="button" popovertarget="pop-paper" aria-expanded="false">Open annotation</button>
+            <button class="btn btn--icon btn--ghost copy-pattern" type="button" data-copy="pop-paper" aria-label="Copy pattern HTML">⧉</button>
+          </div>
+        </article>
+
+        <article class="showcase-card" style="--card-accent:#ff4e4e" data-kind="confirmation" data-search="brutalist confirmation delete bold high contrast">
+          <div class="showcase-card__top"><span class="badge">Brutalist</span><span class="showcase-card__index">11</span></div>
+          <h3>Hard confirmation</h3><p>Unambiguous visual force for destructive actions that must not look passive or decorative.</p>
+          <div class="showcase-card__demo">
+            <button class="btn" type="button" popovertarget="pop-brutalist" aria-expanded="false">Delete build</button>
+            <button class="btn btn--icon btn--ghost copy-pattern" type="button" data-copy="pop-brutalist" aria-label="Copy pattern HTML">⧉</button>
+          </div>
+        </article>
+
+        <article class="showcase-card" style="--card-accent:#ff4ca0" data-kind="menu" data-search="retro pixel game menu arcade 8 bit">
+          <div class="showcase-card__top"><span class="badge">Retro</span><span class="showcase-card__index">12</span></div>
+          <h3>Pixel inventory</h3><p>Hard edges, offset shadows, and monospace interaction for playful game-like interfaces.</p>
+          <div class="showcase-card__demo">
+            <button class="btn mono" type="button" popovertarget="pop-retro" aria-haspopup="menu" aria-expanded="false">INVENTORY</button>
+            <button class="btn btn--icon btn--ghost copy-pattern" type="button" data-copy="pop-retro" aria-label="Copy pattern HTML">⧉</button>
+          </div>
+        </article>
+
+        <article class="showcase-card" style="--card-accent:#51f27d" data-kind="info" data-search="terminal cli command developer help syntax">
+          <div class="showcase-card__top"><span class="badge">Terminal</span><span class="showcase-card__index">13</span></div>
+          <h3>CLI command help</h3><p>Monospace command documentation with semantic color for prompts, flags, and descriptions.</p>
+          <div class="showcase-card__demo">
+            <button class="btn mono" type="button" popovertarget="pop-terminal" aria-expanded="false">git sync --help</button>
+            <button class="btn btn--icon btn--ghost copy-pattern" type="button" data-copy="pop-terminal" aria-label="Copy pattern HTML">⧉</button>
+          </div>
+        </article>
+
+        <article class="showcase-card" style="--card-accent:#ad6cff" data-kind="info" data-search="aurora ai assistant gradient suggestions copilot">
+          <div class="showcase-card__top"><span class="badge">Aurora AI</span><span class="showcase-card__index">14</span></div>
+          <h3>Assistant prompt</h3><p>Layered gradients, soft glow, and suggestion chips for generative interfaces.</p>
+          <div class="showcase-card__demo">
+            <button class="btn" type="button" popovertarget="pop-aurora" aria-expanded="false">Ask assistant ✦</button>
+            <button class="btn btn--icon btn--ghost copy-pattern" type="button" data-copy="pop-aurora" aria-label="Copy pattern HTML">⧉</button>
+          </div>
+        </article>
+
+        <article class="showcase-card" style="--card-accent:#b596ff" data-kind="picker" data-search="clay soft neumorphism emoji reaction picker">
+          <div class="showcase-card__top"><span class="badge">Clay</span><span class="showcase-card__index">15</span></div>
+          <h3>Reaction picker</h3><p>Soft sculpted controls for friendly social interactions without a flat utility aesthetic.</p>
+          <div class="showcase-card__demo">
+            <button class="btn" type="button" popovertarget="pop-clay" aria-expanded="false">Add reaction</button>
+            <button class="btn btn--icon btn--ghost copy-pattern" type="button" data-copy="pop-clay" aria-label="Copy pattern HTML">⧉</button>
+          </div>
+        </article>
+
+        <article class="showcase-card" style="--card-accent:#f0b5ff" data-kind="preview" data-search="commerce ecommerce product quick view shop">
+          <div class="showcase-card__top"><span class="badge">Commerce</span><span class="showcase-card__index">16</span></div>
+          <h3>Product quick view</h3><p>A compact purchasing surface that shows product context without navigating away from a listing.</p>
+          <div class="showcase-card__demo">
+            <button class="btn" type="button" popovertarget="pop-commerce" aria-expanded="false">Quick view</button>
+            <button class="btn btn--icon btn--ghost copy-pattern" type="button" data-copy="pop-commerce" aria-label="Copy pattern HTML">⧉</button>
+          </div>
+        </article>
+
+        <article class="showcase-card" style="--card-accent:#4f46e5" data-kind="picker" data-search="calendar date picker scheduling month">
+          <div class="showcase-card__top"><span class="badge">Calendar</span><span class="showcase-card__index">17</span></div>
+          <h3>Date picker</h3><p>Compact monthly grid with predictable keyboard targets and strong selected-state contrast.</p>
+          <div class="showcase-card__demo">
+            <button class="btn" type="button" popovertarget="pop-calendar" aria-expanded="false">Jul 18, 2026</button>
+            <button class="btn btn--icon btn--ghost copy-pattern" type="button" data-copy="pop-calendar" aria-label="Copy pattern HTML">⧉</button>
+          </div>
+        </article>
+
+        <article class="showcase-card" style="--card-accent:#7c3aed" data-kind="picker" data-search="color picker hue palette design tool">
+          <div class="showcase-card__top"><span class="badge">Color tool</span><span class="showcase-card__index">18</span></div>
+          <h3>Color picker</h3><p>Dense creative-tool control with a plane, hue track, preview, and editable value.</p>
+          <div class="showcase-card__demo">
+            <button class="btn row" type="button" popovertarget="pop-color" aria-expanded="false"><span style="width:14px;height:14px;border-radius:4px;background:#7c3aed"></span>#7C3AED</button>
+            <button class="btn btn--icon btn--ghost copy-pattern" type="button" data-copy="pop-color" aria-label="Copy pattern HTML">⧉</button>
+          </div>
+        </article>
+
+        <article class="showcase-card" style="--card-accent:#7c6cff" data-kind="info" data-search="notifications inbox activity feed unread">
+          <div class="showcase-card__top"><span class="badge">Activity</span><span class="showcase-card__index">19</span></div>
+          <h3>Notification center</h3><p>Scrollable activity surface with unread markers, grouped metadata, and compact hierarchy.</p>
+          <div class="showcase-card__demo">
+            <button class="btn btn--icon" type="button" popovertarget="pop-notifications" aria-label="Open notifications" aria-expanded="false">♢</button>
+            <button class="btn btn--icon btn--ghost copy-pattern" type="button" data-copy="pop-notifications" aria-label="Copy pattern HTML">⧉</button>
+          </div>
+        </article>
+
+        <article class="showcase-card" style="--card-accent:#9aa0a6" data-kind="menu" data-search="context menu right click desktop browser">
+          <div class="showcase-card__top"><span class="badge">Contextual</span><span class="showcase-card__index">20</span></div>
+          <h3>Pointer context menu</h3><p>Opens at the pointer rather than an anchor. Right-click the demo area to test positioning.</p>
+          <div class="showcase-card__demo w-full">
+            <button class="btn w-full" id="context-target" type="button">Right-click here</button>
+            <button class="btn btn--icon btn--ghost copy-pattern" type="button" data-copy="pop-context" aria-label="Copy pattern HTML">⧉</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="positioning-lab">
+      <div class="section__header">
+        <div><span class="badge">Positioning engine</span><h2 style="margin-top:12px">Placement laboratory</h2></div>
+        <p>The preferred placement can flip when space is insufficient, then shift along the cross-axis to remain inside the viewport. The arrow follows the final geometry.</p>
+      </div>
+      <div class="lab">
+        <div class="lab__controls">
+          <div class="control-group">
+            <span class="control-group__label">Side</span>
+            <div class="segmented" id="lab-side">
+              <button class="btn" data-value="top" type="button">Top</button>
+              <button class="btn" data-value="right" type="button">Right</button>
+              <button class="btn btn--primary" data-value="bottom" type="button">Bottom</button>
+              <button class="btn" data-value="left" type="button">Left</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-group__label">Alignment</span>
+            <div class="segmented" id="lab-align">
+              <button class="btn" data-value="start" type="button">Start</button>
+              <button class="btn btn--primary" data-value="center" type="button">Center</button>
+              <button class="btn" data-value="end" type="button">End</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-group__label">Behavior</span>
+            <label class="row text-sm"><input id="lab-arrow" type="checkbox" checked> Show relationship arrow</label>
+            <label class="row text-sm" style="margin-top:8px"><input id="lab-sheet" type="checkbox" checked> Mobile bottom-sheet fallback</label>
+          </div>
+          <p class="text-sm muted" style="margin-top:22px">Move the browser window or scroll while the popover is open. Position is recalculated on animation frames to avoid layout thrashing.</p>
+        </div>
+        <div class="lab__stage">
+          <button class="btn btn--primary lab__target" id="lab-trigger" type="button" popovertarget="lab-pop" aria-expanded="false">Open test popover</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell">
+      <div class="section__header">
+        <div><span class="badge">Implementation rules</span><h2 style="margin-top:12px">Interaction foundations</h2></div>
+      </div>
+      <div class="principles">
+        <article class="reference-card"><h3>Use the correct semantic pattern</h3><p>A tooltip contains a concise label and keeps focus on its trigger. A menu exposes commands. Rich interactive content is a non-modal disclosure, not a tooltip.</p></article>
+        <article class="reference-card"><h3>Keep geometry adaptive</h3><p>Use a preferred placement, then <code>flip</code> on the main axis and <code>shift</code> on the cross axis. Limit height to the available viewport.</p></article>
+        <article class="reference-card"><h3>Preserve a clear focus path</h3><p>Triggers expose <code>aria-expanded</code>. Menu items support arrow navigation. Escape dismisses and returns focus to the invoking control.</p></article>
+        <article class="reference-card"><h3>Make hover content persistent</h3><p>Hover/focus surfaces must remain available while the pointer moves onto them and must be dismissible without moving the pointer.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <strong>Research basis</strong>
+      <p class="text-sm" style="margin-top:7px">Original visual compositions informed by current platform APIs and public design-system guidance. No external runtime dependencies are required.</p>
+      <div class="sources">
+        <a href="https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using" target="_blank" rel="noreferrer">MDN Popover API</a>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Anchor_positioning/Using" target="_blank" rel="noreferrer">MDN Anchor Positioning</a>
+        <a href="https://floating-ui.com/docs/middleware" target="_blank" rel="noreferrer">Floating UI middleware</a>
+        <a href="https://www.radix-ui.com/primitives/docs/components/popover" target="_blank" rel="noreferrer">Radix Popover</a>
+        <a href="https://www.w3.org/WAI/ARIA/apg/patterns/" target="_blank" rel="noreferrer">WAI-ARIA APG</a>
+        <a href="https://carbondesignsystem.com/components/popover/usage/" target="_blank" rel="noreferrer">Carbon Popover</a>
+        <a href="https://primer.style/product/components/popover/guidelines/" target="_blank" rel="noreferrer">Primer Popover</a>
+        <a href="https://atlassian.design/components/popup/" target="_blank" rel="noreferrer">Atlassian Popup</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hero information -->
+  <div class="popover theme-aurora" id="hero-pop" popover="auto" data-placement="bottom" data-mobile-sheet="true">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface pop-pad aurora-content">
+      <div class="row"><span class="ai-spark">✦</span><div><div class="pop-title">Component anatomy</div><div class="pop-description">Trigger → top-layer surface → adaptive placement → dismissal.</div></div></div>
+      <div class="stack text-sm" style="margin-top:16px">
+        <div class="row row--between"><span class="muted">Rendering</span><span class="mono">popover="auto"</span></div>
+        <div class="row row--between"><span class="muted">Placement</span><span class="mono">bottom-center</span></div>
+        <div class="row row--between"><span class="muted">Dismissal</span><span class="mono">light + Escape</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teaching bubble -->
+  <div class="popover theme-spotlight" id="spotlight-pop" popover="manual" data-placement="bottom-start" data-mobile-sheet="true">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface pop-pad" role="dialog" aria-labelledby="spotlight-title">
+      <span class="spotlight-step">1 of 3</span>
+      <h3 class="pop-title" id="spotlight-title" style="margin-top:12px;font-size:20px">Inspect every pattern</h3>
+      <p class="pop-description">Open examples, resize the viewport, test Escape, and use the copy button to extract the trigger and surface markup.</p>
+      <div class="pop-footer"><button class="btn" type="button" data-close-popover>Skip</button><button class="btn btn--primary" type="button" data-close-popover>Got it</button></div>
+    </div>
+  </div>
+
+  <!-- 01 -->
+  <div class="popover theme-minimal" id="pop-minimal" popover="auto" data-placement="bottom-start">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface pop-pad">
+      <div class="pop-header"><div><div class="pop-title">Checkout conversion</div><div class="pop-description">Compared with the previous 30 days</div></div><span class="badge" style="color:#168a50;border-color:#cbe8d9;background:#effaf4">Healthy</span></div>
+      <div class="minimal-metric"><strong>8.42%</strong><span>↑ 12.8%</span></div>
+      <div class="separator" style="color:#17191f"></div>
+      <div class="row row--between text-sm"><span style="color:#687080">18,394 sessions</span><strong>1,549 orders</strong></div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="popover theme-material" id="pop-material" popover="auto" data-placement="bottom-start">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface menu" role="menu" aria-label="Create new">
+      <div class="menu__label">Create</div>
+      <button class="menu__item" role="menuitem" type="button"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4h8l4 4v12H6V4Z" stroke="currentColor" stroke-width="1.7"/><path d="M14 4v5h5" stroke="currentColor" stroke-width="1.7"/></svg>Document<span class="menu__end kbd">D</span></button>
+      <button class="menu__item" role="menuitem" type="button"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h6l2 2h8v10H4V7Z" stroke="currentColor" stroke-width="1.7"/></svg>Folder<span class="menu__end kbd">F</span></button>
+      <button class="menu__item" role="menuitem" type="button"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.7"/></svg>Template</button>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="popover theme-fluent" id="pop-fluent" popover="auto" data-placement="bottom-start">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface pop-pad">
+      <div class="fluent-profile"><div class="avatar">KD</div><div><div class="pop-title">KDmaster</div><div class="pop-description">Programming · Learning</div><div class="row text-xs" style="margin-top:4px;color:#107c10"><span class="status-dot" style="box-shadow:none"></span>Available</div></div></div>
+      <div class="separator" style="color:#242424;margin:14px 0"></div>
+      <div class="text-sm"><strong>kdmaster@example.dev</strong><div style="color:#616161;margin-top:3px">Local time · 06:42</div></div>
+      <div class="fluent-actions"><button type="button">Message</button><button type="button">Profile</button></div>
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <div class="popover theme-glass" id="pop-glass" popover="auto" data-placement="bottom" data-mobile-sheet="true">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface glass-preview">
+      <div class="glass-preview__meta"><div><div class="pop-title" style="font-size:20px">Northern atmosphere</div><div class="pop-description">Procedural scene · 4K render</div></div><span class="glass-pill">00:24</span></div>
+    </div>
+  </div>
+
+  <!-- 05 -->
+  <div class="popover theme-shadcn" id="pop-shadcn" popover="auto" data-placement="bottom-start">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface pop-pad">
+      <div class="pop-title">Dimensions</div><div class="pop-description">Set the dimensions for the layer.</div>
+      <div class="shadcn-grid"><label for="width-input">Width</label><input id="width-input" value="100%"><label for="height-input">Height</label><input id="height-input" value="240px"><label for="max-input">Max width</label><input id="max-input" value="720px"></div>
+    </div>
+  </div>
+
+  <!-- 06 -->
+  <div class="popover theme-carbon" id="pop-carbon" popover="auto" data-placement="right-start">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface pop-pad">
+      <div class="pop-title">Rate limit</div>
+      <p class="pop-description">Requests are limited to 120 per minute per workspace. A <span class="mono">429</span> response includes the retry window.</p>
+      <a class="carbon-link text-sm" href="#positioning-lab" style="display:inline-block;margin-top:14px">View implementation guidance →</a>
+    </div>
+  </div>
+
+  <!-- 07 -->
+  <div class="popover theme-primer" id="pop-primer" popover="auto" data-placement="bottom-start">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface menu" role="menu" aria-label="Branches">
+      <div class="pop-pad" style="padding-bottom:8px"><div class="pop-title">Switch branches</div><input class="field" style="margin-top:10px;height:34px;background:#010409;border-color:#30363d;color:white" placeholder="Find a branch…"></div>
+      <div class="menu__separator"></div>
+      <button class="menu__item" role="menuitemradio" aria-checked="true" type="button"><span>✓</span><span class="branch-row"><span class="branch-row__status"></span><span class="mono">main</span></span><span class="menu__end">default</span></button>
+      <button class="menu__item" role="menuitemradio" aria-checked="false" type="button"><span style="width:10px"></span><span class="branch-row"><span class="branch-row__status" style="background:#d29922"></span><span class="mono">dev</span></span></button>
+      <button class="menu__item" role="menuitemradio" aria-checked="false" type="button"><span style="width:10px"></span><span class="branch-row"><span class="branch-row__status" style="background:#58a6ff"></span><span class="mono">feature/popovers</span></span></button>
+    </div>
+  </div>
+
+  <!-- 08 -->
+  <div class="popover theme-atlassian" id="pop-atlassian" popover="auto" data-placement="bottom-start">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface menu" role="menu" aria-label="Project actions">
+      <div class="pop-pad" style="padding-bottom:7px"><div class="pop-title">Design system</div><span class="project-chip">DS · Active sprint</span></div>
+      <div class="menu__separator"></div>
+      <button class="menu__item" role="menuitem" type="button">Open project</button>
+      <button class="menu__item" role="menuitem" type="button">Move to…<span class="menu__end">›</span></button>
+      <button class="menu__item" role="menuitem" type="button">Project settings</button>
+      <div class="menu__separator"></div>
+      <button class="menu__item menu__item--danger" role="menuitem" type="button">Archive project</button>
+    </div>
+  </div>
+
+  <!-- 09 -->
+  <div class="popover theme-neon" id="pop-neon" popover="auto" data-placement="top" data-mobile-sheet="true">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface pop-pad">
+      <div class="row row--between"><div><div class="pop-title mono">NODE-07</div><div class="pop-description">Streaming · 2.4s refresh</div></div><span class="badge" style="color:#18e3ff;border-color:#18e3ff">ONLINE</span></div>
+      <div class="neon-chart" aria-label="Recent CPU utilization bars"><span style="--h:34%"></span><span style="--h:46%"></span><span style="--h:41%"></span><span style="--h:62%"></span><span style="--h:56%"></span><span style="--h:78%"></span><span style="--h:66%"></span><span style="--h:84%"></span><span style="--h:72%"></span><span style="--h:58%"></span></div>
+      <div class="row row--between text-xs mono" style="margin-top:12px"><span class="muted">CPU 58%</span><span>RAM 11.4 / 16 GB</span><span class="text-success">24 ms</span></div>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="popover theme-paper" id="pop-paper" popover="auto" data-placement="right-start">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface pop-pad paper-note">
+      <div class="pop-title" style="font-family:Georgia,serif;font-size:18px">Editor’s note</div>
+      <p style="margin-top:10px">The interaction reads clearly, but the trigger label should describe the result—not the container. Replace <mark>“Open popover”</mark> with a task-specific action.</p>
+      <div class="paper-sign">— Interface review, July 18</div>
+    </div>
+  </div>
+
+  <!-- 11 -->
+  <div class="popover theme-brutalist" id="pop-brutalist" popover="auto" data-placement="bottom-start" data-mobile-sheet="true">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface pop-pad">
+      <div class="brutal-title">Delete this build?</div><p style="margin-top:12px">Artifacts and deployment logs will be permanently removed.</p>
+      <div class="brutal-actions"><button type="button" data-close-popover>Cancel</button><button type="button" data-close-popover>Delete</button></div>
+    </div>
+  </div>
+
+  <!-- 12 -->
+  <div class="popover theme-retro" id="pop-retro" popover="auto" data-placement="bottom-start">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface pop-pad" role="menu" aria-label="Inventory">
+      <div class="row row--between"><strong>ITEMS</strong><span class="retro-score">1200 XP</span></div>
+      <div class="separator"></div>
+      <button class="retro-option" role="menuitem" type="button">⚔ DEBUG SWORD <span style="margin-left:auto">x1</span></button>
+      <button class="retro-option" role="menuitem" type="button">◆ CACHE GEM <span style="margin-left:auto">x8</span></button>
+      <button class="retro-option" role="menuitem" type="button">⚗ LATENCY POTION <span style="margin-left:auto">x3</span></button>
+    </div>
+  </div>
+
+  <!-- 13 -->
+  <div class="popover theme-terminal" id="pop-terminal" popover="auto" data-placement="bottom-start" data-mobile-sheet="true">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface terminal">
+      <div class="terminal__bar"><i></i><i></i><i></i><span style="margin-left:6px">fish · command reference</span></div>
+      <div class="terminal__line"><span class="terminal__prompt">$</span> git sync <span class="terminal__flag">--rebase</span> <span class="terminal__flag">--prune</span></div>
+      <div class="terminal__line muted">Synchronize the current branch without creating a merge commit.</div>
+      <div class="terminal__line"><span class="terminal__flag">--rebase</span> replay local commits above upstream</div>
+      <div class="terminal__line"><span class="terminal__flag">--prune</span> remove stale remote-tracking refs</div>
+      <div class="terminal__line"><span class="terminal__flag">--dry-run</span> print operations without applying them</div>
+    </div>
+  </div>
+
+  <!-- 14 -->
+  <div class="popover theme-aurora" id="pop-aurora" popover="auto" data-placement="bottom" data-mobile-sheet="true">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface pop-pad aurora-content">
+      <div class="row"><span class="ai-spark">✦</span><div><div class="pop-title">What should change?</div><div class="pop-description">Describe the UI adjustment in natural language.</div></div></div>
+      <textarea class="field" rows="3" style="height:auto;padding:10px;margin-top:14px;resize:vertical" placeholder="Make the popover denser and align it to the trigger’s inline end…"></textarea>
+      <div class="ai-suggestions"><button type="button">Explain this UI</button><button type="button">Improve contrast</button><button type="button">Generate variants</button></div>
+      <div class="pop-footer"><button class="btn btn--primary" type="button" data-close-popover>Apply suggestion</button></div>
+    </div>
+  </div>
+
+  <!-- 15 -->
+  <div class="popover theme-clay" id="pop-clay" popover="auto" data-placement="top-start">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface pop-pad">
+      <div class="pop-title">React to this</div><div class="pop-description">Choose one reaction.</div>
+      <div class="reaction-grid"><button type="button" data-close-popover aria-label="Like">👍</button><button type="button" data-close-popover aria-label="Love">💜</button><button type="button" data-close-popover aria-label="Celebrate">🎉</button><button type="button" data-close-popover aria-label="Insightful">💡</button><button type="button" data-close-popover aria-label="Curious">🧐</button></div>
+    </div>
+  </div>
+
+  <!-- 16 -->
+  <div class="popover theme-commerce" id="pop-commerce" popover="auto" data-placement="right-start" data-mobile-sheet="true">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface pop-pad">
+      <div class="product"><div class="product__image" aria-hidden="true">◈</div><div><span class="badge" style="color:#7c3aed;background:#f5f0ff;border-color:#e5d8ff">New</span><div class="pop-title" style="font-size:17px;margin-top:8px">Orbit Desk Light</div><div class="pop-description">Ambient USB-C light with touch dimming.</div><div class="price">€79</div><div class="swatches" aria-label="Available colors"><button class="swatch" style="--swatch:#171717" aria-label="Black"></button><button class="swatch" style="--swatch:#ede8dd" aria-label="Sand"></button><button class="swatch" style="--swatch:#8b7cff" aria-label="Violet"></button></div></div></div>
+      <button class="btn btn--primary w-full" type="button" style="margin-top:16px" data-close-popover>Add to cart</button>
+    </div>
+  </div>
+
+  <!-- 17 -->
+  <div class="popover theme-calendar" id="pop-calendar" popover="auto" data-placement="bottom-start" data-mobile-sheet="true">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface pop-pad">
+      <div class="calendar-head"><button type="button" aria-label="Previous month">‹</button><strong>July 2026</strong><button type="button" aria-label="Next month">›</button></div>
+      <div class="calendar-grid" aria-label="July 2026 calendar">
+        <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+        <button type="button">29</button><button type="button">30</button><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button>
+        <button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button">10</button><button type="button">11</button><button type="button">12</button>
+        <button type="button">13</button><button type="button">14</button><button type="button">15</button><button type="button">16</button><button type="button">17</button><button type="button" aria-current="date">18</button><button type="button">19</button>
+        <button type="button">20</button><button type="button">21</button><button type="button">22</button><button type="button">23</button><button type="button">24</button><button type="button">25</button><button type="button">26</button>
+        <button type="button">27</button><button type="button">28</button><button type="button">29</button><button type="button">30</button><button type="button">31</button><button type="button">1</button><button type="button">2</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 18 -->
+  <div class="popover theme-color" id="pop-color" popover="auto" data-placement="bottom-start">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface pop-pad">
+      <div class="color-plane"><span class="color-cursor"></span></div><div class="hue"></div>
+      <div class="color-value"><div class="color-preview"></div><input value="#7C3AED" aria-label="Color hex value"></div>
+      <div class="row row--between text-xs" style="margin-top:10px"><span class="muted">OKLCH</span><span class="mono">0.558 0.288 302.3</span></div>
+    </div>
+  </div>
+
+  <!-- 19 -->
+  <div class="popover theme-notifications" id="pop-notifications" popover="auto" data-placement="bottom-end" data-mobile-sheet="true">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface">
+      <div class="notification-head"><div><div class="pop-title">Notifications</div><div class="pop-description">3 unread updates</div></div><button class="btn btn--ghost" type="button">Mark all read</button></div>
+      <div class="notification-list">
+        <div class="notification"><div class="notification__icon">↗</div><div><strong class="text-sm">Deployment completed</strong><p><span class="mono">popover-library</span> is live on production.</p></div><span class="unread"></span></div>
+        <div class="notification"><div class="notification__icon">#</div><div><strong class="text-sm">Comment on PR #184</strong><p>Mira requested a change to collision padding.</p></div><span class="unread"></span></div>
+        <div class="notification"><div class="notification__icon">✓</div><div><strong class="text-sm">Visual tests passed</strong><p>All 20 themes matched their approved snapshots.</p></div><span class="unread"></span></div>
+        <div class="notification"><div class="notification__icon">⌁</div><div><strong class="text-sm">Weekly design report</strong><p>Popover usage increased by 14% this week.</p></div><span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 20 -->
+  <div class="popover theme-context" id="pop-context" popover="auto" data-context="true">
+    <div class="popover__surface menu" role="menu" aria-label="Context menu">
+      <button class="menu__item" role="menuitem" type="button">Open link in new tab<span class="menu__end kbd">Ctrl↵</span></button>
+      <button class="menu__item" role="menuitem" type="button">Copy address<span class="menu__end kbd">Ctrl C</span></button>
+      <button class="menu__item" role="menuitem" type="button">Save target as…</button>
+      <div class="menu__separator"></div>
+      <button class="menu__item" role="menuitem" type="button">Inspect component<span class="menu__end kbd">F12</span></button>
+    </div>
+  </div>
+
+  <!-- Lab -->
+  <div class="popover theme-shadcn" id="lab-pop" popover="auto" data-placement="bottom" data-mobile-sheet="true">
+    <span class="popover__arrow"></span>
+    <div class="popover__surface pop-pad">
+      <div class="pop-title">Adaptive placement</div><div class="pop-description">The engine selected <strong id="lab-final-placement">bottom-center</strong> after checking viewport collisions.</div>
+      <div class="separator"></div><div class="row row--between text-xs"><span class="muted">Collision padding</span><span class="mono">12px</span></div>
+    </div>
+  </div>
+
+  <!-- Tooltip used by icon-only controls -->
+  <div class="popover tooltip-popover theme-shadcn" id="global-tooltip" popover="manual" data-placement="top">
+    <span class="popover__arrow"></span><div class="popover__surface" role="tooltip" id="global-tooltip-text">Tooltip</div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Pattern copied</div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const doc = document;
+      const root = doc.documentElement;
+      const supportsPopover = typeof HTMLElement.prototype.showPopover === 'function';
+      const openSelector = '.popover:popover-open';
+      const triggerSelector = '[popovertarget]';
+      const viewportPadding = 12;
+      const defaultGap = 12;
+      let raf = 0;
+      let lastContextPoint = { x: 0, y: 0 };
+      let tooltipTrigger = null;
+      let tooltipCloseTimer = 0;
+
+      if (!supportsPopover) {
+        doc.body.innerHTML = '<main style="font:16px system-ui;padding:40px;max-width:720px;margin:auto"><h1>Popover API required</h1><p>This library targets browsers supporting the HTML Popover API. Update Chromium, Firefox, or Safari to a current release.</p></main>';
+        return;
+      }
+
+      const escapeHTML = value => value
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
+
+      function getTrigger(popover) {
+        if (popover.dataset.context === 'true') return doc.getElementById('context-target');
+        return doc.querySelector(`[popovertarget="${CSS.escape(popover.id)}"]`);
+      }
+
+      function parsePlacement(value = 'bottom') {
+        const [side, align = 'center'] = value.split('-');
+        return { side, align };
+      }
+
+      function opposite(side) {
+        return ({ top: 'bottom', bottom: 'top', left: 'right', right: 'left' })[side];
+      }
+
+      function calculateCoords(anchor, floating, side, align, gap) {
+        let x = anchor.left + (anchor.width - floating.width) / 2;
+        let y = anchor.top + (anchor.height - floating.height) / 2;
+
+        if (side === 'top') y = anchor.top - floating.height - gap;
+        if (side === 'bottom') y = anchor.bottom + gap;
+        if (side === 'left') x = anchor.left - floating.width - gap;
+        if (side === 'right') x = anchor.right + gap;
+
+        const vertical = side === 'top' || side === 'bottom';
+        if (vertical) {
+          if (align === 'start') x = anchor.left;
+          if (align === 'end') x = anchor.right - floating.width;
+        } else {
+          if (align === 'start') y = anchor.top;
+          if (align === 'end') y = anchor.bottom - floating.height;
+        }
+        return { x, y };
+      }
+
+      function mainAxisOverflow(coords, floating, side) {
+        if (side === 'top') return viewportPadding - coords.y;
+        if (side === 'bottom') return coords.y + floating.height + viewportPadding - innerHeight;
+        if (side === 'left') return viewportPadding - coords.x;
+        return coords.x + floating.width + viewportPadding - innerWidth;
+      }
+
+      function positionPopover(popover) {
+        if (!popover.matches(':popover-open')) return;
+
+        if (popover.dataset.context === 'true') {
+          const surface = popover.querySelector('.popover__surface');
+          const rect = surface.getBoundingClientRect();
+          const x = Math.min(Math.max(lastContextPoint.x, viewportPadding), innerWidth - rect.width - viewportPadding);
+          const y = Math.min(Math.max(lastContextPoint.y, viewportPadding), innerHeight - rect.height - viewportPadding);
+          Object.assign(popover.style, { left: `${x}px`, top: `${y}px`, right: 'auto', bottom: 'auto' });
+          return;
+        }
+
+        const trigger = getTrigger(popover);
+        const surface = popover.querySelector('.popover__surface');
+        if (!trigger || !surface) return;
+
+        if (matchMedia('(max-width: 620px)').matches && popover.dataset.mobileSheet === 'true') {
+          Object.assign(popover.style, { left: '10px', right: '10px', top: 'auto', bottom: '10px' });
+          popover.dataset.side = 'bottom';
+          return;
+        }
+
+        popover.style.right = 'auto';
+        popover.style.bottom = 'auto';
+        const anchorRect = trigger.getBoundingClientRect();
+        const floatingRect = surface.getBoundingClientRect();
+        const preferred = parsePlacement(popover.dataset.placement || 'bottom');
+        const gap = Number(popover.dataset.offset || defaultGap);
+        let side = preferred.side;
+        let coords = calculateCoords(anchorRect, floatingRect, side, preferred.align, gap);
+
+        if (mainAxisOverflow(coords, floatingRect, side) > 0) {
+          const flipped = opposite(side);
+          const flippedCoords = calculateCoords(anchorRect, floatingRect, flipped, preferred.align, gap);
+          if (mainAxisOverflow(flippedCoords, floatingRect, flipped) < mainAxisOverflow(coords, floatingRect, side)) {
+            side = flipped;
+            coords = flippedCoords;
+          }
+        }
+
+        coords.x = Math.min(Math.max(coords.x, viewportPadding), innerWidth - floatingRect.width - viewportPadding);
+        coords.y = Math.min(Math.max(coords.y, viewportPadding), innerHeight - floatingRect.height - viewportPadding);
+
+        Object.assign(popover.style, { left: `${Math.round(coords.x)}px`, top: `${Math.round(coords.y)}px` });
+        popover.dataset.side = side;
+
+        const anchorCenterX = anchorRect.left + anchorRect.width / 2 - coords.x;
+        const anchorCenterY = anchorRect.top + anchorRect.height / 2 - coords.y;
+        const arrowPadding = 16;
+        const arrowX = Math.min(Math.max(anchorCenterX, arrowPadding), floatingRect.width - arrowPadding);
+        const arrowY = Math.min(Math.max(anchorCenterY, arrowPadding), floatingRect.height - arrowPadding);
+        popover.style.setProperty('--arrow-x', `${arrowX}px`);
+        popover.style.setProperty('--arrow-y', `${arrowY}px`);
+        popover.style.setProperty('--origin-x', `${arrowX}px`);
+        popover.style.setProperty('--origin-y', `${arrowY}px`);
+
+        if (popover.id === 'lab-pop') {
+          const output = doc.getElementById('lab-final-placement');
+          output.textContent = `${side}-${preferred.align}`;
+        }
+      }
+
+      function positionAllOpen() {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => doc.querySelectorAll(openSelector).forEach(positionPopover));
+      }
+
+      function setTriggerState(popover, open) {
+        const trigger = getTrigger(popover);
+        if (trigger) trigger.setAttribute('aria-expanded', String(open));
+      }
+
+      function focusFirstMenuItem(popover) {
+        const menu = popover.querySelector('[role="menu"]');
+        if (!menu) return;
+        const item = menu.querySelector('[role^="menuitem"]:not([disabled])');
+        item?.focus({ preventScroll: true });
+      }
+
+      doc.querySelectorAll('.popover').forEach(popover => {
+        popover.addEventListener('toggle', event => {
+          const open = event.newState === 'open';
+          setTriggerState(popover, open);
+          if (open) {
+            requestAnimationFrame(() => {
+              positionPopover(popover);
+              if (popover.querySelector('[role="menu"]') && popover.id !== 'pop-context') focusFirstMenuItem(popover);
+            });
+          }
+        });
+      });
+
+      doc.addEventListener('keydown', event => {
+        const open = event.target.closest?.(openSelector);
+        if (event.key === 'Escape' && open) {
+          event.preventDefault();
+          const trigger = getTrigger(open);
+          open.hidePopover();
+          trigger?.focus({ preventScroll: true });
+          return;
+        }
+
+        const menu = event.target.closest?.('[role="menu"]');
+        if (!menu) return;
+        const items = [...menu.querySelectorAll('[role^="menuitem"]:not([disabled])')];
+        const current = items.indexOf(doc.activeElement);
+        let next = current;
+        if (event.key === 'ArrowDown') next = (current + 1) % items.length;
+        else if (event.key === 'ArrowUp') next = (current - 1 + items.length) % items.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = items.length - 1;
+        else return;
+        event.preventDefault();
+        items[next]?.focus();
+      });
+
+      doc.addEventListener('click', event => {
+        const close = event.target.closest('[data-close-popover]');
+        if (close) close.closest('.popover')?.hidePopover();
+
+        const menuItem = event.target.closest('[role^="menuitem"]');
+        if (menuItem) menuItem.closest('.popover')?.hidePopover();
+      });
+
+      addEventListener('resize', positionAllOpen, { passive: true });
+      addEventListener('scroll', positionAllOpen, { passive: true, capture: true });
+
+      // Theme, density, and motion controls.
+      doc.getElementById('theme-toggle').addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      });
+      doc.getElementById('density-toggle').addEventListener('click', event => {
+        const compact = root.dataset.density !== 'compact';
+        root.dataset.density = compact ? 'compact' : 'comfortable';
+        event.currentTarget.setAttribute('aria-pressed', String(compact));
+        positionAllOpen();
+      });
+      doc.getElementById('motion-toggle').addEventListener('click', event => {
+        const reduced = root.dataset.motion !== 'reduced';
+        root.dataset.motion = reduced ? 'reduced' : 'full';
+        event.currentTarget.setAttribute('aria-pressed', String(reduced));
+      });
+
+      // Gallery filtering.
+      const cards = [...doc.querySelectorAll('.showcase-card')];
+      const search = doc.getElementById('pattern-search');
+      const filter = doc.getElementById('pattern-filter');
+      function filterCards() {
+        const query = search.value.trim().toLowerCase();
+        const kind = filter.value;
+        cards.forEach(card => {
+          const matchesText = !query || card.dataset.search.includes(query) || card.textContent.toLowerCase().includes(query);
+          const matchesKind = kind === 'all' || card.dataset.kind === kind;
+          card.dataset.hidden = String(!(matchesText && matchesKind));
+        });
+      }
+      search.addEventListener('input', filterCards);
+      filter.addEventListener('change', filterCards);
+
+      // Open one visible random demo.
+      doc.getElementById('open-random').addEventListener('click', () => {
+        const visible = cards.filter(card => card.dataset.hidden !== 'true');
+        const card = visible[Math.floor(Math.random() * visible.length)];
+        const trigger = card?.querySelector(triggerSelector);
+        if (trigger) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => trigger.click(), 260);
+        }
+      });
+
+      // Copy a self-contained trigger + popover markup fragment.
+      const toast = doc.getElementById('toast');
+      let toastTimer = 0;
+      function showToast(message) {
+        toast.textContent = message;
+        toast.dataset.show = 'true';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.dataset.show = 'false', 1600);
+      }
+      doc.querySelectorAll('.copy-pattern').forEach(button => {
+        button.addEventListener('click', async () => {
+          const id = button.dataset.copy;
+          const popover = doc.getElementById(id);
+          const trigger = doc.querySelector(`[popovertarget="${CSS.escape(id)}"]`);
+          const markup = `${trigger?.outerHTML || ''}\n${popover?.outerHTML || ''}`;
+          try {
+            await navigator.clipboard.writeText(markup);
+            showToast('Pattern HTML copied');
+          } catch {
+            const textarea = doc.createElement('textarea');
+            textarea.value = markup;
+            doc.body.append(textarea);
+            textarea.select();
+            doc.execCommand('copy');
+            textarea.remove();
+            showToast('Pattern HTML copied');
+          }
+        });
+      });
+
+      // Context menu at pointer coordinates.
+      const contextTarget = doc.getElementById('context-target');
+      const contextPopover = doc.getElementById('pop-context');
+      contextTarget.addEventListener('contextmenu', event => {
+        event.preventDefault();
+        lastContextPoint = { x: event.clientX, y: event.clientY };
+        if (contextPopover.matches(':popover-open')) contextPopover.hidePopover();
+        contextPopover.showPopover();
+        requestAnimationFrame(() => {
+          positionPopover(contextPopover);
+          focusFirstMenuItem(contextPopover);
+        });
+      });
+      contextTarget.addEventListener('click', event => {
+        if (contextPopover.matches(':popover-open')) {
+          contextPopover.hidePopover();
+          return;
+        }
+        const rect = event.currentTarget.getBoundingClientRect();
+        lastContextPoint = { x: rect.left + rect.width / 2, y: rect.bottom + 8 };
+        contextPopover.showPopover();
+      });
+
+      // Placement lab controls.
+      let labSide = 'bottom';
+      let labAlign = 'center';
+      const labPopover = doc.getElementById('lab-pop');
+      function updateLabPlacement() {
+        labPopover.dataset.placement = labAlign === 'center' ? labSide : `${labSide}-${labAlign}`;
+        positionPopover(labPopover);
+      }
+      function bindSegment(id, setValue) {
+        doc.getElementById(id).addEventListener('click', event => {
+          const button = event.target.closest('[data-value]');
+          if (!button) return;
+          event.currentTarget.querySelectorAll('.btn').forEach(item => item.classList.remove('btn--primary'));
+          button.classList.add('btn--primary');
+          setValue(button.dataset.value);
+          updateLabPlacement();
+        });
+      }
+      bindSegment('lab-side', value => labSide = value);
+      bindSegment('lab-align', value => labAlign = value);
+      doc.getElementById('lab-arrow').addEventListener('change', event => {
+        labPopover.querySelector('.popover__arrow').hidden = !event.target.checked;
+      });
+      doc.getElementById('lab-sheet').addEventListener('change', event => {
+        labPopover.dataset.mobileSheet = String(event.target.checked);
+        positionPopover(labPopover);
+      });
+
+      // Tooltip helper for copy buttons. It remains open while pointer crosses onto the tooltip.
+      const tooltip = doc.getElementById('global-tooltip');
+      const tooltipText = doc.getElementById('global-tooltip-text');
+      function openTooltip(trigger, text) {
+        clearTimeout(tooltipCloseTimer);
+        tooltipTrigger = trigger;
+        tooltipText.textContent = text;
+        tooltip.dataset.placement = 'top';
+        tooltip.dataset.virtualTrigger = 'true';
+        if (!tooltip.matches(':popover-open')) tooltip.showPopover();
+        requestAnimationFrame(() => {
+          const surface = tooltip.querySelector('.popover__surface');
+          const a = trigger.getBoundingClientRect();
+          const f = surface.getBoundingClientRect();
+          const x = Math.min(Math.max(a.left + (a.width - f.width) / 2, viewportPadding), innerWidth - f.width - viewportPadding);
+          const y = Math.max(a.top - f.height - 10, viewportPadding);
+          Object.assign(tooltip.style, { left: `${x}px`, top: `${y}px` });
+          tooltip.dataset.side = 'top';
+          tooltip.style.setProperty('--arrow-x', `${a.left + a.width / 2 - x}px`);
+        });
+      }
+      function scheduleTooltipClose() {
+        clearTimeout(tooltipCloseTimer);
+        tooltipCloseTimer = setTimeout(() => {
+          if (tooltip.matches(':popover-open')) tooltip.hidePopover();
+          tooltipTrigger = null;
+        }, 100);
+      }
+      doc.querySelectorAll('.copy-pattern').forEach(button => {
+        button.addEventListener('mouseenter', () => openTooltip(button, 'Copy trigger and popover HTML'));
+        button.addEventListener('focus', () => openTooltip(button, 'Copy trigger and popover HTML'));
+        button.addEventListener('mouseleave', scheduleTooltipClose);
+        button.addEventListener('blur', scheduleTooltipClose);
+      });
+      tooltip.addEventListener('mouseenter', () => clearTimeout(tooltipCloseTimer));
+      tooltip.addEventListener('mouseleave', scheduleTooltipClose);
+
+      // Spotlight is manual, so its control explicitly toggles it.
+      const spotlight = doc.getElementById('spotlight-pop');
+      const spotlightTrigger = doc.querySelector('[popovertarget="spotlight-pop"]');
+      spotlightTrigger.addEventListener('click', event => {
+        event.preventDefault();
+        spotlight.matches(':popover-open') ? spotlight.hidePopover() : spotlight.showPopover();
+      });
+
+      // Expose a tiny integration API for experimentation in DevTools.
+      window.PopoverLibrary = Object.freeze({
+        open(id) { const el = doc.getElementById(id); if (el && !el.matches(':popover-open')) el.showPopover(); },
+        close(id) { const el = doc.getElementById(id); if (el?.matches(':popover-open')) el.hidePopover(); },
+        reposition: positionAllOpen,
+        setPlacement(id, placement) {
+          const popover = doc.getElementById(id);
+          if (!popover) return;
+          popover.dataset.placement = placement;
+          positionPopover(popover);
+        },
+        escapeHTML
+      });
+    })();
+  </script>
+</body>
+</html>

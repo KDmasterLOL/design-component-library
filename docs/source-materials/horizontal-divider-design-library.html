@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Horizontal Divider Design Library</title>
+<style>
+:root {
+  --bg: #0b0d12;
+  --surface: #121620;
+  --surface-2: #181e2a;
+  --text: #eef2f8;
+  --muted: #98a2b3;
+  --line: #2a3342;
+  --accent: #7c9cff;
+  --accent-2: #c27cff;
+  --success: #5de4a8;
+  --danger: #ff6b81;
+  --warning: #ffd166;
+  --radius: 18px;
+  --shadow: 0 20px 55px rgb(0 0 0 / .28);
+  --code-bg: #090b10;
+}
+html[data-theme="light"] {
+  --bg: #f2f4f8;
+  --surface: #ffffff;
+  --surface-2: #f7f8fb;
+  --text: #172033;
+  --muted: #667085;
+  --line: #d8dee8;
+  --accent: #4969e8;
+  --accent-2: #9a4bd9;
+  --shadow: 0 20px 55px rgb(25 35 55 / .12);
+  --code-bg: #111827;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 10% -10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 34rem),
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 30rem),
+    var(--bg);
+  font: 15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+button, input, select { font: inherit; }
+button { color: inherit; }
+.shell { width: min(1500px, calc(100% - 32px)); margin: 0 auto; }
+.hero { padding: 72px 0 34px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--muted); background: color-mix(in srgb, var(--surface) 80%, transparent);
+  backdrop-filter: blur(16px); font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+}
+h1 { margin: 18px 0 10px; max-width: 950px; font-size: clamp(40px, 7vw, 88px); line-height: .94; letter-spacing: -.065em; }
+.hero p { max-width: 760px; margin: 0; color: var(--muted); font-size: clamp(16px, 2vw, 20px); }
+.toolbar {
+  position: sticky; top: 12px; z-index: 10;
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  margin: 24px 0 36px; padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  border-radius: 16px; background: color-mix(in srgb, var(--surface) 84%, transparent);
+  backdrop-filter: blur(18px); box-shadow: var(--shadow);
+}
+.search {
+  min-width: 220px; flex: 1; color: var(--text); background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px; outline: none;
+}
+.search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
+.control {
+  border: 1px solid var(--line); border-radius: 11px; background: var(--surface-2);
+  padding: 9px 11px; cursor: pointer;
+}
+.control:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.stats { color: var(--muted); font-variant-numeric: tabular-nums; }
+.section { margin: 0 0 52px; }
+.section-title { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 16px; }
+.section-title h2 { margin: 0; font-size: 24px; letter-spacing: -.025em; }
+.section-title p { margin: 0; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card {
+  min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); box-shadow: 0 1px 0 rgb(255 255 255 / .03);
+}
+.preview {
+  min-height: 150px; display: grid; align-content: center; padding: 34px 26px;
+  background:
+    linear-gradient(90deg, transparent 49.7%, color-mix(in srgb, var(--line) 22%, transparent) 50%, transparent 50.3%),
+    linear-gradient(0deg, transparent 49.7%, color-mix(in srgb, var(--line) 18%, transparent) 50%, transparent 50.3%),
+    var(--surface-2);
+  background-size: 28px 28px;
+}
+.preview.paper { background: #f4ecd9; color: #322a1f; }
+.preview.ink { background: #0a0a0c; color: #f6f6f6; }
+.preview.neon { background: radial-gradient(circle, #151429, #050509 68%); color: white; }
+.meta { display: flex; align-items: start; justify-content: space-between; gap: 12px; padding: 16px; }
+.meta h3 { margin: 0 0 4px; font-size: 15px; }
+.meta p { margin: 0; color: var(--muted); font-size: 12px; }
+.copy {
+  flex: none; padding: 7px 9px; border: 1px solid var(--line); border-radius: 9px;
+  background: var(--surface-2); cursor: pointer; font-size: 12px;
+}
+.copy:hover { border-color: var(--accent); }
+.code {
+  display: none; margin: 0; padding: 14px 16px; max-height: 250px; overflow: auto;
+  color: #d7e1ff; background: var(--code-bg); border-top: 1px solid var(--line);
+  font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre;
+}
+.card.open .code { display: block; }
+.card[hidden] { display: none; }
+.footer { padding: 10px 0 70px; color: var(--muted); }
+
+/* Shared divider reset */
+.preview hr { width: 100%; margin: 0; border: 0; overflow: visible; }
+
+/* 01–10: Fundamentals */
+.hr-hairline { height: 1px; background: currentColor; opacity: .32; }
+.hr-inset { height: 1px; background: linear-gradient(90deg, transparent, currentColor 16%, currentColor 84%, transparent); opacity: .5; }
+.hr-soft { height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 60%, currentColor), transparent); }
+.hr-thick { height: 4px; border-radius: 999px; background: currentColor; opacity: .68; }
+.hr-double { height: 5px; border-block: 1px solid currentColor; opacity: .45; }
+.hr-dashed { border-top: 2px dashed currentColor !important; opacity: .46; }
+.hr-dotted { border-top: 3px dotted currentColor !important; opacity: .52; }
+.hr-gapped { height: 2px; background: repeating-linear-gradient(90deg, currentColor 0 14px, transparent 14px 24px); opacity: .5; }
+.hr-fade-left { height: 2px; background: linear-gradient(90deg, currentColor, transparent); opacity: .55; }
+.hr-fade-right { height: 2px; background: linear-gradient(90deg, transparent, currentColor); opacity: .55; }
+
+/* 11–20: Geometric */
+.hr-diamond { position: relative; height: 1px; background: currentColor; opacity: .55; }
+.hr-diamond::after { content:""; position:absolute; left:50%; top:50%; width:11px; height:11px; background:var(--surface-2); border:2px solid currentColor; transform:translate(-50%,-50%) rotate(45deg); }
+.hr-circle { position: relative; height: 1px; background: currentColor; opacity: .55; }
+.hr-circle::after { content:""; position:absolute; left:50%; top:50%; width:10px; height:10px; border-radius:50%; background:currentColor; transform:translate(-50%,-50%); box-shadow:0 0 0 5px var(--surface-2); }
+.hr-squares { height: 8px; background: repeating-linear-gradient(90deg, currentColor 0 8px, transparent 8px 16px); opacity:.38; }
+.hr-chevron { height: 12px; background: linear-gradient(135deg, transparent 6px, currentColor 0 8px, transparent 0) 0 0/16px 16px repeat-x; opacity:.48; }
+.hr-zigzag { height: 10px; background: linear-gradient(135deg, transparent 75%, currentColor 0) 0 0/12px 12px, linear-gradient(45deg, transparent 75%, currentColor 0) 6px 0/12px 12px; opacity:.52; }
+.hr-saw { height: 9px; background: conic-gradient(from 45deg at 50% 100%, transparent 90deg, currentColor 0 180deg, transparent 0) 0 0/18px 100%; opacity:.48; }
+.hr-caps { position:relative; height:2px; background:currentColor; opacity:.5; }
+.hr-caps::before,.hr-caps::after { content:""; position:absolute; top:50%; width:8px; height:8px; border:2px solid currentColor; border-radius:50%; background:var(--surface-2); transform:translateY(-50%); }
+.hr-caps::before { left:0; } .hr-caps::after { right:0; }
+.hr-center-gap { height:1px; background:linear-gradient(90deg,currentColor 0 43%,transparent 43% 57%,currentColor 57%); opacity:.5; }
+.hr-brackets { position:relative; height:1px; background:currentColor; opacity:.52; }
+.hr-brackets::before,.hr-brackets::after { content:"";position:absolute;top:-5px;width:8px;height:10px;border-block:1px solid currentColor; }
+.hr-brackets::before{left:0;border-left:1px solid currentColor}.hr-brackets::after{right:0;border-right:1px solid currentColor}
+.hr-step { height:8px; background:linear-gradient(90deg,currentColor 0 32%,transparent 32% 34%,currentColor 34% 66%,transparent 66% 68%,currentColor 68%); clip-path:polygon(0 40%,32% 40%,32% 0,34% 0,34% 40%,66% 40%,66% 100%,68% 100%,68% 40%,100% 40%,100% 60%,68% 60%,68% 100%,66% 100%,66% 60%,34% 60%,34% 0,32% 0,32% 60%,0 60%); opacity:.52; }
+
+/* 21–30: Gradient & color */
+.hr-spectrum { height:3px; border-radius:99px; background:linear-gradient(90deg,#ff4d8d,#ffb84d,#5de4a8,#4db8ff,#a56bff); }
+.hr-sunset { height:4px; border-radius:99px; background:linear-gradient(90deg,#ff5f6d,#ffc371); box-shadow:0 5px 18px rgb(255 124 92 / .3); }
+.hr-aurora { height:3px; background:linear-gradient(90deg,transparent,#55efc4,#74b9ff,#a29bfe,transparent); filter:saturate(1.2); }
+.hr-metal { height:5px; border-radius:99px; background:linear-gradient(#fafafa,#828892 45%,#181b20 55%,#d9dde3); box-shadow:0 1px 0 #fff8 inset,0 -1px 0 #0008 inset; }
+.hr-gold { height:3px; background:linear-gradient(90deg,transparent,#8f6514,#f9e08e,#fff8c9,#c18d27,transparent); }
+.hr-holographic { height:5px; border-radius:99px; background:linear-gradient(100deg,#ff7eb3,#65d6ff,#7af8a0,#ffe66d,#c77dff,#ff7eb3); background-size:240% 100%; animation:holo 5s linear infinite; }
+.hr-glow { height:2px;background:#67e8f9;box-shadow:0 0 5px #67e8f9,0 0 16px #22d3ee,0 0 35px #0891b2; }
+.hr-hot { height:2px;background:#ff3d81;box-shadow:0 0 5px #ff3d81,0 0 18px #ff005d; }
+.hr-duotone { height:4px;background:linear-gradient(90deg,var(--accent) 0 50%,var(--accent-2) 50%); }
+.hr-prism { height:8px;background:linear-gradient(135deg,#ff4d8d 0 20%,#ffc857 20% 40%,#51e898 40% 60%,#4da6ff 60% 80%,#b875ff 80%); clip-path:polygon(0 35%,100% 0,100% 65%,0 100%); }
+@keyframes holo { to { background-position:240% 0; } }
+
+/* 31–40: Editorial & text */
+.divider-label { display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.16em;white-space:nowrap; }
+.divider-label::before,.divider-label::after { content:"";height:1px;flex:1;background:currentColor;opacity:.42; }
+.divider-label.left::before { flex:.18; }
+.divider-label.right::after { flex:.18; }
+.divider-label.pill span { padding:6px 12px;border:1px solid currentColor;border-radius:999px; }
+.divider-label.box span { padding:5px 9px;border:1px solid currentColor; }
+.divider-label.marker span { color:var(--text);background:linear-gradient(transparent 56%,color-mix(in srgb,var(--warning) 60%,transparent) 0); }
+.divider-or { display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;color:var(--muted);font:700 11px/1 ui-monospace,monospace;text-transform:uppercase; }
+.divider-or::before,.divider-or::after { content:"";height:1px;background:currentColor;opacity:.4; }
+.hr-asterism { text-align:center;color:currentColor;line-height:1;letter-spacing:.65em;opacity:.65; }
+.hr-asterism::after { content:"⁂"; letter-spacing:0; font-size:23px; }
+.hr-stars { text-align:center;line-height:1;color:currentColor;opacity:.6; }
+.hr-stars::after { content:"✦  ✧  ✦"; background:var(--surface-2); padding:0 12px; }
+.hr-stars { border-top:1px solid currentColor !important; }
+.hr-quote { position:relative;height:1px;background:currentColor;opacity:.5; }
+.hr-quote::after { content:"“";position:absolute;left:50%;top:50%;transform:translate(-50%,-45%);padding:0 12px;background:var(--surface-2);font:46px/1 Georgia,serif; }
+.hr-chapter { position:relative;height:1px;background:currentColor;opacity:.5; }
+.hr-chapter::after { content:"§";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0 12px;background:var(--surface-2);font:20px Georgia,serif; }
+
+/* 41–50: Ornamental & themed */
+.hr-flourish { height:26px; background:center/220px 26px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='26' viewBox='0 0 220 26'%3E%3Cg fill='none' stroke='%239aa4b2' stroke-width='1.3'%3E%3Cpath d='M0 13h75c18 0 19-11 35-11s17 11 35 11h75'/%3E%3Cpath d='M0 13h75c18 0 19 11 35 11s17-11 35-11h75'/%3E%3C/g%3E%3Ccircle cx='110' cy='13' r='2.7' fill='%239aa4b2'/%3E%3C/svg%3E"); }
+.hr-artdeco { height:24px;background:center/260px 24px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='24'%3E%3Cg fill='none' stroke='%23d6b45f'%3E%3Cpath d='M0 12h92l12-10 12 10h28l12-10 12 10h92'/%3E%3Cpath d='M0 16h96l8-7 8 7h36l8-7 8 7h96' opacity='.55'/%3E%3C/g%3E%3C/svg%3E"); }
+.hr-victorian { height:28px;background:center/280px 28px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='28'%3E%3Cg fill='none' stroke='%23755d46' stroke-width='1.2'%3E%3Cpath d='M0 14h95c15 0 17-12 30-12 10 0 15 8 15 12 0-4 5-12 15-12 13 0 15 12 30 12h95'/%3E%3Cpath d='M105 14c7 0 8 12 20 12 10 0 15-8 15-12 0 4 5 12 15 12 12 0 13-12 20-12'/%3E%3C/g%3E%3C/svg%3E"); }
+.hr-japanese { height:16px;background:linear-gradient(90deg,transparent,currentColor 15% 44%,transparent 44% 48%,currentColor 48% 52%,transparent 52% 56%,currentColor 56% 85%,transparent) center/100% 1px no-repeat; position:relative;opacity:.58; }
+.hr-japanese::after { content:"◉";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:13px;background:var(--surface-2);padding:0 10px; }
+.hr-celtic { height:20px;background:repeating-linear-gradient(45deg,transparent 0 5px,currentColor 5px 7px,transparent 7px 12px),repeating-linear-gradient(-45deg,transparent 0 5px,currentColor 5px 7px,transparent 7px 12px);background-size:18px 18px;clip-path:inset(7px 0);opacity:.42; }
+.hr-rune { height:20px; display:flex; align-items:center; justify-content:center; color:currentColor; opacity:.55; letter-spacing:.65em; font:16px serif; }
+.hr-rune::after { content:"᛫ ᚱ ᛫ ᛟ ᛫ ᚾ ᛫"; }
+.hr-pixel { height:10px;background:linear-gradient(90deg,currentColor 0 12%,transparent 12% 14%,currentColor 14% 23%,transparent 23% 25%,currentColor 25% 48%,transparent 48% 52%,currentColor 52% 75%,transparent 75% 77%,currentColor 77% 86%,transparent 86% 88%,currentColor 88%);image-rendering:pixelated;opacity:.55; }
+.hr-terminal { position:relative;height:1px;background:#4ade80;box-shadow:0 0 10px #22c55e; }
+.hr-terminal::after { content:"root@system:~$";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0 10px;background:#050807;color:#4ade80;font:11px ui-monospace,monospace; }
+.hr-blueprint { height:9px;border-block:1px solid #68a9ff;background:repeating-linear-gradient(90deg,#68a9ff 0 1px,transparent 1px 12px);opacity:.68; }
+.hr-circuit { position:relative;height:16px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat;opacity:.58; }
+.hr-circuit::before,.hr-circuit::after { content:"";position:absolute;top:4px;width:8px;height:8px;border:1px solid currentColor;border-radius:2px;background:var(--surface-2); }
+.hr-circuit::before{left:25%}.hr-circuit::after{right:25%}
+
+/* 51–60: Natural, material, expressive */
+.hr-wave { height:14px;background:radial-gradient(10px 7px at 10px 9px,transparent 98%,currentColor) 0 0/20px 14px repeat-x;opacity:.44; }
+.hr-rope { height:9px;border-radius:99px;background:repeating-linear-gradient(45deg,#8b6744 0 5px,#c29b6c 5px 10px);box-shadow:0 1px 2px #0008; }
+.hr-papertear { height:12px;background:linear-gradient(135deg,transparent 50%,currentColor 0) 0 0/12px 12px,linear-gradient(45deg,currentColor 50%,transparent 0) 6px 0/12px 12px;filter:drop-shadow(0 2px 1px rgb(0 0 0/.15));opacity:.32; }
+.hr-stitch { height:8px;border-top:2px dashed currentColor!important;border-bottom:2px dashed currentColor!important;opacity:.38; }
+.hr-brush { height:12px;background:linear-gradient(90deg,transparent 0,currentColor 5% 93%,transparent),linear-gradient(88deg,transparent 25%,currentColor 25% 75%,transparent 75%);clip-path:polygon(0 45%,5% 22%,18% 34%,35% 12%,52% 30%,69% 8%,86% 28%,100% 52%,91% 72%,70% 63%,51% 88%,28% 66%,8% 82%);opacity:.55; }
+.hr-inkdrop { position:relative;height:2px;background:currentColor;opacity:.52; }
+.hr-inkdrop::before,.hr-inkdrop::after { content:"";position:absolute;border-radius:50%;background:currentColor; }
+.hr-inkdrop::before{width:7px;height:7px;left:22%;top:-3px}.hr-inkdrop::after{width:4px;height:4px;right:31%;top:-1px}
+.hr-leaves { height:26px;background:center/250px 26px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='26'%3E%3Cg fill='none' stroke='%236f9b6d' stroke-width='1.2'%3E%3Cpath d='M0 13h250'/%3E%3Cpath d='M80 13c-8-12-18-8-18-8 1 8 8 13 18 8Zm22 0c-7 11-17 8-17 8 0-8 7-12 17-8Zm68 0c8-12 18-8 18-8-1 8-8 13-18 8Zm-22 0c7 11 17 8 17 8 0-8-7-12-17-8Z'/%3E%3C/g%3E%3Ccircle cx='125' cy='13' r='3' fill='%236f9b6d'/%3E%3C/svg%3E"); }
+.hr-mountains { height:22px;background:linear-gradient(135deg,transparent 48%,currentColor 49% 51%,transparent 52%) 0 0/44px 22px repeat-x;opacity:.42; }
+.hr-rain { height:12px;background:repeating-linear-gradient(110deg,transparent 0 10px,currentColor 10px 11px,transparent 11px 18px);opacity:.38; }
+.hr-soundwave { height:24px;background:linear-gradient(90deg,transparent,currentColor,transparent) center/100% 1px no-repeat; position:relative; }
+.hr-soundwave::after { content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 6px,currentColor 6px 8px,transparent 8px 13px);clip-path:polygon(0 45%,5% 30%,10% 44%,15% 12%,20% 38%,25% 5%,30% 32%,35% 15%,40% 43%,45% 22%,50% 48%,55% 22%,60% 43%,65% 15%,70% 32%,75% 5%,80% 38%,85% 12%,90% 44%,95% 30%,100% 45%,100% 55%,95% 70%,90% 56%,85% 88%,80% 62%,75% 95%,70% 68%,65% 85%,60% 57%,55% 78%,50% 52%,45% 78%,40% 57%,35% 85%,30% 68%,25% 95%,20% 62%,15% 88%,10% 56%,5% 70%,0 55%);opacity:.48; }
+
+/* 61–66: Animation */
+.hr-scan { height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);background-size:35% 100%;background-repeat:no-repeat;animation:scan 2.2s ease-in-out infinite; }
+.hr-loading { height:3px;background:linear-gradient(90deg,var(--accent) 0 25%,transparent 25% 50%,var(--accent-2) 50% 75%,transparent 75%);background-size:200% 100%;animation:slide 1.6s linear infinite; }
+.hr-pulse { height:2px;background:currentColor;animation:pulse 1.8s ease-in-out infinite; }
+.hr-marquee { height:6px;background:repeating-linear-gradient(90deg,var(--accent) 0 12px,transparent 12px 22px);background-size:44px 100%;animation:marquee 1s linear infinite; }
+.hr-laser { height:1px;background:#fff;box-shadow:0 0 4px #fff,0 0 12px var(--accent),0 0 28px var(--accent);animation:laser 1.6s ease-in-out infinite;transform-origin:center; }
+.hr-shimmer { height:5px;border-radius:99px;background:linear-gradient(90deg,var(--line) 25%,var(--accent) 50%,var(--line) 75%);background-size:200% 100%;animation:shimmer 1.8s linear infinite; }
+@keyframes scan { 0%,100%{background-position:-50% 0}50%{background-position:150% 0} }
+@keyframes slide { to{background-position:-200% 0} }
+@keyframes pulse { 0%,100%{opacity:.18;transform:scaleX(.75)}50%{opacity:.85;transform:scaleX(1)} }
+@keyframes marquee { to{background-position:44px 0} }
+@keyframes laser { 0%,100%{transform:scaleX(.3);opacity:.45}50%{transform:scaleX(1);opacity:1} }
+@keyframes shimmer { to{background-position:-200% 0} }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.001ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; } }
+@media (max-width: 1050px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width: 680px) { .grid { grid-template-columns:1fr; } .hero{padding-top:45px}.toolbar{top:6px}.section-title{display:block}.section-title p{margin-top:4px} }
+</style>
+</head>
+<body>
+<header class="hero shell">
+  <span class="eyebrow">CSS + SVG · semantic & decorative</span>
+  <h1>Horizontal Divider Design Library</h1>
+  <p>A self-contained catalogue of reusable horizontal rules, separators, ornamental breaks, editorial dividers, themed lines, and motion effects.</p>
+</header>
+
+<main class="shell">
+  <div class="toolbar">
+    <input id="search" class="search" type="search" placeholder="Search styles, e.g. neon, editorial, dashed…" aria-label="Search divider styles">
+    <button class="control" id="theme" type="button">Toggle theme</button>
+    <button class="control" id="motion" type="button">Pause motion</button>
+    <span class="stats"><strong id="count">0</strong> designs</span>
+  </div>
+
+  <section class="section" data-section>
+    <div class="section-title"><div><h2>Fundamentals</h2><p>Minimal rules for layouts, forms, settings, and prose.</p></div></div>
+    <div class="grid">
+      <article class="card" data-name="hairline minimal subtle"><div class="preview"><hr class="hr-hairline"></div><div class="meta"><div><h3>Hairline</h3><p>Quiet, neutral boundary.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-hairline"&gt;
+.hr-hairline { border:0; height:1px; background:currentColor; opacity:.32; }</pre></article>
+      <article class="card" data-name="inset fading minimal"><div class="preview"><hr class="hr-inset"></div><div class="meta"><div><h3>Inset Fade</h3><p>Soft edges, stable center.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-inset"&gt;
+.hr-inset { border:0; height:1px; background:linear-gradient(90deg,transparent,currentColor 16% 84%,transparent); opacity:.5; }</pre></article>
+      <article class="card" data-name="soft accent gradient"><div class="preview"><hr class="hr-soft"></div><div class="meta"><div><h3>Soft Accent</h3><p>Low-contrast color focus.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-soft"&gt;
+.hr-soft { border:0; height:1px; background:linear-gradient(90deg,transparent,#7c9cff,transparent); }</pre></article>
+      <article class="card" data-name="thick rounded bold"><div class="preview"><hr class="hr-thick"></div><div class="meta"><div><h3>Rounded Bar</h3><p>Strong section boundary.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-thick"&gt;
+.hr-thick { border:0; height:4px; border-radius:999px; background:currentColor; opacity:.68; }</pre></article>
+      <article class="card" data-name="double editorial classic"><div class="preview"><hr class="hr-double"></div><div class="meta"><div><h3>Double Rule</h3><p>Classic editorial separator.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-double"&gt;
+.hr-double { border:0; height:5px; border-block:1px solid currentColor; opacity:.45; }</pre></article>
+      <article class="card" data-name="dashed utility form"><div class="preview"><hr class="hr-dashed"></div><div class="meta"><div><h3>Dashed</h3><p>Informal or secondary split.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-dashed"&gt;
+.hr-dashed { border:0; border-top:2px dashed currentColor; opacity:.46; }</pre></article>
+      <article class="card" data-name="dotted utility friendly"><div class="preview"><hr class="hr-dotted"></div><div class="meta"><div><h3>Dotted</h3><p>Light, friendly rhythm.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-dotted"&gt;
+.hr-dotted { border:0; border-top:3px dotted currentColor; opacity:.52; }</pre></article>
+      <article class="card" data-name="gapped segmented"><div class="preview"><hr class="hr-gapped"></div><div class="meta"><div><h3>Segmented</h3><p>Technical repeated units.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-gapped"&gt;
+.hr-gapped { border:0; height:2px; background:repeating-linear-gradient(90deg,currentColor 0 14px,transparent 14px 24px); }</pre></article>
+      <article class="card" data-name="fade left asymmetrical"><div class="preview"><hr class="hr-fade-left"></div><div class="meta"><div><h3>Fade Left</h3><p>Directional visual flow.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-fade-left"&gt;
+.hr-fade-left { border:0; height:2px; background:linear-gradient(90deg,currentColor,transparent); }</pre></article>
+      <article class="card" data-name="fade right asymmetrical"><div class="preview"><hr class="hr-fade-right"></div><div class="meta"><div><h3>Fade Right</h3><p>Opposite reading direction.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-fade-right"&gt;
+.hr-fade-right { border:0; height:2px; background:linear-gradient(90deg,transparent,currentColor); }</pre></article>
+    </div>
+  </section>
+
+  <section class="section" data-section>
+    <div class="section-title"><div><h2>Geometric</h2><p>Dividers based on shapes, repetition, and constructed rhythm.</p></div></div>
+    <div class="grid">
+      <article class="card" data-name="diamond geometric centered"><div class="preview"><hr class="hr-diamond"></div><div class="meta"><div><h3>Diamond Center</h3><p>Formal geometric marker.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-diamond"&gt;
+/* Use ::after for the center diamond. */</pre></article>
+      <article class="card" data-name="circle dot centered"><div class="preview"><hr class="hr-circle"></div><div class="meta"><div><h3>Center Dot</h3><p>Compact visual anchor.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-circle"&gt;
+/* Use ::after for a centered circular marker. */</pre></article>
+      <article class="card" data-name="squares checker geometric"><div class="preview"><hr class="hr-squares"></div><div class="meta"><div><h3>Square Rhythm</h3><p>Modular, grid-oriented.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-squares"&gt;
+.hr-squares { border:0; height:8px; background:repeating-linear-gradient(90deg,currentColor 0 8px,transparent 8px 16px); }</pre></article>
+      <article class="card" data-name="chevron arrows direction"><div class="preview"><hr class="hr-chevron"></div><div class="meta"><div><h3>Chevron Track</h3><p>Directional repetition.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-chevron"&gt;
+.hr-chevron { border:0; height:12px; background:linear-gradient(135deg,transparent 6px,currentColor 0 8px,transparent 0) 0/16px 16px repeat-x; }</pre></article>
+      <article class="card" data-name="zigzag geometric playful"><div class="preview"><hr class="hr-zigzag"></div><div class="meta"><div><h3>Zigzag</h3><p>Energetic hard-stop gradient.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-zigzag"&gt;
+/* Two offset linear gradients form the zigzag. */</pre></article>
+      <article class="card" data-name="saw teeth geometric"><div class="preview"><hr class="hr-saw"></div><div class="meta"><div><h3>Sawtooth</h3><p>Sharper repeating geometry.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-saw"&gt;
+.hr-saw { border:0; height:9px; background:conic-gradient(from 45deg at 50% 100%,transparent 90deg,currentColor 0 180deg,transparent 0) 0/18px 100%; }</pre></article>
+      <article class="card" data-name="caps endpoints circle"><div class="preview"><hr class="hr-caps"></div><div class="meta"><div><h3>Endpoint Caps</h3><p>Contained line segment.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-caps"&gt;
+/* Add circular ::before and ::after endpoints. */</pre></article>
+      <article class="card" data-name="center gap split"><div class="preview"><hr class="hr-center-gap"></div><div class="meta"><div><h3>Center Gap</h3><p>Reserved central whitespace.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-center-gap"&gt;
+.hr-center-gap { border:0; height:1px; background:linear-gradient(90deg,currentColor 0 43%,transparent 43% 57%,currentColor 57%); }</pre></article>
+      <article class="card" data-name="brackets technical endpoints"><div class="preview"><hr class="hr-brackets"></div><div class="meta"><div><h3>Bracket Ends</h3><p>Instrument-panel character.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-brackets"&gt;
+/* Add bracket-shaped pseudo-elements at both ends. */</pre></article>
+      <article class="card" data-name="step circuit geometric"><div class="preview"><hr class="hr-step"></div><div class="meta"><div><h3>Step Line</h3><p>Architectural offset rhythm.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-step"&gt;
+/* A clipped solid bar creates stepped geometry. */</pre></article>
+    </div>
+  </section>
+
+  <section class="section" data-section>
+    <div class="section-title"><div><h2>Gradient, Light & Material</h2><p>Color transitions, metallic surfaces, glow, and luminous accents.</p></div></div>
+    <div class="grid">
+      <article class="card" data-name="spectrum rainbow colorful"><div class="preview"><hr class="hr-spectrum"></div><div class="meta"><div><h3>Spectrum</h3><p>Full multi-hue gradient.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-spectrum"&gt;
+.hr-spectrum { border:0; height:3px; border-radius:99px; background:linear-gradient(90deg,#ff4d8d,#ffb84d,#5de4a8,#4db8ff,#a56bff); }</pre></article>
+      <article class="card" data-name="sunset orange pink gradient"><div class="preview"><hr class="hr-sunset"></div><div class="meta"><div><h3>Sunset</h3><p>Warm product-style accent.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-sunset"&gt;
+.hr-sunset { border:0; height:4px; border-radius:99px; background:linear-gradient(90deg,#ff5f6d,#ffc371); }</pre></article>
+      <article class="card" data-name="aurora cool gradient"><div class="preview neon"><hr class="hr-aurora"></div><div class="meta"><div><h3>Aurora</h3><p>Atmospheric cool gradient.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-aurora"&gt;
+.hr-aurora { border:0; height:3px; background:linear-gradient(90deg,transparent,#55efc4,#74b9ff,#a29bfe,transparent); }</pre></article>
+      <article class="card" data-name="metal chrome industrial"><div class="preview ink"><hr class="hr-metal"></div><div class="meta"><div><h3>Chrome</h3><p>Reflective industrial bar.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-metal"&gt;
+/* Layered vertical gradient creates a chrome edge. */</pre></article>
+      <article class="card" data-name="gold luxury elegant"><div class="preview ink"><hr class="hr-gold"></div><div class="meta"><div><h3>Gold Foil</h3><p>Luxury editorial accent.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-gold"&gt;
+.hr-gold { border:0; height:3px; background:linear-gradient(90deg,transparent,#8f6514,#f9e08e,#fff8c9,#c18d27,transparent); }</pre></article>
+      <article class="card" data-name="holographic animated gradient"><div class="preview ink"><hr class="hr-holographic"></div><div class="meta"><div><h3>Holographic</h3><p>Animated iridescent band.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-holographic"&gt;
+/* Animate a wide multicolor gradient background. */</pre></article>
+      <article class="card" data-name="cyan glow neon cyber"><div class="preview neon"><hr class="hr-glow"></div><div class="meta"><div><h3>Cyan Glow</h3><p>Cyberpunk luminous rule.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-glow"&gt;
+.hr-glow { border:0; height:2px; background:#67e8f9; box-shadow:0 0 5px #67e8f9,0 0 16px #22d3ee,0 0 35px #0891b2; }</pre></article>
+      <article class="card" data-name="pink hot neon glow"><div class="preview neon"><hr class="hr-hot"></div><div class="meta"><div><h3>Hot Neon</h3><p>Nightlife visual accent.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-hot"&gt;
+.hr-hot { border:0; height:2px; background:#ff3d81; box-shadow:0 0 5px #ff3d81,0 0 18px #ff005d; }</pre></article>
+      <article class="card" data-name="duotone split gradient"><div class="preview"><hr class="hr-duotone"></div><div class="meta"><div><h3>Duotone Split</h3><p>Two exact brand colors.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-duotone"&gt;
+.hr-duotone { border:0; height:4px; background:linear-gradient(90deg,#7c9cff 0 50%,#c27cff 50%); }</pre></article>
+      <article class="card" data-name="prism colorful angled"><div class="preview"><hr class="hr-prism"></div><div class="meta"><div><h3>Prism Slash</h3><p>Angled color ribbon.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-prism"&gt;
+/* Clip a segmented gradient into an angled ribbon. */</pre></article>
+    </div>
+  </section>
+
+  <section class="section" data-section>
+    <div class="section-title"><div><h2>Editorial & Semantic Labels</h2><p>Text-bearing dividers for chapters, authentication, sections, and articles.</p></div></div>
+    <div class="grid">
+      <article class="card" data-name="label centered text editorial"><div class="preview"><div class="divider-label"><span>Section</span></div></div><div class="meta"><div><h3>Centered Label</h3><p>Balanced title divider.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;div class="divider-label" role="separator" aria-label="Section"&gt;&lt;span&gt;Section&lt;/span&gt;&lt;/div&gt;</pre></article>
+      <article class="card" data-name="label left asymmetric"><div class="preview"><div class="divider-label left"><span>Overview</span></div></div><div class="meta"><div><h3>Left Label</h3><p>Editorial left weighting.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;div class="divider-label left" role="separator" aria-label="Overview"&gt;&lt;span&gt;Overview&lt;/span&gt;&lt;/div&gt;</pre></article>
+      <article class="card" data-name="label right asymmetric"><div class="preview"><div class="divider-label right"><span>Next</span></div></div><div class="meta"><div><h3>Right Label</h3><p>Forward-oriented divider.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;div class="divider-label right" role="separator" aria-label="Next"&gt;&lt;span&gt;Next&lt;/span&gt;&lt;/div&gt;</pre></article>
+      <article class="card" data-name="pill label capsule"><div class="preview"><div class="divider-label pill"><span>Featured</span></div></div><div class="meta"><div><h3>Pill Label</h3><p>UI-friendly status divider.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;div class="divider-label pill" role="separator" aria-label="Featured"&gt;&lt;span&gt;Featured&lt;/span&gt;&lt;/div&gt;</pre></article>
+      <article class="card" data-name="box label outlined"><div class="preview"><div class="divider-label box"><span>Chapter 04</span></div></div><div class="meta"><div><h3>Boxed Chapter</h3><p>Structured publication style.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;div class="divider-label box" role="separator" aria-label="Chapter 04"&gt;&lt;span&gt;Chapter 04&lt;/span&gt;&lt;/div&gt;</pre></article>
+      <article class="card" data-name="marker highlight label"><div class="preview"><div class="divider-label marker"><span>Important</span></div></div><div class="meta"><div><h3>Marker Label</h3><p>Highlighted annotation.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;div class="divider-label marker" role="separator" aria-label="Important"&gt;&lt;span&gt;Important&lt;/span&gt;&lt;/div&gt;</pre></article>
+      <article class="card" data-name="or auth login label"><div class="preview"><div class="divider-or" role="separator" aria-label="or"><span>or continue with</span></div></div><div class="meta"><div><h3>Authentication “Or”</h3><p>Login and signup flows.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;div class="divider-or" role="separator" aria-label="or"&gt;&lt;span&gt;or continue with&lt;/span&gt;&lt;/div&gt;</pre></article>
+      <article class="card" data-name="asterism book literature"><div class="preview paper"><hr class="hr-asterism"></div><div class="meta"><div><h3>Asterism</h3><p>Traditional scene break.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-asterism"&gt;
+.hr-asterism::after { content:"⁂"; }</pre></article>
+      <article class="card" data-name="stars celestial editorial"><div class="preview"><hr class="hr-stars"></div><div class="meta"><div><h3>Star Break</h3><p>Decorative narrative pause.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-stars"&gt;
+.hr-stars::after { content:"✦  ✧  ✦"; }</pre></article>
+      <article class="card" data-name="quote typography editorial"><div class="preview"><hr class="hr-quote"></div><div class="meta"><div><h3>Quotation Break</h3><p>For essays and interviews.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-quote"&gt;
+.hr-quote::after { content:"“"; }</pre></article>
+      <article class="card" data-name="section chapter typography"><div class="preview paper"><hr class="hr-chapter"></div><div class="meta"><div><h3>Section Sign</h3><p>Book and legal-document cue.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-chapter"&gt;
+.hr-chapter::after { content:"§"; }</pre></article>
+    </div>
+  </section>
+
+  <section class="section" data-section>
+    <div class="section-title"><div><h2>Ornamental & Themed</h2><p>Period styles, cultural motifs, systems interfaces, and genre-specific rules.</p></div></div>
+    <div class="grid">
+      <article class="card" data-name="flourish elegant svg"><div class="preview"><hr class="hr-flourish"></div><div class="meta"><div><h3>Flourish</h3><p>Balanced ornamental curves.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-flourish"&gt;
+/* Center an inline SVG as a no-repeat background. */</pre></article>
+      <article class="card" data-name="art deco gold geometric luxury"><div class="preview ink"><hr class="hr-artdeco"></div><div class="meta"><div><h3>Art Deco</h3><p>Gold stepped geometry.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-artdeco"&gt;
+/* Inline SVG with symmetrical stepped strokes. */</pre></article>
+      <article class="card" data-name="victorian vintage ornament"><div class="preview paper"><hr class="hr-victorian"></div><div class="meta"><div><h3>Victorian</h3><p>Vintage botanical symmetry.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-victorian"&gt;
+/* Inline SVG with mirrored Bézier flourishes. */</pre></article>
+      <article class="card" data-name="japanese zen minimal circle"><div class="preview paper"><hr class="hr-japanese"></div><div class="meta"><div><h3>Zen Gate</h3><p>Restrained centered motif.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-japanese"&gt;
+/* Segmented line plus a centered circular glyph. */</pre></article>
+      <article class="card" data-name="celtic knot woven"><div class="preview paper"><hr class="hr-celtic"></div><div class="meta"><div><h3>Celtic Weave</h3><p>Interlaced diagonal rhythm.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-celtic"&gt;
+/* Cross two repeating diagonal gradients. */</pre></article>
+      <article class="card" data-name="rune fantasy nordic"><div class="preview ink"><div class="hr-rune" role="separator" aria-label="Runic divider"></div></div><div class="meta"><div><h3>Runic</h3><p>Fantasy and game interfaces.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;div class="hr-rune" role="separator" aria-label="Runic divider"&gt;&lt;/div&gt;</pre></article>
+      <article class="card" data-name="pixel retro game 8bit"><div class="preview ink"><hr class="hr-pixel"></div><div class="meta"><div><h3>Pixel Bar</h3><p>Retro 8-bit interface.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-pixel"&gt;
+/* Hard-stop segments create a pixelated bar. */</pre></article>
+      <article class="card" data-name="terminal hacker code green"><div class="preview ink"><hr class="hr-terminal"></div><div class="meta"><div><h3>Terminal Prompt</h3><p>Developer and hacker theme.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-terminal"&gt;
+.hr-terminal::after { content:"root@system:~$"; }</pre></article>
+      <article class="card" data-name="blueprint engineering technical"><div class="preview" style="background:#102747"><hr class="hr-blueprint"></div><div class="meta"><div><h3>Blueprint Scale</h3><p>Engineering documentation.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-blueprint"&gt;
+/* Borders plus repeated one-pixel ticks. */</pre></article>
+      <article class="card" data-name="circuit sci-fi technical"><div class="preview neon"><hr class="hr-circuit"></div><div class="meta"><div><h3>Circuit Nodes</h3><p>Sci-fi system interface.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-circuit"&gt;
+/* Add square node pseudo-elements over a baseline. */</pre></article>
+    </div>
+  </section>
+
+  <section class="section" data-section>
+    <div class="section-title"><div><h2>Natural, Handmade & Expressive</h2><p>Organic rhythm, tactile materials, illustration, and sound-inspired shapes.</p></div></div>
+    <div class="grid">
+      <article class="card" data-name="wave ocean smooth"><div class="preview"><hr class="hr-wave"></div><div class="meta"><div><h3>Wave</h3><p>Repeating organic curvature.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-wave"&gt;
+/* Repeated radial gradients form the wave. */</pre></article>
+      <article class="card" data-name="rope rustic nautical"><div class="preview paper"><hr class="hr-rope"></div><div class="meta"><div><h3>Rope</h3><p>Rustic or nautical theme.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-rope"&gt;
+/* Repeating diagonal gradient with a small shadow. */</pre></article>
+      <article class="card" data-name="paper torn handmade"><div class="preview paper"><hr class="hr-papertear"></div><div class="meta"><div><h3>Torn Paper</h3><p>Irregular craft boundary.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-papertear"&gt;
+/* Offset triangular gradients simulate a torn edge. */</pre></article>
+      <article class="card" data-name="stitch sewing textile dashed"><div class="preview paper"><hr class="hr-stitch"></div><div class="meta"><div><h3>Stitching</h3><p>Textile and scrapbook style.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-stitch"&gt;
+.hr-stitch { border:0; height:8px; border-block:2px dashed currentColor; }</pre></article>
+      <article class="card" data-name="brush paint artistic"><div class="preview paper"><hr class="hr-brush"></div><div class="meta"><div><h3>Brush Stroke</h3><p>Expressive painted split.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-brush"&gt;
+/* Clip a solid gradient into an irregular polygon. */</pre></article>
+      <article class="card" data-name="ink drops organic"><div class="preview paper"><hr class="hr-inkdrop"></div><div class="meta"><div><h3>Ink Drops</h3><p>Hand-drawn writing accent.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-inkdrop"&gt;
+/* Use circular pseudo-elements as ink splashes. */</pre></article>
+      <article class="card" data-name="leaves botanical nature svg"><div class="preview paper"><hr class="hr-leaves"></div><div class="meta"><div><h3>Botanical</h3><p>Natural ornamental divider.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-leaves"&gt;
+/* Inline SVG branch and mirrored leaves. */</pre></article>
+      <article class="card" data-name="mountains outdoor travel"><div class="preview"><hr class="hr-mountains"></div><div class="meta"><div><h3>Mountain Range</h3><p>Travel and outdoor theme.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-mountains"&gt;
+/* Repeated diagonal gradients outline peaks. */</pre></article>
+      <article class="card" data-name="rain weather diagonal"><div class="preview"><hr class="hr-rain"></div><div class="meta"><div><h3>Rain</h3><p>Atmospheric diagonal marks.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-rain"&gt;
+/* Repeating angled one-pixel strokes. */</pre></article>
+      <article class="card" data-name="sound wave audio music waveform"><div class="preview ink"><hr class="hr-soundwave"></div><div class="meta"><div><h3>Soundwave</h3><p>Audio and media interfaces.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-soundwave"&gt;
+/* Repeated bars clipped into a mirrored waveform. */</pre></article>
+    </div>
+  </section>
+
+  <section class="section" data-section>
+    <div class="section-title"><div><h2>Motion</h2><p>Animated separators with automatic reduced-motion support.</p></div></div>
+    <div class="grid">
+      <article class="card" data-name="scan animated loading futuristic"><div class="preview neon"><hr class="hr-scan"></div><div class="meta"><div><h3>Scanner</h3><p>Moving luminous sweep.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-scan"&gt;
+/* Animate background-position from left to right. */</pre></article>
+      <article class="card" data-name="loading animated segments"><div class="preview"><hr class="hr-loading"></div><div class="meta"><div><h3>Loading Rail</h3><p>Continuous segmented motion.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-loading"&gt;
+/* Animate a 200%-wide segmented gradient. */</pre></article>
+      <article class="card" data-name="pulse animated breathing"><div class="preview"><hr class="hr-pulse"></div><div class="meta"><div><h3>Pulse</h3><p>Calm scale and opacity cycle.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-pulse"&gt;
+/* Animate scaleX and opacity. */</pre></article>
+      <article class="card" data-name="marquee animated dash"><div class="preview"><hr class="hr-marquee"></div><div class="meta"><div><h3>Marquee Dashes</h3><p>Conveyor-style movement.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-marquee"&gt;
+/* Move a repeating linear gradient by one tile. */</pre></article>
+      <article class="card" data-name="laser animated neon sci-fi"><div class="preview neon"><hr class="hr-laser"></div><div class="meta"><div><h3>Laser Charge</h3><p>Expanding sci-fi beam.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-laser"&gt;
+/* Animate horizontal scale with layered glow. */</pre></article>
+      <article class="card" data-name="shimmer animated skeleton"><div class="preview"><hr class="hr-shimmer"></div><div class="meta"><div><h3>Shimmer</h3><p>Skeleton-loader treatment.</p></div><button class="copy">Copy</button></div><pre class="code">&lt;hr class="hr-shimmer"&gt;
+/* Animate a highlight through a 200%-wide gradient. */</pre></article>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Use <code>&lt;hr&gt;</code> for a genuine thematic break. For purely decorative lines, prefer a pseudo-element or hide the ornament from assistive technology with <code>aria-hidden="true"</code>.
+  </footer>
+</main>
+
+<script>
+const root = document.documentElement;
+const search = document.querySelector('#search');
+const cards = [...document.querySelectorAll('.card')];
+const sections = [...document.querySelectorAll('[data-section]')];
+const count = document.querySelector('#count');
+const motionButton = document.querySelector('#motion');
+
+function filterCards() {
+  const query = search.value.trim().toLowerCase();
+  let visible = 0;
+  cards.forEach(card => {
+    const hit = !query || card.dataset.name.includes(query) || card.innerText.toLowerCase().includes(query);
+    card.hidden = !hit;
+    if (hit) visible++;
+  });
+  sections.forEach(section => {
+    section.hidden = ![...section.querySelectorAll('.card')].some(card => !card.hidden);
+  });
+  count.textContent = visible;
+}
+filterCards();
+search.addEventListener('input', filterCards);
+
+document.querySelector('#theme').addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+});
+
+let paused = false;
+motionButton.addEventListener('click', () => {
+  paused = !paused;
+  document.querySelectorAll('.preview *').forEach(el => el.style.animationPlayState = paused ? 'paused' : '');
+  motionButton.textContent = paused ? 'Resume motion' : 'Pause motion';
+});
+
+document.addEventListener('click', async event => {
+  const button = event.target.closest('.copy');
+  if (!button) return;
+  const card = button.closest('.card');
+  const code = card.querySelector('.code').textContent.trim();
+  try {
+    await navigator.clipboard.writeText(code);
+    button.textContent = 'Copied';
+    setTimeout(() => button.textContent = 'Copy', 1100);
+  } catch {
+    card.classList.toggle('open');
+    button.textContent = card.classList.contains('open') ? 'Hide code' : 'Copy';
+  }
+});
+
+document.querySelectorAll('.meta h3').forEach(title => {
+  title.addEventListener('click', () => title.closest('.card').classList.toggle('open'));
+  title.style.cursor = 'pointer';
+  title.title = 'Toggle code';
+});
+</script>
+</body>
+</html>

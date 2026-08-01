@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f3e7" />
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('source-atlas-site-theme');
+          const theme = stored === 'light' || stored === 'dark'
+            ? stored
+            : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.dataset.siteTheme = theme;
+          document.documentElement.style.colorScheme = theme;
+
+          const storedFont = localStorage.getItem('source-atlas-site-font');
+          const font = ['system-sans','neo-grotesk','humanist','geometric','rounded','condensed','accessible-sans','text-sans','technical-sans','display-sans','editorial-serif','transitional-serif','didone-display','slab-serif','monospace','coding-mono','terminal-mono','data-numeric','multilingual-sans'].includes(storedFont ?? '')
+            ? storedFont
+            : 'system-sans';
+          const stacks = {
+            'system-sans': 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+            'neo-grotesk': 'Inter, "Helvetica Neue", Helvetica, Arial, ui-sans-serif, sans-serif',
+            humanist: '"Segoe UI", Frutiger, "Myriad Pro", Calibri, Candara, ui-sans-serif, sans-serif',
+            geometric: 'Avenir, Futura, "Century Gothic", Montserrat, ui-sans-serif, sans-serif',
+            rounded: 'ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", Nunito, system-ui, sans-serif',
+            condensed: '"Arial Narrow", "Roboto Condensed", "Helvetica Neue Condensed", Impact, sans-serif-condensed, sans-serif',
+            'accessible-sans': '"Atkinson Hyperlegible", Verdana, "DejaVu Sans", Arial, sans-serif',
+            'text-sans': '"Source Sans 3", "Noto Sans", "Liberation Sans", Arial, sans-serif',
+            'technical-sans': '"IBM Plex Sans", Bahnschrift, "DIN 2014", "Arial Narrow", Arial, sans-serif',
+            'display-sans': '"Arial Black", "Avenir Next Heavy", Futura, Impact, system-ui, sans-serif',
+            'editorial-serif': 'Charter, "Bitstream Charter", "Iowan Old Style", Georgia, Cambria, ui-serif, serif',
+            'transitional-serif': '"Source Serif 4", Baskerville, "Libre Baskerville", "Times New Roman", serif',
+            'didone-display': 'Didot, "Bodoni MT", "Bodoni 72", "Times New Roman", serif',
+            'slab-serif': 'Rockwell, "Roboto Slab", "Courier Prime", "DejaVu Serif", serif',
+            monospace: 'ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", monospace',
+            'coding-mono': '"JetBrains Mono", "Cascadia Code", "Fira Code", "Source Code Pro", Consolas, monospace',
+            'terminal-mono': '"Cascadia Mono", "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace',
+            'data-numeric': '"IBM Plex Sans", "Roboto Flex", "Segoe UI", Arial, system-ui, sans-serif',
+            'multilingual-sans': '"Noto Sans", "IBM Plex Sans", Arial, "DejaVu Sans", sans-serif'
+          };
+          document.documentElement.dataset.siteFont = font;
+          document.documentElement.style.setProperty('--site-font-family', stacks[font]);
+        } catch {
+          document.documentElement.dataset.siteTheme = 'light';
+          document.documentElement.dataset.siteFont = 'system-sans';
+          document.documentElement.style.setProperty('--site-font-family', 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif');
+        }
+      })();
+    </script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%230891b2%22/><path d=%22M17 19h30v8H28v5h16v8H28v5h19v8H17z%22 fill=%22white%22/></svg>" />
+    %sveltekit.head%
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents">%sveltekit.body%</div>
+  </body>
+</html>

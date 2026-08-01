@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Font and Typography Design Library</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@latest/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root{
+  --bg:#f2eee3;--panel:#fff;--ink:#111827;--muted:#667085;--line:#111827;
+  --accent:#7dddf2;--yellow:#ffed59;--pink:#f783ac;--lime:#a8f06a;--violet:#c8b5ff;
+  --shadow:6px 6px 0 #111827;--radius:0;
+  --ui:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --grotesk:Inter,"Helvetica Neue",Helvetica,Arial,ui-sans-serif,sans-serif;
+  --humanist:"Segoe UI",Frutiger,"Myriad Pro",Calibri,Candara,ui-sans-serif,sans-serif;
+  --geometric:Avenir,Futura,"Century Gothic",Montserrat,ui-sans-serif,sans-serif;
+  --rounded:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",Nunito,system-ui,sans-serif;
+  --condensed:"Arial Narrow","Roboto Condensed","Helvetica Neue Condensed",Impact,sans-serif-condensed,sans-serif;
+  --serif:Charter,"Bitstream Charter","Iowan Old Style",Georgia,Cambria,ui-serif,serif;
+  --slab:Rockwell,"Roboto Slab","Courier Prime","DejaVu Serif",serif;
+  --mono:ui-monospace,"SFMono-Regular","Cascadia Code","JetBrains Mono",Consolas,"Liberation Mono",monospace;
+  --accessible:"Atkinson Hyperlegible",Verdana,"DejaVu Sans",Arial,sans-serif;
+  --text-sans:"Source Sans 3","Noto Sans","Liberation Sans",Arial,sans-serif;
+  --technical:"IBM Plex Sans",Bahnschrift,"DIN 2014","Arial Narrow",Arial,sans-serif;
+  --display:"Arial Black","Avenir Next Heavy",Futura,Impact,system-ui,sans-serif;
+  --transitional:"Source Serif 4",Baskerville,"Libre Baskerville","Times New Roman",serif;
+  --didone:Didot,"Bodoni MT","Bodoni 72","Times New Roman",serif;
+  --coding:"JetBrains Mono","Cascadia Code","Fira Code","Source Code Pro",Consolas,monospace;
+  --terminal:"Cascadia Mono","DejaVu Sans Mono","Liberation Mono",Menlo,Consolas,monospace;
+  --data:"IBM Plex Sans","Roboto Flex","Segoe UI",Arial,system-ui,sans-serif;
+  --global:"Noto Sans","IBM Plex Sans",Arial,"DejaVu Sans",sans-serif;
+  --cjk:"Noto Sans CJK SC","Noto Sans CJK JP","Noto Sans CJK KR","Microsoft YaHei","Yu Gothic","Hiragino Sans",sans-serif;
+  --arabic:"Noto Sans Arabic","IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;
+  --math:"STIX Two Math","Cambria Math","Latin Modern Math",math,serif;
+  --symbols:"Noto Sans Symbols 2","Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif;
+  --emoji:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",emoji;
+  --material-icons:"Material Symbols Rounded","Material Symbols Outlined",var(--symbols);
+  --fluent-icons:"Segoe Fluent Icons","Segoe MDL2 Assets","Segoe UI Symbol",var(--symbols);
+  --apple-icons:"Apple Symbols","SF Pro",-apple-system,var(--symbols);
+  --fa-icons:"Font Awesome 7 Free","Font Awesome 6 Free",var(--symbols);
+  --bootstrap-icons:"bootstrap-icons",var(--symbols);
+}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font-family:var(--ui)}
+body{margin:0;padding:38px;background:linear-gradient(#11182709 1px,transparent 1px),linear-gradient(90deg,#11182709 1px,transparent 1px),var(--bg);background-size:28px 28px}
+button,input,select{font:inherit}
+header.hero{max-width:1500px;margin:0 auto 30px;border:3px solid var(--line);background:var(--accent);padding:32px;box-shadow:8px 8px 0 var(--line)}
+header.hero h1{margin:0;font-size:clamp(42px,7vw,88px);line-height:.92;letter-spacing:-.06em}
+header.hero p{max-width:850px;margin:18px 0 0;font-size:18px;line-height:1.65}
+section{max-width:1500px;margin:34px auto}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;border-bottom:3px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+.section-head h2{margin:0;font-size:30px;letter-spacing:-.035em}.section-head p{margin:0;max-width:680px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+.card{border:3px solid var(--line);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.meta{padding:17px 18px 0}.meta h2{margin:0;font-size:18px}.meta p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.55}.tag{display:inline-block;margin-top:9px;border:2px solid var(--line);padding:4px 7px;background:var(--yellow);font:800 10px/1 var(--mono);text-transform:uppercase}
+.stage{min-height:230px;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px 22px;margin-top:16px;border-top:3px solid var(--line);background:#f8fafc;color:#111827;overflow:hidden}
+.stage.dark{background:#0d1420;color:#f3f7ff}.stage.dark .type-meta,.stage.dark .type-caption{color:#a8b4c7}
+.type-title,.type-sample,.type-meta,.type-caption{margin:0}.type-meta,.type-caption{color:#667085}.type-caption{font-size:12px}.stack{font:700 11px/1.45 var(--mono);overflow-wrap:anywhere;color:#475569}
+.stage.dark .stack{color:#a8b4c7}
+.type-chip{display:inline-flex;align-items:center;width:max-content;border:2px solid currentColor;padding:5px 8px;font-size:11px;font-weight:800;text-transform:uppercase}
+.scale{display:grid;gap:6px}.scale span{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid #cbd5e1;padding-bottom:5px}.scale b{line-height:1}.scale code{font:11px var(--mono);color:#64748b}
+.prose{max-width:66ch}.prose h3{margin:0 0 10px;font-size:28px;line-height:1.12}.prose p{margin:0 0 12px;font-size:16px;line-height:1.65}.prose small{font-size:12px;color:#64748b}
+.ui-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ui-button{min-height:42px;border:2px solid #111827;background:#111827;color:white;padding:0 15px;font-weight:700;cursor:pointer}.ui-button.secondary{background:white;color:#111827}.ui-button:focus-visible,.theme-choice:focus-visible{outline:3px solid #0ea5e9;outline-offset:3px}
+.form-demo{display:grid;gap:7px;max-width:360px}.form-demo label{font-size:13px;font-weight:700}.form-demo input{height:42px;border:2px solid #111827;padding:0 11px;background:white;color:#111827}.help{font-size:12px;color:#667085}.error{font-size:12px;color:#b42318;font-weight:700}
+.nav-demo{display:flex;flex-wrap:wrap;gap:18px}.nav-demo a{color:inherit;text-decoration:none;font-size:14px;font-weight:700}.nav-demo a[aria-current=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.table-demo{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.table-demo th,.table-demo td{border-bottom:1px solid #cbd5e1;padding:8px;text-align:left}.table-demo th{font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.metric{font-variant-numeric:tabular-nums lining-nums}.metric strong{font-size:44px;letter-spacing:-.055em}.metric span{display:block;font-size:12px;color:#667085;text-transform:uppercase;font-weight:800;letter-spacing:.08em}
+.status-row{display:flex;flex-wrap:wrap;gap:8px}.status{display:inline-flex;gap:6px;align-items:center;border:2px solid currentColor;padding:6px 9px;font-size:12px;font-weight:800}.status.ok{color:#18794e}.status.warn{color:#9a6700}.status.bad{color:#b42318}
+.code-demo{font:13px/1.6 var(--mono);background:#0c111b;color:#d7e2f2;border:2px solid #334155;padding:16px}.code-demo kbd{border:1px solid #94a3b8;border-bottom-width:3px;padding:2px 5px;background:#1e293b;color:white}
+.icon-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.icon-box{display:grid;place-items:center;min-height:62px;border:2px solid #111827;background:white;color:#111827}.icon-glyph{font-size:26px;line-height:1;font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2",var(--ui)}.icon-box small{margin-top:6px;font:9px var(--mono);text-transform:uppercase;color:#64748b}
+.icon-label{display:inline-flex;align-items:center;gap:.55em;font-weight:750}.icon-label .icon-glyph{font-size:1.15em}
+.theme-stage{background:#f8fafc;color:#111827;transition:background .2s,color .2s}.theme-stage[data-font-theme=dark]{background:#0d1420;color:#f7faff}.theme-stage[data-font-theme=system]{background:linear-gradient(90deg,#f8fafc 0 50%,#0d1420 50%);color:#f7faff}.theme-controls{display:flex;gap:8px}.theme-choice{display:grid;place-items:center;width:46px;height:42px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}.theme-choice[aria-pressed=true]{background:var(--yellow);color:#111827;box-shadow:3px 3px 0 currentColor}.theme-icon{font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2",var(--ui);font-size:22px}
+.axis-demo{--axis-weight:500;--axis-width:100;--axis-size:42}.axis-word{font-family:var(--grotesk);font-size:calc(var(--axis-size)*1px);font-weight:var(--axis-weight);font-stretch:calc(var(--axis-width)*1%);line-height:1;white-space:nowrap}.axis-controls{display:grid;gap:7px}.axis-controls label{display:grid;grid-template-columns:72px 1fr 42px;gap:8px;align-items:center;font:11px var(--mono)}.axis-controls input{width:100%}
+.spacing-demo p{margin:0;max-width:64ch;font-family:var(--serif);font-size:16px;line-height:1.55}.spacing-demo[data-spacing=stress] p{line-height:1.5;letter-spacing:.12em;word-spacing:.16em;margin-bottom:2em}.spacing-toggle{width:max-content;border:2px solid #111827;background:var(--yellow);padding:7px 10px;font-weight:800;cursor:pointer}
+.token-list{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:baseline}.token-list code{font:11px var(--mono);color:#64748b}.token-list b{font-size:14px}.token-list span{height:1px;background:#cbd5e1}
+.semantic-icon-widget{justify-content:flex-start;min-height:520px}.semantic-icon-toolbar{display:grid;grid-template-columns:minmax(190px,1fr) auto;gap:12px;align-items:end}.semantic-icon-toolbar label{display:grid;gap:5px;font:800 10px var(--mono);text-transform:uppercase}.semantic-icon-search{height:42px;border:2px solid #111827;background:white;color:#111827;padding:0 11px}.semantic-icon-status{display:inline-flex;min-height:42px;align-items:center;border:2px solid #111827;background:var(--yellow);padding:0 10px;font:800 10px var(--mono);text-transform:uppercase}.semantic-icon-categories{display:flex;flex-wrap:wrap;gap:7px}.semantic-icon-filter{min-height:34px;border:2px solid #111827;background:white;color:#111827;padding:0 9px;font:800 10px var(--mono);text-transform:uppercase;cursor:pointer}.semantic-icon-filter[aria-pressed=true]{background:var(--violet);box-shadow:2px 2px 0 #111827}.semantic-icon-matrix{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px;max-height:390px;overflow:auto;padding:2px}.semantic-icon-item{display:grid;place-items:center;min-height:86px;border:2px solid #111827;background:white;color:#111827;padding:9px 6px;cursor:pointer}.semantic-icon-item:hover,.semantic-icon-item:focus-visible{background:#eef9ff}.semantic-icon-item .semantic-icon-glyph{display:grid;place-items:center;min-width:34px;min-height:34px;font-size:29px;line-height:1}.semantic-icon-item small{margin-top:7px;font:800 9px var(--mono);text-align:center;text-transform:uppercase;color:#475569}.semantic-icon-empty{grid-column:1/-1;border:2px dashed #64748b;padding:30px;text-align:center;color:#64748b}.semantic-icon-widget[data-font-state=missing] .semantic-icon-status{background:#ffd2c8}.semantic-icon-widget[data-font-state=ready] .semantic-icon-status{background:var(--lime)}
+.material-symbols-rounded,.material-symbols-sharp{font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;font-feature-settings:'liga';-webkit-font-feature-settings:'liga';-webkit-font-smoothing:antialiased}.material-symbols-rounded{font-family:'Material Symbols Rounded'}.material-symbols-sharp{font-family:'Material Symbols Sharp'}
+footer{max-width:1500px;margin:40px auto 0;border:3px solid var(--line);background:#111827;color:white;padding:20px;font-size:13px;line-height:1.6}
+@media(max-width:720px){body{padding:18px}.grid{grid-template-columns:1fr}.icon-grid{grid-template-columns:repeat(4,1fr)}header.hero{padding:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <p class="tag">Typography source library</p>
+  <h1>Fonts for reading, interfaces, data, code, and symbols.</h1>
+  <p>A role-based typography atlas: resilient family stacks, productive and expressive scales, prose rhythm, component labels, numeric systems, icon glyphs, theme symbols, variable axes, and accessibility stress tests.</p>
+</header>
+
+<section>
+  <div class="section-head"><div><h2>01 · Font families</h2><p>Choose families by task and script coverage. Each stack ends in a generic family so the interface remains usable when preferred faces are unavailable.</p></div></div>
+  <div class="grid">
+    <article class="card" data-tags="Typography, Font family, UI, Sans serif" data-name="System UI sans">
+      <div class="meta"><h2>01. System UI sans</h2><p>Native-feeling controls and compact interface text using the platform’s default UI typeface.</p><span class="tag">Interface</span></div>
+      <div class="stage" style="font-family:var(--ui)"><p class="type-title" style="font-size:34px;font-weight:750;letter-spacing:-.035em">Settings that feel native</p><p class="type-sample">The quick brown fox jumps over the lazy dog. 0123456789</p><p class="stack">ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Product, Sans serif" data-name="Neo grotesk interface">
+      <div class="meta"><h2>02. Neo-grotesk interface</h2><p>Neutral, high-x-height sans typography for SaaS products, dashboards, and documentation.</p><span class="tag">Product</span></div>
+      <div class="stage" style="font-family:var(--grotesk)"><p class="type-title" style="font-size:35px;font-weight:760;letter-spacing:-.04em">Clear product hierarchy</p><p class="type-sample">Account activity, projects, notifications, and shared work.</p><p class="stack">Inter, "Helvetica Neue", Helvetica, Arial, ui-sans-serif, sans-serif</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Accessible, Sans serif" data-name="Humanist interface">
+      <div class="meta"><h2>03. Humanist interface</h2><p>Open apertures and differentiated forms support readable labels, guidance, and longer UI text.</p><span class="tag">Readable UI</span></div>
+      <div class="stage" style="font-family:var(--humanist)"><p class="type-title" style="font-size:34px;font-weight:700">Readable at working size</p><p class="type-sample">Il1 O0 rn m — forms remain distinguishable in dense interface copy.</p><p class="stack">"Segoe UI", Frutiger, "Myriad Pro", Calibri, Candara, ui-sans-serif, sans-serif</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Brand, Sans serif" data-name="Geometric product">
+      <div class="meta"><h2>04. Geometric product</h2><p>Constructed circular forms for modern product brands, display headings, and spacious controls.</p><span class="tag">Brand</span></div>
+      <div class="stage" style="font-family:var(--geometric)"><p class="type-title" style="font-size:36px;font-weight:700;letter-spacing:-.04em">Build with simple forms</p><p class="type-sample">Circles, clean rhythm, and controlled repetition.</p><p class="stack">Avenir, Futura, "Century Gothic", Montserrat, ui-sans-serif, sans-serif</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Friendly, Rounded" data-name="Rounded friendly">
+      <div class="meta"><h2>05. Rounded friendly</h2><p>Soft terminals and generous shapes for approachable tools, education, and playful products.</p><span class="tag">Friendly</span></div>
+      <div class="stage" style="font-family:var(--rounded)"><p class="type-title" style="font-size:35px;font-weight:800">Welcome back, explorer</p><p class="type-sample">Friendly typography should stay structured, not become childish by default.</p><p class="stack">ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", Nunito, system-ui, sans-serif</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Dense, Dashboard" data-name="Condensed dashboard">
+      <div class="meta"><h2>06. Condensed dashboard</h2><p>Narrow letterforms preserve space in dashboards, transport displays, and compact navigation.</p><span class="tag">Dense</span></div>
+      <div class="stage" style="font-family:var(--condensed)"><p class="type-title" style="font-size:40px;font-weight:800;text-transform:uppercase;letter-spacing:.02em">Operational overview</p><p class="type-sample">NORTH TERMINAL · GATE 42 · BOARDING 18:35</p><p class="stack">"Arial Narrow", "Roboto Condensed", "Helvetica Neue Condensed", sans-serif-condensed, sans-serif</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Prose, Serif" data-name="Editorial serif">
+      <div class="meta"><h2>07. Editorial serif</h2><p>Text-oriented serif rhythm for long articles, essays, books, and authoritative presentation.</p><span class="tag">Reading</span></div>
+      <div class="stage" style="font-family:var(--serif)"><p class="type-title" style="font-size:39px;font-weight:700;letter-spacing:-.035em">Reading should have texture</p><p class="type-sample" style="font-size:17px;line-height:1.65">Serifs can give long-form pages warmth and rhythm while a sans family handles navigation and controls.</p><p class="stack">Charter, "Bitstream Charter", "Iowan Old Style", Georgia, Cambria, ui-serif, serif</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Technical, Slab serif" data-name="Slab technical">
+      <div class="meta"><h2>08. Slab technical</h2><p>Strong rectangular serifs for technical headings, industrial labels, posters, and confident emphasis.</p><span class="tag">Technical</span></div>
+      <div class="stage" style="font-family:var(--slab)"><p class="type-title" style="font-size:38px;font-weight:800;letter-spacing:-.025em">STRUCTURE / SIGNAL / LOAD</p><p class="type-sample">A slab family can bridge editorial authority and engineering utility.</p><p class="stack">Rockwell, "Roboto Slab", "Courier Prime", "DejaVu Serif", serif</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Code, Monospace" data-name="Monospace developer">
+      <div class="meta"><h2>09. Monospace developer</h2><p>Fixed-width forms for code, terminals, identifiers, measurements, and tabular diagnostics.</p><span class="tag">Code</span></div>
+      <div class="stage dark" style="font-family:var(--mono)"><p class="type-title" style="font-size:30px;color:#7ee787">fn render_type_scale()</p><p class="type-sample">0123456789 ABCDEF path/to/component.ts</p><p class="stack">ui-monospace, "SFMono-Regular", "Cascadia Code", "JetBrains Mono", Consolas, monospace</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Multilingual, Cyrillic" data-name="Cyrillic compatible stack">
+      <div class="meta"><h2>10. Cyrillic-compatible stack</h2><p>Mixed Latin and Cyrillic content using common families with broad script coverage and compatible metrics.</p><span class="tag">Multilingual</span></div>
+      <div class="stage" style="font-family:Arial,"Noto Sans",var(--ui)"><p class="type-title" style="font-size:32px;font-weight:750">Typography · Типографика</p><p class="type-sample">Readable interfaces should preserve hierarchy across languages. Читаемые интерфейсы сохраняют иерархию.</p><p class="stack">Arial, "Noto Sans", ui-sans-serif, system-ui, sans-serif</p></div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><div><h2>02 · Type scales and tokens</h2><p>Reusable role tokens are more stable than selecting arbitrary sizes for every page. Productive scales prioritize tasks; expressive scales create larger brand moments.</p></div></div>
+  <div class="grid">
+    <article class="card" data-tags="Typography, Type scale, Productive, Product UI" data-name="Productive UI type scale">
+      <div class="meta"><h2>11. Productive UI type scale</h2><p>A compact role scale for task-oriented products, dense interfaces, and repeated components.</p><span class="tag">Productive</span></div>
+      <div class="stage scale" style="font-family:var(--grotesk)"><span><b style="font-size:28px">Page title</b><code>28 / 1.2 / 650</code></span><span><b style="font-size:20px">Section heading</b><code>20 / 1.3 / 650</code></span><span><b style="font-size:16px">Body</b><code>16 / 1.5 / 400</code></span><span><b style="font-size:14px">Compact body</b><code>14 / 1.45 / 400</code></span><span><b style="font-size:12px">Label</b><code>12 / 1.3 / 600</code></span></div>
+    </article>
+    <article class="card" data-tags="Typography, Type scale, Expressive, Marketing" data-name="Expressive web type scale">
+      <div class="meta"><h2>12. Expressive web type scale</h2><p>Fluid display roles for marketing pages, editorial openings, campaigns, and high-emphasis storytelling.</p><span class="tag">Expressive</span></div>
+      <div class="stage scale" style="font-family:var(--geometric)"><span><b style="font-size:46px;letter-spacing:-.05em">Display</b><code>clamp(3rem,8vw,7rem)</code></span><span><b style="font-size:32px;letter-spacing:-.035em">Headline</b><code>clamp(2rem,4vw,4rem)</code></span><span><b style="font-size:22px">Lead</b><code>22 / 1.45 / 450</code></span><span><b style="font-size:16px">Narrative body</b><code>16–18 / 1.65</code></span></div>
+    </article>
+    <article class="card" data-tags="Typography, Type scale, Responsive, Fluid" data-name="Fluid responsive scale">
+      <div class="meta"><h2>13. Fluid responsive scale</h2><p>CSS clamp-based roles interpolate smoothly instead of jumping between many breakpoint-specific sizes.</p><span class="tag">Responsive</span></div>
+      <div class="stage" style="font-family:var(--grotesk)"><p class="type-title" style="font-size:clamp(30px,6vw,58px);line-height:.95;font-weight:800;letter-spacing:-.055em">Fluid type follows the viewport</p><p class="type-sample" style="font-size:clamp(15px,2vw,19px);line-height:1.55">Use minimum, preferred, and maximum values so text remains bounded and predictable.</p><p class="stack">font-size: clamp(1.875rem, 1rem + 4vw, 3.625rem)</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Type scale, Accessible, Dynamic type" data-name="Accessible dynamic type">
+      <div class="meta"><h2>14. Accessible dynamic type</h2><p>Relative units, adaptable layout, and strong weights allow user-selected text sizes without clipping controls.</p><span class="tag">Accessible</span></div>
+      <div class="stage" style="font-family:var(--humanist)"><p class="type-title" style="font-size:2rem;line-height:1.15;font-weight:700">Text must survive enlargement</p><p class="type-sample" style="font-size:1rem;line-height:1.55">Use rem-based roles, flexible containers, and avoid fixed heights around multiline labels.</p><div class="ui-row"><button class="ui-button">Continue to review</button><button class="ui-button secondary">Save for later</button></div></div>
+    </article>
+    <article class="card" data-tags="Typography, Tokens, Design system, Reference" data-name="Typography token reference">
+      <div class="meta"><h2>15. Typography token reference</h2><p>Named tokens connect semantic roles to family, size, weight, line height, and tracking.</p><span class="tag">Tokens</span></div>
+      <div class="stage token-list"><b>display-01</b><span></span><code>56 / .95 / 800 / -0.05em</code><b>heading-02</b><span></span><code>28 / 1.2 / 650 / -0.02em</code><b>body-01</b><span></span><code>16 / 1.6 / 400 / normal</code><b>label-01</b><span></span><code>12 / 1.3 / 650 / .02em</code><b>code-01</b><span></span><code>13 / 1.55 / 450 / mono</code></div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><div><h2>03 · Prose and reading systems</h2><p>Long-form typography is designed through family, measure, line height, paragraph spacing, hierarchy, and link treatment—not font choice alone.</p></div></div>
+  <div class="grid">
+    <article class="card" data-tags="Typography, Prose, Article, Reading" data-name="Long form article prose">
+      <div class="meta"><h2>16. Long-form article prose</h2><p>Serif reading text paired with a restrained sans metadata layer and a controlled 62–70 character measure.</p><span class="tag">Article</span></div>
+      <div class="stage"><div class="prose" style="font-family:var(--serif)"><small style="font-family:var(--grotesk);text-transform:uppercase;letter-spacing:.09em;font-weight:750">Design systems · 12 min read</small><h3>Typography is an interface architecture</h3><p>A reading system establishes rhythm before decoration. Measure, leading, hierarchy, and paragraph spacing help readers keep their place.</p><p>Controls and metadata can use a neutral sans family while the narrative remains distinctly editorial.</p></div></div>
+    </article>
+    <article class="card" data-tags="Typography, Prose, Documentation, Technical" data-name="Documentation prose">
+      <div class="meta"><h2>17. Documentation prose</h2><p>Neutral sans body, compact headings, code contrast, and predictable spacing for scanning technical material.</p><span class="tag">Docs</span></div>
+      <div class="stage"><div class="prose" style="font-family:var(--grotesk)"><h3 style="font-size:25px">Configure the preview runtime</h3><p>Pass a semantic family, preserve the source script, and update state through document data attributes.</p><p>Use <code style="font-family:var(--mono);background:#e2e8f0;padding:2px 5px">font-optical-sizing: auto</code> when the selected variable font supports an optical axis.</p></div></div>
+    </article>
+    <article class="card" data-tags="Typography, Prose, Knowledge base, Dense" data-name="Dense knowledge base">
+      <div class="meta"><h2>18. Dense knowledge base</h2><p>Compact but readable support content using clear subheads, short paragraphs, and visible metadata.</p><span class="tag">Knowledge</span></div>
+      <div class="stage" style="font-family:var(--humanist)"><p class="type-title" style="font-size:22px;font-weight:700">Reset a failed synchronization job</p><p class="type-meta" style="font-size:12px">Updated 3 hours ago · Operations</p><ol style="margin:0;padding-left:20px;line-height:1.55;font-size:14px"><li>Inspect the current execution state.</li><li>Resolve the first recorded failure.</li><li>Resume from the last committed checkpoint.</li></ol></div>
+    </article>
+    <article class="card" data-tags="Typography, Prose, Readability, Measure" data-name="Readable measure and rhythm">
+      <div class="meta"><h2>19. Readable measure and rhythm</h2><p>A visual comparison showing why long lines and tight leading make continuous reading harder.</p><span class="tag">Measure</span></div>
+      <div class="stage"><div style="display:grid;gap:13px"><div style="max-width:62ch;font-family:var(--serif);font-size:16px;line-height:1.65"><b>Controlled measure</b> keeps the next line easy to locate and leaves enough vertical rhythm for sustained reading.</div><div style="font-family:var(--serif);font-size:14px;line-height:1.2;color:#64748b"><b>Over-dense measure</b> stretches across the entire available surface with tight leading, which may save space but weakens scanability and reading comfort.</div></div></div>
+    </article>
+    <article class="card" data-tags="Typography, Pairing, Prose, Sans serif, Serif" data-name="Sans and serif pairing">
+      <div class="meta"><h2>20. Sans + serif pairing</h2><p>Use the sans family for navigation and metadata; use the serif family for narrative body and editorial display.</p><span class="tag">Pairing</span></div>
+      <div class="stage"><p style="font:750 12px var(--grotesk);text-transform:uppercase;letter-spacing:.1em">Research note · typography systems</p><p style="font:700 36px/1.05 var(--serif);letter-spacing:-.035em">Structure first, character second.</p><p style="font:16px/1.65 var(--serif)">Pairings work when roles are explicit and the families share compatible proportions.</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Pairing, Technical, Monospace" data-name="Sans and mono pairing">
+      <div class="meta"><h2>21. Sans + mono pairing</h2><p>Neutral interface typography paired with monospace for identifiers, code, shortcuts, and measurements.</p><span class="tag">Technical pairing</span></div>
+      <div class="stage"><p style="font:750 29px/1.1 var(--grotesk);letter-spacing:-.03em">Deployment complete</p><p style="font:14px/1.6 var(--grotesk)">The application was published from commit <code style="font-family:var(--mono);background:#e2e8f0;padding:3px 6px">9f7a2bd</code>.</p><p class="stack">region=eu-west-1 · duration=00:01:42 · status=success</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Pairing, Display, Brand" data-name="Display and text pairing">
+      <div class="meta"><h2>22. Display + text pairing</h2><p>A characterful display face is isolated to headlines while a quieter text face handles explanation.</p><span class="tag">Display pairing</span></div>
+      <div class="stage"><p style="font:900 42px/.92 var(--condensed);text-transform:uppercase;letter-spacing:.01em">Make the signal impossible to miss</p><p style="font:16px/1.6 var(--humanist)">Display typography can carry identity without forcing the same exaggerated forms into every label and paragraph.</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Pairing, Multilingual, Cyrillic" data-name="Multilingual hierarchy">
+      <div class="meta"><h2>23. Multilingual hierarchy</h2><p>Hierarchy tested with Latin and Cyrillic text to reveal fallback, weight, width, and line-height differences.</p><span class="tag">Scripts</span></div>
+      <div class="stage" style="font-family:Arial,"Noto Sans",var(--ui)"><p style="font-size:30px;font-weight:750;line-height:1.05">Interface typography<br>Типографика интерфейса</p><p style="line-height:1.55">One hierarchy, multiple scripts.<br>Одна иерархия, несколько письменностей.</p></div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><div><h2>04 · Component typography</h2><p>Component text needs role-specific weight, case, spacing, numeral features, wrapping behavior, and alignment with controls and icons.</p></div></div>
+  <div class="grid">
+    <article class="card" data-tags="Typography, Component, Button, Labels" data-name="Button and action labels">
+      <div class="meta"><h2>24. Button and action labels</h2><p>Short verb-led labels with sufficient weight, sentence case, and no artificial tracking at small sizes.</p><span class="tag">Actions</span></div>
+      <div class="stage" style="font-family:var(--grotesk)"><div class="ui-row"><button class="ui-button">Create project</button><button class="ui-button secondary">Save draft</button><button class="ui-button secondary">View details</button></div><p class="type-caption">Prefer explicit actions over generic “OK” or ambiguous nouns.</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Component, Form, Validation" data-name="Form labels help and errors">
+      <div class="meta"><h2>25. Form labels, help, and errors</h2><p>Distinct roles for label, entered value, supporting guidance, and validation without relying on color alone.</p><span class="tag">Forms</span></div>
+      <div class="stage" style="font-family:var(--humanist)"><div class="form-demo"><label for="email-demo">Work email</label><input id="email-demo" value="design@example" aria-describedby="email-help email-error"><span class="help" id="email-help">Used for project notifications.</span><span class="error" id="email-error">⚠ Enter a complete email address.</span></div></div>
+    </article>
+    <article class="card" data-tags="Typography, Component, Navigation, UI" data-name="Navigation typography">
+      <div class="meta"><h2>26. Navigation typography</h2><p>Compact, stable labels with a strong current-location cue and enough distinction from body content.</p><span class="tag">Navigation</span></div>
+      <div class="stage" style="font-family:var(--grotesk)"><nav class="nav-demo"><a href="#" aria-current="true">Overview</a><a href="#">Components</a><a href="#">Typography</a><a href="#">Tokens</a></nav><p class="type-caption">Navigation stays concise and avoids truncation where possible.</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Component, Tabs, Chips, Badges" data-name="Tabs chips and badges">
+      <div class="meta"><h2>27. Tabs, chips, and badges</h2><p>Compact label roles separate navigation, filters, and status metadata without using one uppercase style everywhere.</p><span class="tag">Compact UI</span></div>
+      <div class="stage" style="font-family:var(--grotesk)"><div class="ui-row"><span class="type-chip" style="background:var(--yellow)">Selected tab</span><span class="type-chip">Filter chip</span><span class="type-chip" style="font-size:10px;letter-spacing:.06em;background:var(--pink)">Beta</span><span class="type-chip" style="font-size:10px;background:var(--lime)">Active</span></div></div>
+    </article>
+    <article class="card" data-tags="Typography, Component, Table, Data" data-name="Table and dense data">
+      <div class="meta"><h2>28. Table and dense data</h2><p>Compact rows, small but explicit headers, and tabular numerals for values that must align vertically.</p><span class="tag">Data table</span></div>
+      <div class="stage" style="font-family:var(--grotesk)"><table class="table-demo"><thead><tr><th>Service</th><th>Latency</th><th>Errors</th></tr></thead><tbody><tr><td>Search</td><td>128 ms</td><td>0.12%</td></tr><tr><td>Storage</td><td>84 ms</td><td>0.03%</td></tr><tr><td>Billing</td><td>203 ms</td><td>0.48%</td></tr></tbody></table></div>
+    </article>
+    <article class="card" data-tags="Typography, Component, Dashboard, Numerals" data-name="Dashboard numerals">
+      <div class="meta"><h2>29. Dashboard numerals</h2><p>Tabular lining numerals keep changing metrics aligned and prevent layout jitter.</p><span class="tag">Metrics</span></div>
+      <div class="stage" style="font-family:var(--grotesk)"><div class="ui-row" style="gap:34px"><div class="metric"><strong>98.42%</strong><span>Availability</span></div><div class="metric"><strong>04:27</strong><span>Build time</span></div></div><p class="stack">font-variant-numeric: tabular-nums lining-nums</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Component, Status, Alert" data-name="Status and alert typography">
+      <div class="meta"><h2>30. Status and alert typography</h2><p>Status combines icon, text, and boundary so meaning survives low saturation and color-vision differences.</p><span class="tag">Status</span></div>
+      <div class="stage" style="font-family:var(--humanist)"><div class="status-row"><span class="status ok"><span aria-hidden="true">✓</span> Available</span><span class="status warn"><span aria-hidden="true">!</span> Needs review</span><span class="status bad"><span aria-hidden="true">×</span> Failed</span></div><p class="type-caption">Use sentence case and write the actual state, not only an icon.</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Component, Code, Keyboard" data-name="Code keyboard and output">
+      <div class="meta"><h2>31. Code, keyboard, and output</h2><p>Monospace roles distinguish executable code, keyboard input, variables, and machine output.</p><span class="tag">Technical</span></div>
+      <div class="stage dark"><div class="code-demo"><span style="color:#ff7b72">const</span> theme = <span style="color:#a5d6ff">'dark'</span>;<br><br>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to open commands.</div></div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><div><h2>05 · Icon and symbol typography</h2><p>Icons behave like typography when they share baseline, optical size, weight, fill, and color with nearby text. Meaningful icons still need accessible labels.</p></div></div>
+  <div class="grid">
+    <article class="card" data-tags="Typography, Icons, Theme, Dark mode, Interactive" data-name="Sun moon and system theme icons">
+      <div class="meta"><h2>32. Sun / moon / system theme icons</h2><p>Three-state appearance control using symbol glyphs, visible pressed state, tooltips, and explicit accessible labels.</p><span class="tag">Theme icons</span></div>
+      <div class="stage theme-stage" data-font-theme="light"><div class="theme-controls" role="group" aria-label="Preview theme"><button class="theme-choice" type="button" data-theme-choice="light" aria-label="Use light theme" title="Light theme" aria-pressed="true"><span class="theme-icon" aria-hidden="true">☀</span></button><button class="theme-choice" type="button" data-theme-choice="dark" aria-label="Use dark theme" title="Dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span></button><button class="theme-choice" type="button" data-theme-choice="system" aria-label="Use system theme" title="System theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span></button></div><p class="type-title" style="font-size:26px;font-weight:750">Theme follows an explicit state</p><p class="type-caption">Light · Dark · System</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Icons, Status, Symbols" data-name="Status symbol set">
+      <div class="meta"><h2>33. Status symbol set</h2><p>Text-compatible symbols for success, warning, failure, information, waiting, and synchronization.</p><span class="tag">Status icons</span></div>
+      <div class="stage"><div class="icon-grid"><span class="icon-box"><span class="icon-glyph">✓</span><small>success</small></span><span class="icon-box"><span class="icon-glyph">⚠</span><small>warning</small></span><span class="icon-box"><span class="icon-glyph">×</span><small>failure</small></span><span class="icon-box"><span class="icon-glyph">ⓘ</span><small>info</small></span><span class="icon-box"><span class="icon-glyph">↻</span><small>sync</small></span></div></div>
+    </article>
+    <article class="card" data-tags="Typography, Icons, Navigation, Symbols" data-name="Navigation symbol set">
+      <div class="meta"><h2>34. Navigation symbol set</h2><p>Directional and structural symbols with consistent optical size and enough surrounding target area.</p><span class="tag">Navigation icons</span></div>
+      <div class="stage"><div class="icon-grid"><span class="icon-box"><span class="icon-glyph">←</span><small>back</small></span><span class="icon-box"><span class="icon-glyph">→</span><small>forward</small></span><span class="icon-box"><span class="icon-glyph">⌂</span><small>home</small></span><span class="icon-box"><span class="icon-glyph">⌕</span><small>search</small></span><span class="icon-box"><span class="icon-glyph">⋮</span><small>more</small></span></div></div>
+    </article>
+    <article class="card" data-tags="Typography, Icons, Files, Media, Symbols" data-name="File and media symbols">
+      <div class="meta"><h2>35. File and media symbols</h2><p>Compact file, media, communication, and utility symbols shown with text labels rather than as unlabeled decoration.</p><span class="tag">Object icons</span></div>
+      <div class="stage"><div class="icon-grid"><span class="icon-box"><span class="icon-glyph">▤</span><small>document</small></span><span class="icon-box"><span class="icon-glyph">▣</span><small>image</small></span><span class="icon-box"><span class="icon-glyph">▶</span><small>play</small></span><span class="icon-box"><span class="icon-glyph">✉</span><small>mail</small></span><span class="icon-box"><span class="icon-glyph">⚙</span><small>settings</small></span></div></div>
+    </article>
+    <article class="card" data-tags="Typography, Icons, Alignment, Component" data-name="Icon and label alignment">
+      <div class="meta"><h2>36. Icon + label alignment</h2><p>Icons sized in em units align with text metrics and scale with the surrounding label.</p><span class="tag">Alignment</span></div>
+      <div class="stage" style="font-family:var(--grotesk)"><span class="icon-label" style="font-size:13px"><span class="icon-glyph" aria-hidden="true">⚙</span> Compact settings</span><span class="icon-label" style="font-size:17px"><span class="icon-glyph" aria-hidden="true">⚙</span> Default settings</span><span class="icon-label" style="font-size:24px"><span class="icon-glyph" aria-hidden="true">⚙</span> Large settings</span><p class="stack">icon-size: 1.15em · gap: .55em · vertical-align: middle</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Icons, Variable font, Material symbols" data-name="Variable icon axes">
+      <div class="meta"><h2>37. Variable icon axes</h2><p>Icon-font systems can expose fill, weight, grade, rounding, and optical-size axes instead of separate files.</p><span class="tag">Variable symbols</span></div>
+      <div class="stage"><div class="ui-row" style="font-family:var(--ui)"><span class="icon-glyph" style="font-size:24px;font-weight:300">☆</span><span class="icon-glyph" style="font-size:32px;font-weight:500">★</span><span class="icon-glyph" style="font-size:44px;font-weight:800">★</span></div><div class="token-list"><b>FILL</b><span></span><code>0 → 1</code><b>wght</b><span></span><code>100 → 700</code><b>GRAD</b><span></span><code>-50 → 200</code><b>opsz</b><span></span><code>20 → 48</code></div></div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><div><h2>06 · Interactive typography tests</h2><p>Use controls to test typography as a responsive system rather than a static screenshot.</p></div></div>
+  <div class="grid">
+    <article class="card" data-tags="Typography, Variable font, Interactive, Axes" data-name="Variable font axes playground">
+      <div class="meta"><h2>38. Variable font axes playground</h2><p>Weight, width, and size controls demonstrate the registered axes commonly available in variable fonts.</p><span class="tag">Axes</span></div>
+      <div class="stage axis-demo"><p class="axis-word">Responsive typography</p><div class="axis-controls"><label>Weight<input type="range" min="200" max="900" value="500" data-axis="weight"><output>500</output></label><label>Width<input type="range" min="70" max="125" value="100" data-axis="width"><output>100</output></label><label>Size<input type="range" min="24" max="64" value="42" data-axis="size"><output>42</output></label></div><p class="stack">Prefer font-weight, font-stretch, and font-optical-sizing; use font-variation-settings for axes without dedicated properties.</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Accessible, Text spacing, Interactive" data-name="Text spacing stress test">
+      <div class="meta"><h2>39. Text-spacing stress test</h2><p>Applies expanded line, letter, word, and paragraph spacing to verify content does not clip or overlap.</p><span class="tag">WCAG test</span></div>
+      <div class="stage spacing-demo" data-spacing="default"><button type="button" class="spacing-toggle" aria-pressed="false">Apply spacing stress</button><p>Components must tolerate user-controlled text spacing. Fixed-height cards, tightly packed buttons, and clipped labels often fail this test even when the default layout looks correct.</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Theme, Prose, Dark mode, Interactive" data-name="Dark and light prose theme">
+      <div class="meta"><h2>40. Dark/light prose theme</h2><p>Reading typography adapts surface, contrast, muted text, and link emphasis without changing hierarchy.</p><span class="tag">Theme prose</span></div>
+      <div class="stage theme-stage" data-font-theme="light"><div class="theme-controls" role="group" aria-label="Reading theme"><button class="theme-choice" type="button" data-theme-choice="light" aria-label="Use light reading theme" aria-pressed="true"><span class="theme-icon" aria-hidden="true">☀</span></button><button class="theme-choice" type="button" data-theme-choice="dark" aria-label="Use dark reading theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span></button></div><div class="prose" style="font-family:var(--serif)"><h3 style="font-size:27px">One hierarchy, two color modes</h3><p>Dark mode is not a color inversion. Maintain readable contrast, reduce glare, preserve emphasis, and keep links distinguishable from surrounding prose.</p></div></div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><div><h2>07 · Purpose-specific font systems</h2><p>Additional families for accessibility, long reading, technical interfaces, display work, coding, data, mathematics, and multilingual scripts.</p></div></div>
+  <div class="grid">
+    <article class="card" data-tags="Typography, Font family, Accessible, Low vision" data-name="Accessible sans">
+      <div class="meta"><h2>41. Accessible sans</h2><p>Distinct forms for ambiguous characters such as I, l, 1, O, and 0 in guidance and high-consequence interfaces.</p><span class="tag">Accessibility</span></div>
+      <div class="stage" style="font-family:var(--accessible)"><p class="type-title" style="font-size:34px;font-weight:700">Il1 · O0 · rn · m</p><p class="type-sample">Confirm account 10I1 before continuing.</p><p class="stack">"Atkinson Hyperlegible", Verdana, "DejaVu Sans", Arial, sans-serif</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Prose, Sans serif" data-name="Long reading text sans">
+      <div class="meta"><h2>42. Long-reading text sans</h2><p>A quieter sans stack for articles, documentation, help centers, and extended interface guidance.</p><span class="tag">Reading sans</span></div>
+      <div class="stage" style="font-family:var(--text-sans)"><div class="prose"><h3 style="font-size:27px">A sans family can also carry long prose</h3><p>Use moderate width, open counters, controlled measure, and generous leading rather than relying on the operating-system UI font.</p></div><p class="stack">"Source Sans 3", "Noto Sans", "Liberation Sans", Arial, sans-serif</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Technical, Industrial" data-name="Technical sans">
+      <div class="meta"><h2>43. Technical sans</h2><p>Engineered proportions for industrial interfaces, specifications, transport displays, and instrumentation.</p><span class="tag">Technical</span></div>
+      <div class="stage" style="font-family:var(--technical)"><p class="type-title" style="font-size:35px;font-weight:700;letter-spacing:.02em">PANEL A-17 / PRESSURE 240 kPa</p><p class="type-sample">SYSTEM NOMINAL · VALVE OPEN · CHANNEL 04</p><p class="stack">"IBM Plex Sans", Bahnschrift, "DIN 2014", "Arial Narrow", Arial, sans-serif</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Display, Marketing" data-name="High impact display sans">
+      <div class="meta"><h2>44. High-impact display sans</h2><p>Heavy display forms reserved for hero headings, campaign graphics, posters, and short emphatic labels.</p><span class="tag">Display</span></div>
+      <div class="stage" style="font-family:var(--display)"><p class="type-title" style="font-size:48px;line-height:.88;letter-spacing:-.045em;text-transform:uppercase">Make the signal loud</p><p class="type-caption">Pair with a quieter text face for paragraphs and controls.</p><p class="stack">"Arial Black", "Avenir Next Heavy", Futura, Impact, system-ui, sans-serif</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Serif, Report" data-name="Transitional report serif">
+      <div class="meta"><h2>45. Transitional report serif</h2><p>Sharper contrast and more formal rhythm for annual reports, research, policy, and institutional publishing.</p><span class="tag">Reports</span></div>
+      <div class="stage" style="font-family:var(--transitional)"><p class="type-title" style="font-size:37px;line-height:1.02">Research findings and recommendations</p><p class="type-sample" style="font-size:17px;line-height:1.65">A transitional serif gives formal documents more structure without becoming a decorative display face.</p><p class="stack">"Source Serif 4", Baskerville, "Libre Baskerville", "Times New Roman", serif</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Display, Luxury, Serif" data-name="Didone display serif">
+      <div class="meta"><h2>46. Didone display serif</h2><p>High stroke contrast for fashion, culture, luxury, and editorial openings at large sizes.</p><span class="tag">Luxury display</span></div>
+      <div class="stage" style="font-family:var(--didone)"><p class="type-title" style="font-size:49px;line-height:.92;letter-spacing:-.04em">Form &amp; Contrast</p><p class="type-caption" style="letter-spacing:.18em;text-transform:uppercase">Autumn collection · Issue 04</p><p class="stack">Didot, "Bodoni MT", "Bodoni 72", "Times New Roman", serif</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Code, Ligatures" data-name="Coding monospace">
+      <div class="meta"><h2>47. Coding monospace</h2><p>Code-oriented punctuation, tall x-height, and optional ligatures for editors and developer tools.</p><span class="tag">Coding</span></div>
+      <div class="stage dark" style="font-family:var(--coding)"><p class="type-title" style="font-size:28px;color:#7ee787">value != null =&gt; render()</p><p class="type-sample">{ [ ] } ( ) &lt;=&gt; === 0xFF</p><p class="stack">"JetBrains Mono", "Cascadia Code", "Fira Code", "Source Code Pro", Consolas, monospace</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Terminal, Logs" data-name="Terminal monospace">
+      <div class="meta"><h2>48. Terminal monospace</h2><p>Conservative fixed-width forms for shells, remote consoles, logs, and environments where ligatures are undesirable.</p><span class="tag">Terminal</span></div>
+      <div class="stage dark" style="font-family:var(--terminal)"><div class="code-demo">$ systemctl status atlas<br>● atlas.service — active (running)<br>PID 1842 · memory 128.4 MB</div><p class="stack">"Cascadia Mono", "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Data, Numerals" data-name="Data numeric font">
+      <div class="meta"><h2>49. Data and numeric font</h2><p>Stable tabular numerals and clear symbols for finance, monitoring, tables, clocks, and measurements.</p><span class="tag">Data</span></div>
+      <div class="stage" style="font-family:var(--data);font-variant-numeric:tabular-nums lining-nums"><div class="metric"><strong>1,284,096.42</strong><span>Processed records</span></div><table class="table-demo"><tbody><tr><td>08:42:16</td><td>128.40 ms</td><td>+12.06%</td></tr><tr><td>08:42:17</td><td>091.72 ms</td><td>−03.18%</td></tr></tbody></table><p class="stack">font-variant-numeric: tabular-nums lining-nums</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Mathematics, Scientific" data-name="Mathematics font">
+      <div class="meta"><h2>50. Mathematics font</h2><p>Math-specific glyph construction for operators, nested expressions, stretchy delimiters, and scientific notation.</p><span class="tag">Math</span></div>
+      <div class="stage math-sample" style="font-family:var(--math)"><p class="type-title" style="font-size:36px">∫₀∞ e<sup>−x²</sup> dx = √π / 2</p><p class="type-sample" style="font-size:24px">ℝ × ℂ · ∑ · ∏ · ∂ · ∇ · ⟨x,y⟩</p><p class="stack">"STIX Two Math", "Cambria Math", "Latin Modern Math", math, serif</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Multilingual, Global" data-name="Global multilingual sans">
+      <div class="meta"><h2>51. Global multilingual sans</h2><p>A broad fallback chain for Latin, Cyrillic, Greek, and products that regularly mix scripts.</p><span class="tag">Global</span></div>
+      <div class="stage" style="font-family:var(--global)"><p class="type-title" style="font-size:30px;font-weight:700">Design · Дизайн · Σχεδιασμός</p><p class="type-sample">Interface typography should retain hierarchy when fallback fonts change metrics.</p><p class="stack">"Noto Sans", "IBM Plex Sans", Arial, "DejaVu Sans", sans-serif</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Multilingual, CJK" data-name="CJK interface fallback">
+      <div class="meta"><h2>52. CJK interface fallback</h2><p>Script-aware ordering for Chinese, Japanese, and Korean rather than one generic sans fallback.</p><span class="tag">CJK</span></div>
+      <div class="stage" style="font-family:var(--cjk)"><p class="type-title" style="font-size:31px;font-weight:700">字体设计 · タイポグラフィ · 타이포그래피</p><p class="type-sample">中文界面 · 日本語インターフェース · 한국어 인터페이스</p><p class="stack">Noto Sans CJK SC / JP / KR · Microsoft YaHei · Yu Gothic · Hiragino Sans</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Multilingual, Arabic, RTL" data-name="Arabic interface fallback">
+      <div class="meta"><h2>53. Arabic interface fallback</h2><p>Arabic-capable fonts with suitable Latin companions and right-to-left layout support.</p><span class="tag">Arabic</span></div>
+      <div class="stage" style="font-family:var(--arabic)"><p class="type-title" dir="rtl" lang="ar" style="font-size:34px;font-weight:700">نظام الطباعة للواجهات</p><p class="type-sample" dir="rtl" lang="ar">يجب اختبار الارتفاع والمسافات واتجاه النص مع المحتوى الحقيقي.</p><p class="stack">"Noto Sans Arabic", "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Font family, Emoji, Communication" data-name="Color emoji stack">
+      <div class="meta"><h2>54. Color emoji stack</h2><p>Platform color emoji for reactions, communication, and expressive status—not for critical unlabeled controls.</p><span class="tag">Emoji</span></div>
+      <div class="stage" style="font-family:var(--emoji)"><p class="emoji-glyph" style="font-size:40px;line-height:1.2">🚀 ✅ ⚠️ 🎛️ 🌙 ☀️</p><p class="type-sample" style="font-family:var(--ui)">Pair emoji with text when the state matters.</p><p class="stack">"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", emoji</p></div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><div><h2>08 · Icon-font and symbol families</h2><p>Icon fonts require deliberate loading, accessible labels, and awareness of private-use mappings. The semantic comparison widget deliberately shows □ when its selected font or mapping is unavailable.</p></div></div>
+  <div class="grid">
+    <article class="card" data-tags="Typography, Icons, Symbols, Unicode" data-name="Unicode symbol fallback stack">
+      <div class="meta"><h2>55. Unicode symbol fallback stack</h2><p>Broad cross-platform stack for arrows, controls, weather, geometric marks, and technical symbols.</p><span class="tag">Symbol fallback</span></div>
+      <div class="stage"><div class="icon-grid" style="font-family:var(--symbols)"><span class="icon-box"><span class="icon-glyph">⚙</span><small>settings</small></span><span class="icon-box"><span class="icon-glyph">↗</span><small>external</small></span><span class="icon-box"><span class="icon-glyph">⌘</span><small>command</small></span><span class="icon-box"><span class="icon-glyph">⏱</span><small>timer</small></span><span class="icon-box"><span class="icon-glyph">☁</span><small>cloud</small></span></div><p class="stack">"Noto Sans Symbols 2", "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans", sans-serif</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Icons, Material symbols, Variable font" data-name="Material Symbols Rounded">
+      <div class="meta"><h2>56. Material Symbols Rounded</h2><p>Rounded variable icon family for Material-style products with fill, weight, grade, and optical-size axes.</p><span class="tag">Material icons</span></div>
+      <div class="stage"><div class="icon-grid" style="font-family:var(--material-icons)"><span class="icon-box"><span class="icon-glyph">⌂</span><small>home</small></span><span class="icon-box"><span class="icon-glyph">⌕</span><small>search</small></span><span class="icon-box"><span class="icon-glyph">★</span><small>favorite</small></span><span class="icon-box"><span class="icon-glyph">⚙</span><small>settings</small></span><span class="icon-box"><span class="icon-glyph">☰</span><small>menu</small></span></div><p class="stack">"Material Symbols Rounded", "Material Symbols Outlined", symbol fallbacks</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Icons, Material symbols, Sharp" data-name="Material Symbols Sharp">
+      <div class="meta"><h2>57. Material Symbols Sharp</h2><p>Sharper terminals and squarer geometry for dense controls, technical products, and compact toolbars.</p><span class="tag">Sharp icons</span></div>
+      <div class="stage"><div class="icon-grid" style="font-family:'Material Symbols Sharp',var(--symbols)"><span class="icon-box" style="border-radius:0"><span class="icon-glyph">＋</span><small>add</small></span><span class="icon-box" style="border-radius:0"><span class="icon-glyph">−</span><small>remove</small></span><span class="icon-box" style="border-radius:0"><span class="icon-glyph">□</span><small>crop</small></span><span class="icon-box" style="border-radius:0"><span class="icon-glyph">↶</span><small>undo</small></span><span class="icon-box" style="border-radius:0"><span class="icon-glyph">↷</span><small>redo</small></span></div><p class="stack">"Material Symbols Sharp", "Noto Sans Symbols 2", sans-serif</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Icons, Fluent, Windows" data-name="Segoe Fluent Icons">
+      <div class="meta"><h2>58. Segoe Fluent Icons</h2><p>Windows icon font for Fluent controls and platform-specific application chrome.</p><span class="tag">Windows icons</span></div>
+      <div class="stage"><div class="icon-grid" style="font-family:var(--fluent-icons)"><span class="icon-box"><span class="icon-glyph">⌂</span><small>home</small></span><span class="icon-box"><span class="icon-glyph">⚙</span><small>settings</small></span><span class="icon-box"><span class="icon-glyph">✉</span><small>mail</small></span><span class="icon-box"><span class="icon-glyph">☁</span><small>cloud</small></span><span class="icon-box"><span class="icon-glyph">ⓘ</span><small>info</small></span></div><p class="stack">"Segoe Fluent Icons", "Segoe MDL2 Assets", "Segoe UI Symbol", symbol fallbacks</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Icons, Apple, SF Symbols" data-name="Apple Symbols and SF Symbols">
+      <div class="meta"><h2>59. Apple Symbols / SF Symbols</h2><p>Apple-platform symbol workflow designed to align with San Francisco text weights and sizes.</p><span class="tag">Apple icons</span></div>
+      <div class="stage"><div class="icon-grid" style="font-family:var(--apple-icons)"><span class="icon-box"><span class="icon-glyph">⌘</span><small>command</small></span><span class="icon-box"><span class="icon-glyph">⌥</span><small>option</small></span><span class="icon-box"><span class="icon-glyph">⇧</span><small>shift</small></span><span class="icon-box"><span class="icon-glyph">⌫</span><small>delete</small></span><span class="icon-box"><span class="icon-glyph">☁</span><small>cloud</small></span></div><p class="stack">"Apple Symbols", SF Pro, -apple-system, symbol fallbacks</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Icons, Font Awesome, Webfont" data-name="Font Awesome webfont">
+      <div class="meta"><h2>60. Font Awesome webfont</h2><p>Webfont delivery model for large icon catalogs; production use requires the matching CSS, weights, and font files.</p><span class="tag">Webfont icons</span></div>
+      <div class="stage"><div class="icon-grid" style="font-family:var(--fa-icons)"><span class="icon-box"><span class="icon-glyph">★</span><small>star</small></span><span class="icon-box"><span class="icon-glyph">♥</span><small>heart</small></span><span class="icon-box"><span class="icon-glyph">☁</span><small>cloud</small></span><span class="icon-box"><span class="icon-glyph">⚑</span><small>flag</small></span><span class="icon-box"><span class="icon-glyph">⚙</span><small>gear</small></span></div><p class="stack">"Font Awesome 7 Free", "Font Awesome 6 Free", Unicode symbol fallbacks</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Icons, Bootstrap, Webfont" data-name="Bootstrap Icons font">
+      <div class="meta"><h2>61. Bootstrap Icons font</h2><p>Bootstrap’s icon-font distribution for class-based web use alongside its SVG and sprite formats.</p><span class="tag">Bootstrap icons</span></div>
+      <div class="stage"><div class="icon-grid" style="font-family:var(--bootstrap-icons)"><span class="icon-box"><span class="icon-glyph">☰</span><small>menu</small></span><span class="icon-box"><span class="icon-glyph">ⓘ</span><small>info</small></span><span class="icon-box"><span class="icon-glyph">▶</span><small>play</small></span><span class="icon-box"><span class="icon-glyph">✉</span><small>mail</small></span><span class="icon-box"><span class="icon-glyph">↗</span><small>external</small></span></div><p class="stack">"bootstrap-icons", "Noto Sans Symbols 2", "Segoe UI Symbol", sans-serif</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Icons, Emoji, Color" data-name="Emoji as iconography">
+      <div class="meta"><h2>62. Emoji as iconography</h2><p>Color emoji work for reactions and informal communication but vary by platform and should not carry critical UI meaning alone.</p><span class="tag">Emoji icons</span></div>
+      <div class="stage"><div class="icon-grid" style="font-family:var(--emoji)"><span class="icon-box"><span class="emoji-glyph" style="font-size:28px">✅</span><small>done</small></span><span class="icon-box"><span class="emoji-glyph" style="font-size:28px">⚠️</span><small>warning</small></span><span class="icon-box"><span class="emoji-glyph" style="font-size:28px">🔒</span><small>secure</small></span><span class="icon-box"><span class="emoji-glyph" style="font-size:28px">📁</span><small>folder</small></span><span class="icon-box"><span class="emoji-glyph" style="font-size:28px">🚀</span><small>launch</small></span></div><p class="stack">Apple Color Emoji · Segoe UI Emoji · Noto Color Emoji</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Icons, Mathematics, Technical symbols" data-name="Mathematical and technical symbols">
+      <div class="meta"><h2>63. Mathematical and technical symbols</h2><p>Specialized math and symbol fonts cover operators, arrows, Greek letters, engineering marks, and scientific notation.</p><span class="tag">Technical symbols</span></div>
+      <div class="stage math-sample" style="font-family:var(--math)"><div class="icon-grid"><span class="icon-box"><span class="icon-glyph">∑</span><small>sum</small></span><span class="icon-box"><span class="icon-glyph">∫</span><small>integral</small></span><span class="icon-box"><span class="icon-glyph">∂</span><small>partial</small></span><span class="icon-box"><span class="icon-glyph">Ω</span><small>omega</small></span><span class="icon-box"><span class="icon-glyph">↦</span><small>maps to</small></span></div><p class="stack">STIX Two Math · Cambria Math · Latin Modern Math · math</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Icons, Missing glyph, Accessibility" data-name="Icon font missing glyph behavior">
+      <div class="meta"><h2>64. Icon-font missing-glyph behavior</h2><p>Private-use icon fonts intentionally show a missing-glyph square when the selected font or semantic mapping is unavailable.</p><span class="tag">Missing glyph</span></div>
+      <div class="stage" style="font-family:var(--ui)"><div class="ui-row"><button class="ui-button icon-label" aria-label="Open settings"><span class="icon-glyph" style="font-family:'Unavailable Icon Font'" aria-hidden="true">□</span> Settings</button><button class="ui-button secondary icon-label" aria-label="Open search"><span class="icon-glyph" style="font-family:'Unavailable Icon Font'" aria-hidden="true">□</span> Search</button></div><p class="type-caption">The visible square exposes missing font support instead of silently substituting another icon design.</p><p class="stack">icon font unavailable → □ · accessible text label remains</p></div>
+    </article>
+    <article class="card" data-tags="Typography, Icons, Icon font, Semantic, Actions, Interactive" data-name="Semantic action icon font matrix">
+      <div class="meta"><h2>65. Semantic action icon font matrix</h2><p>Compare common semantic actions across icon-only font families. Includes the supplied arrow down, arrow up, back, globe, info, players, remove, restart, robot, and settings actions plus an expanded UI action set.</p><span class="tag">Semantic icon widget</span></div>
+      <div class="stage semantic-icon-widget" data-font-state="loading">
+        <div class="semantic-icon-toolbar">
+          <label>Search semantic actions<input class="semantic-icon-search" type="search" placeholder="Search icons…" autocomplete="off"></label>
+          <span class="semantic-icon-status" role="status" aria-live="polite">Checking icon font…</span>
+        </div>
+        <div class="semantic-icon-categories" role="group" aria-label="Semantic icon categories"></div>
+        <div class="semantic-icon-matrix" role="list" aria-label="Semantic action icons"></div>
+        <p class="stack">Only icon-font families are selectable. Unsupported fonts or missing mappings render □ by design.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer>
+  This library uses resilient local stacks. Research basis: role-based type tokens, productive versus expressive scales, rem-based sizing, unitless leading, adaptable dynamic type, controlled reading measure, text-spacing resilience, variable font axes, and variable icon-symbol axes.
+</footer>
+
+<script>
+(() => {
+  const iconFontConfigs = {
+    'material-symbols': { label:'Material Symbols Rounded', families:['Material Symbols Rounded'], key:'material', mode:'ligature', classes:['material-symbols-rounded'] },
+    'font-awesome': { label:'Font Awesome Free', families:['Font Awesome 7 Free','Font Awesome 6 Free'], key:'fa', mode:'class', classes:['fa-solid'] },
+    'bootstrap-icons': { label:'Bootstrap Icons', families:['bootstrap-icons'], key:'bi', mode:'class', classes:['bi'] },
+    'remix-icons': { label:'Remix Icon', families:['remixicon'], key:'ri', mode:'class', classes:[] },
+    'phosphor-icons': { label:'Phosphor Icons', families:['Phosphor','Phosphor-Regular'], key:'ph', mode:'class', classes:['ph'] },
+    'tabler-icons': { label:'Tabler Icons', families:['tabler-icons'], key:'ti', mode:'class', classes:['ti'] }
+  };
+
+  const semanticIcons = `
+arrow-down|Arrow down|Navigation|arrow_downward|arrow-down|arrow-down|arrow-down-line|arrow-down|arrow-down
+arrow-up|Arrow up|Navigation|arrow_upward|arrow-up|arrow-up|arrow-up-line|arrow-up|arrow-up
+back|Back|Navigation|arrow_back|arrow-left|arrow-left|arrow-left-line|arrow-left|arrow-left
+forward|Forward|Navigation|arrow_forward|arrow-right|arrow-right|arrow-right-line|arrow-right|arrow-right
+home|Home|Navigation|home|house|house|home-4-line|house|home
+menu|Menu|Navigation|menu|bars|list|menu-line|list|menu-2
+close|Close|Navigation|close|xmark|x-lg|close-line|x|x
+expand|Expand|Navigation|expand_more|chevron-down|chevron-down|arrow-down-s-line|caret-down|chevron-down
+collapse|Collapse|Navigation|expand_less|chevron-up|chevron-up|arrow-up-s-line|caret-up|chevron-up
+external-link|External link|Navigation|open_in_new|arrow-up-right-from-square|box-arrow-up-right|external-link-line|arrow-square-out|external-link
+add|Add|Actions|add|plus|plus-lg|add-line|plus|plus
+remove|Remove|Actions|remove|minus|dash-lg|subtract-line|minus|minus
+delete|Delete|Actions|delete|trash|trash3|delete-bin-line|trash|trash
+edit|Edit|Actions|edit|pen|pencil|edit-line|pencil|pencil
+save|Save|Actions|save|floppy-disk|floppy|save-line|floppy-disk|device-floppy
+search|Search|Actions|search|magnifying-glass|search|search-line|magnifying-glass|search
+filter|Filter|Actions|filter_alt|filter|funnel|filter-3-line|funnel|filter
+refresh|Refresh|Actions|refresh|arrows-rotate|arrow-repeat|refresh-line|arrows-clockwise|refresh
+restart|Restart|Actions|restart_alt|rotate-right|arrow-clockwise|restart-line|arrow-clockwise|reload
+undo|Undo|Actions|undo|rotate-left|arrow-counterclockwise|arrow-go-back-line|arrow-counter-clockwise|arrow-back-up
+redo|Redo|Actions|redo|rotate-right|arrow-clockwise|arrow-go-forward-line|arrow-clockwise|arrow-forward-up
+copy|Copy|Actions|content_copy|copy|copy|file-copy-line|copy|copy
+download|Download|Actions|download|download|download|download-line|download-simple|download
+upload|Upload|Actions|upload|upload|upload|upload-line|upload-simple|upload
+share|Share|Actions|share|share-nodes|share|share-line|share-network|share
+info|Info|State|info|circle-info|info-circle|information-line|info|info-circle
+help|Help|State|help|circle-question|question-circle|question-line|question|help-circle
+success|Success|State|check_circle|circle-check|check-circle|checkbox-circle-line|check-circle|circle-check
+warning|Warning|State|warning|triangle-exclamation|exclamation-triangle|alert-line|warning|alert-triangle
+error|Error|State|error|circle-exclamation|x-octagon|close-circle-line|x-circle|circle-x
+lock|Lock|State|lock|lock|lock|lock-line|lock|lock
+unlock|Unlock|State|lock_open|lock-open|unlock|lock-unlock-line|lock-open|lock-open
+visible|Visible|State|visibility|eye|eye|eye-line|eye|eye
+hidden|Hidden|State|visibility_off|eye-slash|eye-slash|eye-off-line|eye-slash|eye-off
+favorite|Favorite|State|star|star|star|star-line|star|star
+play|Play|Media|play_arrow|play|play-fill|play-line|play|player-play
+pause|Pause|Media|pause|pause|pause-fill|pause-line|pause|player-pause
+stop|Stop|Media|stop|stop|stop-fill|stop-line|stop|player-stop
+previous|Previous|Media|skip_previous|backward-step|skip-backward-fill|skip-back-line|skip-back|player-skip-back
+next|Next|Media|skip_next|forward-step|skip-forward-fill|skip-forward-line|skip-forward|player-skip-forward
+volume|Volume|Media|volume_up|volume-high|volume-up-fill|volume-up-line|speaker-high|volume
+mute|Mute|Media|volume_off|volume-xmark|volume-mute-fill|volume-mute-line|speaker-x|volume-off
+fullscreen|Fullscreen|Media|fullscreen|expand|fullscreen|fullscreen-line|corners-out|maximize
+camera|Camera|Media|photo_camera|camera|camera|camera-line|camera|camera
+image|Image|Media|image|image|image|image-line|image|photo
+globe|Globe|Objects|language|globe|globe2|global-line|globe|world
+players|Players|Objects|groups|users|people|group-line|users|users
+user|User|Objects|person|user|person|user-line|user|user
+settings|Settings|Objects|settings|gear|gear|settings-3-line|gear|settings
+robot|Robot|Objects|smart_toy|robot|robot|robot-2-line|robot|robot
+notifications|Notifications|Objects|notifications|bell|bell|notification-3-line|bell|bell
+calendar|Calendar|Objects|calendar_month|calendar-days|calendar3|calendar-line|calendar|calendar
+clock|Clock|Objects|schedule|clock|clock|time-line|clock|clock
+mail|Mail|Objects|mail|envelope|envelope|mail-line|envelope|mail
+phone|Phone|Objects|phone|phone|telephone|phone-line|phone|phone
+location|Location|Objects|location_on|location-dot|geo-alt|map-pin-line|map-pin|map-pin
+link|Link|Objects|link|link|link-45deg|link|link|link
+file|File|Objects|description|file-lines|file-earmark-text|file-text-line|file-text|file-text
+folder|Folder|Objects|folder|folder|folder|folder-line|folder|folder
+cart|Cart|Objects|shopping_cart|cart-shopping|cart|shopping-cart-line|shopping-cart|shopping-cart
+  `.trim().split('\n').map((row) => {
+    const [id,label,category,material,fa,bi,ri,ph,ti] = row.split('|');
+    return { id,label,category,material,fa,bi,ri,ph,ti };
+  });
+
+  let semanticCategory = 'All';
+  let semanticQuery = '';
+  let semanticRenderToken = 0;
+
+  function currentIconFont() {
+    const id = document.documentElement.dataset.atlasFont;
+    return iconFontConfigs[id] ? id : 'material-symbols';
+  }
+
+  async function iconFontAvailable(config) {
+    if (!document.fonts?.check) return false;
+    try { await document.fonts.ready; } catch {}
+    return config.families.some((family) =>
+      document.fonts.check(`400 24px "${family}"`) || document.fonts.check(`900 24px "${family}"`)
+    );
+  }
+
+  function missingGlyph(glyph) {
+    glyph.className = 'semantic-icon-glyph';
+    glyph.style.fontFamily = '"Unavailable Icon Font"';
+    glyph.textContent = '□';
+  }
+
+  function applyIconGlyph(glyph, icon, config, available) {
+    const mapped = icon[config.key];
+    if (!available || !mapped) {
+      missingGlyph(glyph);
+      return;
+    }
+
+    glyph.className = `semantic-icon-glyph ${config.classes.join(' ')}`.trim();
+    glyph.style.removeProperty('font-family');
+    if (config.mode === 'ligature') {
+      glyph.textContent = mapped;
+      return;
+    }
+
+    const prefix = config.key === 'fa' ? 'fa-' : config.key === 'bi' ? 'bi-' : config.key === 'ri' ? 'ri-' : config.key === 'ph' ? 'ph-' : 'ti-';
+    glyph.classList.add(`${prefix}${mapped}`);
+    glyph.textContent = '';
+  }
+
+  function renderSemanticCategories() {
+    const host = document.querySelector('.semantic-icon-categories');
+    if (!host || host.children.length) return;
+    ['All', ...new Set(semanticIcons.map((icon) => icon.category))].forEach((category) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'semantic-icon-filter';
+      button.dataset.iconCategory = category;
+      button.setAttribute('aria-pressed', String(category === semanticCategory));
+      button.textContent = category;
+      host.append(button);
+    });
+  }
+
+  async function renderSemanticIcons() {
+    const stage = document.querySelector('.semantic-icon-widget');
+    const grid = stage?.querySelector('.semantic-icon-matrix');
+    const status = stage?.querySelector('.semantic-icon-status');
+    if (!stage || !grid || !status) return;
+
+    const token = ++semanticRenderToken;
+    const fontId = currentIconFont();
+    const config = iconFontConfigs[fontId];
+    stage.dataset.fontState = 'loading';
+    status.textContent = `Checking ${config.label}…`;
+    const available = await iconFontAvailable(config);
+    if (token !== semanticRenderToken) return;
+
+    const query = semanticQuery.trim().toLowerCase();
+    const filtered = semanticIcons.filter((icon) =>
+      (semanticCategory === 'All' || icon.category === semanticCategory) &&
+      (!query || `${icon.label} ${icon.id} ${icon.category}`.toLowerCase().includes(query))
+    );
+
+    grid.replaceChildren();
+    if (!filtered.length) {
+      const empty = document.createElement('p');
+      empty.className = 'semantic-icon-empty';
+      empty.textContent = 'No semantic icons match this filter.';
+      grid.append(empty);
+    } else {
+      filtered.forEach((icon) => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'semantic-icon-item';
+        item.setAttribute('role', 'listitem');
+        item.setAttribute('aria-label', icon.label);
+        item.title = `${icon.label} · ${config.label}`;
+        const glyph = document.createElement('span');
+        glyph.setAttribute('aria-hidden', 'true');
+        applyIconGlyph(glyph, icon, config, available);
+        const label = document.createElement('small');
+        label.textContent = icon.label;
+        item.append(glyph, label);
+        grid.append(item);
+
+        if (available && config.mode === 'class') {
+          const content = getComputedStyle(glyph, '::before').content;
+          if (!content || content === 'none' || content === 'normal' || content === '""') missingGlyph(glyph);
+        }
+      });
+    }
+
+    stage.dataset.fontState = available ? 'ready' : 'missing';
+    status.textContent = available
+      ? `${config.label} · ${filtered.length} icons`
+      : `${config.label} unavailable · □`;
+  }
+
+  renderSemanticCategories();
+  renderSemanticIcons();
+  document.addEventListener('atlas:fontchange', renderSemanticIcons);
+  window.addEventListener('load', renderSemanticIcons);
+  document.fonts?.addEventListener?.('loadingdone', renderSemanticIcons);
+
+  document.addEventListener('click', (event) => {
+    const categoryButton = event.target.closest('[data-icon-category]');
+    if (categoryButton) {
+      semanticCategory = categoryButton.dataset.iconCategory;
+      document.querySelectorAll('[data-icon-category]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button === categoryButton));
+      });
+      renderSemanticIcons();
+      return;
+    }
+
+    const themeButton = event.target.closest('[data-theme-choice]');
+    if (themeButton) {
+      const stage = themeButton.closest('.theme-stage');
+      if (!stage) return;
+      const value = themeButton.dataset.themeChoice;
+      stage.dataset.fontTheme = value;
+      stage.querySelectorAll('[data-theme-choice]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button === themeButton));
+      });
+      return;
+    }
+
+    const spacingButton = event.target.closest('.spacing-toggle');
+    if (spacingButton) {
+      const stage = spacingButton.closest('.spacing-demo');
+      const stressed = stage.dataset.spacing === 'stress';
+      stage.dataset.spacing = stressed ? 'default' : 'stress';
+      spacingButton.setAttribute('aria-pressed', String(!stressed));
+      spacingButton.textContent = stressed ? 'Apply spacing stress' : 'Restore default spacing';
+    }
+  });
+
+  document.addEventListener('input', (event) => {
+    const search = event.target.closest('.semantic-icon-search');
+    if (search) {
+      semanticQuery = search.value;
+      renderSemanticIcons();
+      return;
+    }
+
+    const input = event.target.closest('[data-axis]');
+    if (!input) return;
+    const stage = input.closest('.axis-demo');
+    const axis = input.dataset.axis;
+    stage.style.setProperty(`--axis-${axis}`, input.value);
+    const output = input.parentElement.querySelector('output');
+    if (output) output.value = input.value;
+  });
+})();
+</script>
+</body>
+</html>

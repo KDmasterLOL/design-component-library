@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Semantic Object Link Library</title>
+<style>
+:root{--bg:#f4f6f8;--surface:#fff;--surface-2:#f0f3f6;--surface-3:#e7ebf0;--text:#161a21;--muted:#667080;--line:#d7dde5;--accent:#335cff;--accent-soft:#e8edff;--focus:#ffb700;--good:#087f5b;--warn:#a65a00;--danger:#c4314b;--shadow:0 18px 45px rgba(24,36,58,.09);--radius:18px;--mono:#10131a}
+html[data-theme="dark"]{--bg:#090b10;--surface:#10141c;--surface-2:#171d27;--surface-3:#202837;--text:#f2f5fa;--muted:#9ba7b9;--line:#293344;--accent:#8ea6ff;--accent-soft:#202b4f;--focus:#ffd45c;--good:#62d7aa;--warn:#ffc36b;--danger:#ff8195;--shadow:0 18px 60px rgba(0,0,0,.34);--mono:#07090d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit}button,input{font:inherit}svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.skip-link{position:fixed;left:12px;top:12px;z-index:100;transform:translateY(-150%);background:var(--text);color:var(--bg);padding:10px 14px;border-radius:10px;text-decoration:none}.skip-link:focus{transform:none}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;padding:24px;border-right:1px solid var(--line);background:color-mix(in srgb,var(--surface) 94%,transparent);overflow:auto}.brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}.brand-mark{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--text);color:var(--bg);font:900 18px/1 ui-monospace,monospace}.brand strong{display:block}.brand small{display:block;color:var(--muted)}.side-nav{display:grid;gap:3px}.side-nav a{display:flex;gap:10px;padding:9px 10px;border-radius:9px;text-decoration:none;color:var(--muted)}.side-nav a span{font:11px ui-monospace,monospace;color:var(--accent)}.side-nav a:hover{background:var(--surface-2);color:var(--text)}.sidebar-note{margin-top:24px;padding:14px;border:1px solid var(--line);border-radius:13px;color:var(--muted);font-size:12px}.sidebar-note strong{color:var(--text)}
+.main{min-width:0}.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:14px 24px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px)}.search{position:relative;flex:1}.search input{width:100%;padding:11px 14px 11px 42px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text)}.search svg{position:absolute;left:14px;top:13px;color:var(--muted)}.icon-button{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--text);cursor:pointer}
+.content{max-width:1560px;margin:auto;padding:34px 28px 90px}.hero{padding:clamp(28px,5vw,72px);border:1px solid var(--line);border-radius:28px;background:radial-gradient(circle at 85% 15%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 31%),linear-gradient(145deg,var(--surface),var(--surface-2));box-shadow:var(--shadow)}.hero-kicker{display:inline-flex;gap:8px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px}h1{max-width:980px;margin:24px 0 18px;font-size:clamp(42px,6.6vw,94px);line-height:.91;letter-spacing:-.065em}.hero p{max-width:850px;margin:0;color:var(--muted);font-size:18px}.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.hero-stats span{padding:8px 11px;border-radius:9px;background:var(--surface);border:1px solid var(--line);font-size:12px}
+.model{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 0}.model article{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.model b{display:block;font-size:14px}.model p{font-size:12px;margin:6px 0 0;color:var(--muted)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:28px 0 10px}.filter{border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:var(--surface);color:var(--muted);cursor:pointer}.filter.active{background:var(--text);border-color:var(--text);color:var(--bg)}
+.library-section{scroll-margin-top:88px;margin-top:54px}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:15px}.section-heading>div{display:flex;gap:12px;align-items:center}.section-index{font:12px ui-monospace,monospace;color:var(--accent)}h2{font-size:30px;letter-spacing:-.035em;margin:0}.section-heading p{margin:0;color:var(--muted)}.component-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:15px}.component-card{min-width:0;border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden}.component-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px;border-bottom:1px solid var(--line)}.component-head h3{margin:2px 0 0;font-size:16px}.eyebrow{color:var(--accent);font:10px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}.variant-badge{padding:4px 7px;border-radius:7px;background:var(--surface-2);color:var(--muted);font:10px ui-monospace,monospace}.demo-stage{min-height:182px;padding:28px;display:grid;place-items:center;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;background-position:-1px -1px}.semantic-note{padding:14px 16px;border-top:1px solid var(--line)}.semantic-note strong{font-size:11px;text-transform:uppercase;letter-spacing:.07em}.semantic-note p{margin:5px 0 0;color:var(--muted);font-size:12px}details{border-top:1px solid var(--line)}summary{padding:11px 16px;cursor:pointer;color:var(--muted);font-size:12px}.code-wrap{position:relative}pre{margin:0;max-height:260px;overflow:auto;padding:18px;background:var(--mono);color:#dce7fa;font:11px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre}.copy{position:absolute;right:9px;top:9px;border:1px solid #39445a;border-radius:8px;padding:5px 8px;background:#1c2432;color:#eef4ff;cursor:pointer;font-size:10px}.hidden{display:none!important}
+.object-link{--object-accent:var(--accent);position:relative;display:flex;align-items:center;gap:12px;width:min(100%,390px);padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left;text-decoration:none;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease}.object-link:hover{border-color:var(--object-accent);box-shadow:0 8px 22px color-mix(in srgb,var(--object-accent) 13%,transparent);transform:translateY(-2px)}.object-icon{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:color-mix(in srgb,var(--object-accent) 12%,var(--surface));color:var(--object-accent)}.object-copy{min-width:0;display:block;flex:1}.object-copy strong,.object-copy small,.object-type{display:block}.object-copy strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.object-copy small{color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.object-type{color:var(--object-accent);font:9px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}.object-affordance{color:var(--muted);font-size:12px}.object-link[data-object*="Issue"],.object-link[data-object="Incident"]{--object-accent:var(--danger)}.object-link[data-object*="Dataset"],.object-link[data-object="Metric"]{--object-accent:var(--good)}.object-link[data-object*="Event"],.object-link[data-object*="Date"],.object-link[data-object="Timezone"]{--object-accent:var(--warn)}
+.object-link--identity{border-radius:999px;padding:8px 12px 8px 8px}.object-link--identity .object-icon,.object-link--status .object-icon{border-radius:50%}.object-link--byline{border:0;background:transparent;padding:6px;width:auto}.object-link--byline:hover{box-shadow:none;background:var(--surface-2);transform:none}.object-link--mention{display:inline-flex;width:auto;padding:3px 8px;border-radius:7px;color:var(--accent);font:600 13px ui-monospace,monospace}.object-link--protocol{border-style:dashed}.object-link--status::after{content:"";position:absolute;left:42px;top:42px;width:10px;height:10px;border-radius:50%;background:var(--good);border:2px solid var(--surface)}
+.object-link--content{align-items:flex-start;padding:16px}.object-link--content .object-icon{margin-top:2px}.object-link--permalink{display:inline-flex;width:auto;border:0;padding:3px 5px;background:transparent;font-size:18px;font-weight:800}.object-link--permalink:hover{transform:none;box-shadow:none;background:var(--surface-2)}.permalink-mark{opacity:0;color:var(--accent);margin-left:6px}.object-link--permalink:hover .permalink-mark,.object-link--permalink:focus-visible .permalink-mark{opacity:1}.object-link--citation{border-left:4px solid var(--accent);border-radius:6px}.object-link--footnote{display:inline;padding:0 2px;margin-left:2px;border:0;background:transparent;color:var(--accent);font-size:.75em;vertical-align:super}.object-link--inline{display:inline;width:auto;padding:0;border:0;border-radius:0;background:transparent;color:var(--accent);text-decoration:underline;text-decoration-thickness:.1em;text-underline-offset:.18em}.object-link--inline:hover,.object-link--footnote:hover{box-shadow:none;transform:none}.prose-demo{max-width:330px;margin:0;text-align:left}
+.object-link--result{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}.object-link--language{border-left:3px solid var(--accent)}.object-link--dev,.object-link--dev-compact,.object-link--endpoint,.object-link--symbol,.object-link--log{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.object-link--dev-compact{padding:8px 10px;border-radius:9px}.object-link--dev-compact .object-icon{width:32px;height:32px;flex-basis:32px}.object-link--ticket{border-radius:10px}.object-link--release{border-color:color-mix(in srgb,var(--good) 45%,var(--line))}.object-link--endpoint{background:var(--mono);color:#f2f5fa;border-color:#2d394d}.object-link--endpoint .object-copy small{color:#9eabc0}.object-link--file .object-icon{border-radius:7px}.object-link--symbol{border:0;background:var(--surface-2)}
+.object-link--product{padding:18px;background:linear-gradient(135deg,var(--surface),var(--surface-2))}.object-link--collection{border-style:dashed}.object-link--record{border-left:4px solid var(--accent)}.object-link--download{border-color:color-mix(in srgb,var(--good) 45%,var(--line))}.object-link--download .object-affordance::before{content:"↓";font-size:18px}.object-link--download .object-affordance{font-size:0}.object-link--data{border-radius:8px}.object-link--job{border-left:4px solid var(--good)}.object-link--incident{border-left:4px solid var(--danger)}.object-link--metric{background:linear-gradient(90deg,color-mix(in srgb,var(--good) 8%,var(--surface)),var(--surface))}.object-link--status{border-radius:999px;width:auto}.object-link--status .object-icon{width:34px;height:34px;flex-basis:34px}
+.object-link--place{border-radius:16px 16px 16px 5px}.object-link--coordinates{font-family:ui-monospace,monospace}.object-link--event{border-top:4px solid var(--warn)}.object-link--date{width:auto}.object-link--route{background:linear-gradient(90deg,var(--surface),var(--accent-soft),var(--surface))}.object-link--media{padding:16px}.object-link--media .object-icon{width:54px;height:54px;flex-basis:54px}.object-link--thumbnail{display:grid;grid-template-columns:110px 1fr;overflow:hidden;padding:0}.thumb-art{height:100px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent-soft),var(--surface-3));color:var(--accent)}.thumb-art svg{width:34px;height:34px}.object-link--thumbnail strong,.object-link--thumbnail small{display:block}.object-link--thumbnail small{color:var(--muted)}
+.object-link--breadcrumb{width:auto;padding:5px 8px;border:0;background:transparent;color:var(--muted)}.object-link--breadcrumb:hover{transform:none;box-shadow:none;background:var(--surface-2);color:var(--text)}.object-link--relation{border-left:4px solid var(--muted)}.object-link--sequence{border-radius:10px}.object-link--sequence .object-affordance{font-size:17px}.object-link--external{border-style:dashed}.object-link--skip{position:static;width:auto;background:var(--text);color:var(--bg)}.object-link--pagination{width:auto;border-radius:8px}.object-link--filter{border-radius:999px;width:auto}
+.object-link:visited .object-copy strong{text-decoration-color:color-mix(in srgb,var(--object-accent) 50%,transparent)}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}@media(max-width:1000px){.layout{grid-template-columns:1fr}.sidebar{display:none}.model{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.content{padding:22px 14px 70px}.topbar{padding:12px 14px}.model{grid-template-columns:1fr}.component-grid{grid-template-columns:1fr}.section-heading{align-items:flex-start;flex-direction:column}h1{font-size:48px}}
+</style></head>
+<body>
+<a class="skip-link" href="#library">Skip to library</a>
+<div class="layout"><aside class="sidebar"><div class="brand"><span class="brand-mark">↗</span><span><strong>Object Links</strong><small>Semantic component library</small></span></div><nav class="side-nav" aria-label="Library sections"><a href="#people"><span>01</span>People &amp; organizations</a><a href="#content"><span>02</span>Knowledge &amp; content</a><a href="#developer"><span>03</span>Developer objects</a><a href="#commerce"><span>04</span>Commerce &amp; records</a><a href="#data"><span>05</span>Data &amp; operations</a><a href="#place"><span>06</span>Place &amp; time</a><a href="#media"><span>07</span>Media &amp; files</a><a href="#navigation"><span>08</span>Navigation &amp; relationships</a></nav><div class="sidebar-note"><strong>Rule:</strong> the linked object determines the component. Visual treatment is secondary and must communicate object type, identity, relationship, and destination.</div></aside>
+<main class="main"><header class="topbar"><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search" type="search" placeholder="Search by object, variant, or label…" aria-label="Search link components"></div><button class="icon-button" id="theme" type="button" aria-label="Toggle color theme">◐</button></header>
+<div class="content"><section class="hero"><span class="hero-kicker">66 components · 8 semantic families · standalone HTML</span><h1>Links designed for what they point to.</h1><p>A link is not merely underlined text. It is a relationship between the current context and a destination object. This library models people, content, code, records, datasets, places, media, and navigation relationships with object-specific identity and metadata.</p><div class="hero-stats"><span>Object-first taxonomy</span><span>Compact + rich variants</span><span>Native anchor semantics</span><span>Keyboard and reduced-motion support</span></div>
+<div class="model"><article><b>1. Object type</b><p>Person, repository, issue, product, dataset, event, file, or page region.</p></article><article><b>2. Object identity</b><p>Name, stable ID, path, version, date, coordinates, or title.</p></article><article><b>3. Relationship</b><p>Author, citation, parent, predecessor, alternate language, download, or external source.</p></article><article><b>4. Supporting metadata</b><p>Status, format, size, scope, provenance, freshness, duration, or location.</p></article></div></section>
+<div class="filters" aria-label="Filter components"><button class="filter active" data-filter="all">All objects</button><button class="filter" data-filter="people">People &amp; organizations</button><button class="filter" data-filter="content">Knowledge &amp; content</button><button class="filter" data-filter="developer">Developer objects</button><button class="filter" data-filter="commerce">Commerce &amp; records</button><button class="filter" data-filter="data">Data &amp; operations</button><button class="filter" data-filter="place">Place &amp; time</button><button class="filter" data-filter="media">Media &amp; files</button><button class="filter" data-filter="navigation">Navigation &amp; relationships</button></div>
+<div id="library"><section class="library-section" id="people">
+      <div class="section-heading"><div><span class="section-index">01</span><h2>People &amp; organizations</h2></div><p>8 semantic destination patterns</p></div>
+      <div class="component-grid"><article class="component-card widget" data-category="people" data-search="user profile person identity kdmaster developer · 128 contributions people &amp; organizations">
+      <header class="component-head"><div><span class="eyebrow">Person</span><h3>User profile</h3></div><span class="variant-badge">identity</span></header>
+      <div class="demo-stage"><a class="object-link object-link--identity" href="/users/kdmaster" data-object="Person" itemprop="url"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/></svg></span><span class="object-copy"><span class="object-type">Person</span><strong>KDmaster</strong><small>Developer · 128 contributions</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Destination is one person. The identity—not the surrounding action menu—is the link.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--identity&quot;
+   data-object=&quot;Person&quot;
+   href=&quot;/users/kdmaster&quot; itemprop=&quot;url&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Person&lt;/span&gt;
+    &lt;strong&gt;KDmaster&lt;/strong&gt;
+    &lt;small&gt;Developer · 128 contributions&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="people" data-search="author byline person byline maya chen author of “designing object links” people &amp; organizations">
+      <header class="component-head"><div><span class="eyebrow">Person</span><h3>Author byline</h3></div><span class="variant-badge">byline</span></header>
+      <div class="demo-stage"><a class="object-link object-link--byline" href="/authors/maya-chen" data-object="Person" rel="author"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/></svg></span><span class="object-copy"><span class="object-type">Person</span><strong>Maya Chen</strong><small>Author of “Designing object links”</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Use rel=&quot;author&quot; when the destination identifies the author of the current content.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--byline&quot;
+   data-object=&quot;Person&quot;
+   href=&quot;/authors/maya-chen&quot; rel=&quot;author&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Person&lt;/span&gt;
+    &lt;strong&gt;Maya Chen&lt;/strong&gt;
+    &lt;small&gt;Author of “Designing object links”&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="people" data-search="@mention person mention @kdmaster open profile people &amp; organizations">
+      <header class="component-head"><div><span class="eyebrow">Person</span><h3>@mention</h3></div><span class="variant-badge">mention</span></header>
+      <div class="demo-stage"><a class="object-link object-link--mention" href="/users/kdmaster" data-object="Person"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/></svg></span><span class="object-copy"><span class="object-type">Person</span><strong>@kdmaster</strong><small>Open profile</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>A compact reference to a person inside prose, comments, or activity feeds.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--mention&quot;
+   data-object=&quot;Person&quot;
+   href=&quot;/users/kdmaster&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Person&lt;/span&gt;
+    &lt;strong&gt;@kdmaster&lt;/strong&gt;
+    &lt;small&gt;Open profile&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="people" data-search="team link team identity design systems 18 members · internal team people &amp; organizations">
+      <header class="component-head"><div><span class="eyebrow">Team</span><h3>Team link</h3></div><span class="variant-badge">identity</span></header>
+      <div class="demo-stage"><a class="object-link object-link--identity" href="/teams/design-systems" data-object="Team"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14M8 10h2m4 0h2M8 14h2m4 0h2M8 18h8"/></svg></span><span class="object-copy"><span class="object-type">Team</span><strong>Design Systems</strong><small>18 members · Internal team</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Use group iconography and member count to distinguish a team from one person.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--identity&quot;
+   data-object=&quot;Team&quot;
+   href=&quot;/teams/design-systems&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Team&lt;/span&gt;
+    &lt;strong&gt;Design Systems&lt;/strong&gt;
+    &lt;small&gt;18 members · Internal team&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="people" data-search="organization link organization identity open source initiative organization profile people &amp; organizations">
+      <header class="component-head"><div><span class="eyebrow">Organization</span><h3>Organization link</h3></div><span class="variant-badge">identity</span></header>
+      <div class="demo-stage"><a class="object-link object-link--identity" href="/organizations/osi" data-object="Organization"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14M8 10h2m4 0h2M8 14h2m4 0h2M8 18h8"/></svg></span><span class="object-copy"><span class="object-type">Organization</span><strong>Open Source Initiative</strong><small>Organization profile</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>The linked object is the organization, not its website or a person employed there.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--identity&quot;
+   data-object=&quot;Organization&quot;
+   href=&quot;/organizations/osi&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Organization&lt;/span&gt;
+    &lt;strong&gt;Open Source Initiative&lt;/strong&gt;
+    &lt;small&gt;Organization profile&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="people" data-search="email address email endpoint protocol support@example.com compose an email people &amp; organizations">
+      <header class="component-head"><div><span class="eyebrow">Email endpoint</span><h3>Email address</h3></div><span class="variant-badge">protocol</span></header>
+      <div class="demo-stage"><a class="object-link object-link--protocol" href="mailto:support@example.com" data-object="Email endpoint"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span class="object-copy"><span class="object-type">Email endpoint</span><strong>support@example.com</strong><small>Compose an email</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Expose the actual address when it is useful and use mailto only for composing mail.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--protocol&quot;
+   data-object=&quot;Email endpoint&quot;
+   href=&quot;mailto:support@example.com&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Email endpoint&lt;/span&gt;
+    &lt;strong&gt;support@example.com&lt;/strong&gt;
+    &lt;small&gt;Compose an email&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="people" data-search="telephone number telephone endpoint protocol +31 20 123 4567 call support people &amp; organizations">
+      <header class="component-head"><div><span class="eyebrow">Telephone endpoint</span><h3>Telephone number</h3></div><span class="variant-badge">protocol</span></header>
+      <div class="demo-stage"><a class="object-link object-link--protocol" href="tel:+31201234567" data-object="Telephone endpoint"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 4 5c0 8 7 15 15 15l2-3-5-3-2 2c-3-1-5-3-6-6l2-2z"/></svg></span><span class="object-copy"><span class="object-type">Telephone endpoint</span><strong>+31 20 123 4567</strong><small>Call support</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Use a human-readable label and a normalized tel URI.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--protocol&quot;
+   data-object=&quot;Telephone endpoint&quot;
+   href=&quot;tel:+31201234567&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Telephone endpoint&lt;/span&gt;
+    &lt;strong&gt;+31 20 123 4567&lt;/strong&gt;
+    &lt;small&gt;Call support&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="people" data-search="profile with presence person status ari silva online · open profile people &amp; organizations">
+      <header class="component-head"><div><span class="eyebrow">Person</span><h3>Profile with presence</h3></div><span class="variant-badge">status</span></header>
+      <div class="demo-stage"><a class="object-link object-link--status" href="/users/ari-silva" data-object="Person"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/></svg></span><span class="object-copy"><span class="object-type">Person</span><strong>Ari Silva</strong><small>Online · Open profile</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Presence is supporting metadata; do not encode it through color alone.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--status&quot;
+   data-object=&quot;Person&quot;
+   href=&quot;/users/ari-silva&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Person&lt;/span&gt;
+    &lt;strong&gt;Ari Silva&lt;/strong&gt;
+    &lt;small&gt;Online · Open profile&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article></div>
+    </section><section class="library-section" id="content">
+      <div class="section-heading"><div><span class="section-index">02</span><h2>Knowledge &amp; content</h2></div><p>8 semantic destination patterns</p></div>
+      <div class="component-grid"><article class="component-card widget" data-category="content" data-search="article link article content designing links around objects 8 min read · updated jul 2026 knowledge &amp; content">
+      <header class="component-head"><div><span class="eyebrow">Article</span><h3>Article link</h3></div><span class="variant-badge">content</span></header>
+      <div class="demo-stage"><a class="object-link object-link--content" href="/articles/object-links" data-object="Article"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4"/></svg></span><span class="object-copy"><span class="object-type">Article</span><strong>Designing links around objects</strong><small>8 min read · Updated Jul 2026</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Show content type, title, and reading metadata when scanning many resources.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--content&quot;
+   data-object=&quot;Article&quot;
+   href=&quot;/articles/object-links&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Article&lt;/span&gt;
+    &lt;strong&gt;Designing links around objects&lt;/strong&gt;
+    &lt;small&gt;8 min read · Updated Jul 2026&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="content" data-search="documentation page documentation content anchor element reference html · web platform documentation knowledge &amp; content">
+      <header class="component-head"><div><span class="eyebrow">Documentation</span><h3>Documentation page</h3></div><span class="variant-badge">content</span></header>
+      <div class="demo-stage"><a class="object-link object-link--content" href="/docs/html/a" data-object="Documentation"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a3 3 0 0 1 3-3h13v17H7a3 3 0 0 0-3 3zM4 5v17M8 6h8"/></svg></span><span class="object-copy"><span class="object-type">Documentation</span><strong>Anchor element reference</strong><small>HTML · Web platform documentation</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Documentation links benefit from a domain/topic eyebrow and precise page title.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--content&quot;
+   data-object=&quot;Documentation&quot;
+   href=&quot;/docs/html/a&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Documentation&lt;/span&gt;
+    &lt;strong&gt;Anchor element reference&lt;/strong&gt;
+    &lt;small&gt;HTML · Web platform documentation&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="content" data-search="section permalink document section permalink link purpose and destination section 3.2 knowledge &amp; content">
+      <header class="component-head"><div><span class="eyebrow">Document section</span><h3>Section permalink</h3></div><span class="variant-badge">permalink</span></header>
+      <div class="demo-stage"><a class="object-link object-link--permalink" href="#link-purpose" data-object="Document section" aria-label="Permalink to Link purpose and destination"><span>Link purpose and destination</span><span class="permalink-mark">#</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>The visible heading remains the label; the hash icon is decorative or has a precise accessible label.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--permalink&quot;
+   data-object=&quot;Document section&quot;
+   href=&quot;#link-purpose&quot; aria-label=&quot;Permalink to Link purpose and destination&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Document section&lt;/span&gt;
+    &lt;strong&gt;Link purpose and destination&lt;/strong&gt;
+    &lt;small&gt;Section 3.2&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="content" data-search="citation scholarly work citation norman, 2013 the design of everyday things knowledge &amp; content">
+      <header class="component-head"><div><span class="eyebrow">Scholarly work</span><h3>Citation</h3></div><span class="variant-badge">citation</span></header>
+      <div class="demo-stage"><a class="object-link object-link--citation" href="#citation-norman" data-object="Scholarly work" rel="cite"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8H5v5h4v5H4a2 2 0 0 1-2-2v-6a6 6 0 0 1 6-6h1m11 4h-4v5h4v5h-5a2 2 0 0 1-2-2v-6a6 6 0 0 1 6-6h1"/></svg></span><span class="object-copy"><span class="object-type">Scholarly work</span><strong>Norman, 2013</strong><small>The Design of Everyday Things</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Use rel=&quot;cite&quot; when the link points to a work cited by the current document.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--citation&quot;
+   data-object=&quot;Scholarly work&quot;
+   href=&quot;#citation-norman&quot; rel=&quot;cite&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Scholarly work&lt;/span&gt;
+    &lt;strong&gt;Norman, 2013&lt;/strong&gt;
+    &lt;small&gt;The Design of Everyday Things&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="content" data-search="footnote reference footnote footnote [12] jump to footnote 12 knowledge &amp; content">
+      <header class="component-head"><div><span class="eyebrow">Footnote</span><h3>Footnote reference</h3></div><span class="variant-badge">footnote</span></header>
+      <div class="demo-stage"><p class="prose-demo">Object-link semantics require destination-specific names<a class="object-link object-link--footnote" href="#footnote-12" data-object="Footnote" role="doc-noteref">[12]</a>.</p></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>A footnote link should identify the note number and provide a reciprocal backlink.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--footnote&quot;
+   data-object=&quot;Footnote&quot;
+   href=&quot;#footnote-12&quot; role=&quot;doc-noteref&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Footnote&lt;/span&gt;
+    &lt;strong&gt;[12]&lt;/strong&gt;
+    &lt;small&gt;Jump to footnote 12&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="content" data-search="glossary term definition inline affordance open glossary definition knowledge &amp; content">
+      <header class="component-head"><div><span class="eyebrow">Definition</span><h3>Glossary term</h3></div><span class="variant-badge">inline</span></header>
+      <div class="demo-stage"><p class="prose-demo">A visible <a class="object-link object-link--inline" href="/glossary/affordance" data-object="Definition">affordance</a> tells users what concept the destination defines.</p></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Inline definition links should remain visually distinct from ordinary emphasized text.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--inline&quot;
+   data-object=&quot;Definition&quot;
+   href=&quot;/glossary/affordance&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Definition&lt;/span&gt;
+    &lt;strong&gt;affordance&lt;/strong&gt;
+    &lt;small&gt;Open glossary definition&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="content" data-search="search result search result target result accessible names for icon links mdn · developer.mozilla.org knowledge &amp; content">
+      <header class="component-head"><div><span class="eyebrow">Search result target</span><h3>Search result</h3></div><span class="variant-badge">result</span></header>
+      <div class="demo-stage"><a class="object-link object-link--result" href="https://developer.mozilla.org/" data-object="Search result target"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9M20 14v6H4V4h6"/></svg></span><span class="object-copy"><span class="object-type">Search result target</span><strong>Accessible names for icon links</strong><small>MDN · developer.mozilla.org</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>A result links to its canonical destination; domain and snippet establish provenance.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--result&quot;
+   data-object=&quot;Search result target&quot;
+   href=&quot;https://developer.mozilla.org/&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Search result target&lt;/span&gt;
+    &lt;strong&gt;Accessible names for icon links&lt;/strong&gt;
+    &lt;small&gt;MDN · developer.mozilla.org&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="content" data-search="language alternative alternate document language read this guide in nederlands nl-nl knowledge &amp; content">
+      <header class="component-head"><div><span class="eyebrow">Alternate document</span><h3>Language alternative</h3></div><span class="variant-badge">language</span></header>
+      <div class="demo-stage"><a class="object-link object-link--language" href="/nl/gidsen/links" data-object="Alternate document" rel="alternate" hreflang="nl" lang="nl"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><span class="object-copy"><span class="object-type">Alternate document</span><strong>Read this guide in Nederlands</strong><small>nl-NL</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Use hreflang for the linked resource language and lang for the link text language.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--language&quot;
+   data-object=&quot;Alternate document&quot;
+   href=&quot;/nl/gidsen/links&quot; rel=&quot;alternate&quot; hreflang=&quot;nl&quot; lang=&quot;nl&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Alternate document&lt;/span&gt;
+    &lt;strong&gt;Read this guide in Nederlands&lt;/strong&gt;
+    &lt;small&gt;nl-NL&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article></div>
+    </section><section class="library-section" id="developer">
+      <div class="section-heading"><div><span class="section-index">03</span><h2>Developer objects</h2></div><p>10 semantic destination patterns</p></div>
+      <div class="component-grid"><article class="component-card widget" data-category="developer" data-search="repository repository dev kdmaster/object-links typescript · 1.2k stars developer objects">
+      <header class="component-head"><div><span class="eyebrow">Repository</span><h3>Repository</h3></div><span class="variant-badge">dev</span></header>
+      <div class="demo-stage"><a class="object-link object-link--dev" href="/repos/kdmaster/object-links" data-object="Repository"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2zM9 7h6M9 11h4M5 17h14"/></svg></span><span class="object-copy"><span class="object-type">Repository</span><strong>kdmaster/object-links</strong><small>TypeScript · 1.2k stars</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Repository name is the primary identity; language and popularity are metadata.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--dev&quot;
+   data-object=&quot;Repository&quot;
+   href=&quot;/repos/kdmaster/object-links&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Repository&lt;/span&gt;
+    &lt;strong&gt;kdmaster/object-links&lt;/strong&gt;
+    &lt;small&gt;TypeScript · 1.2k stars&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="developer" data-search="branch git branch dev-compact feature/semantic-links 12 commits ahead developer objects">
+      <header class="component-head"><div><span class="eyebrow">Git branch</span><h3>Branch</h3></div><span class="variant-badge">dev-compact</span></header>
+      <div class="demo-stage"><a class="object-link object-link--dev-compact" href="/repos/object-links/tree/feature/semantic-links" data-object="Git branch"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10m2-5h3a7 7 0 0 0 7-4"/></svg></span><span class="object-copy"><span class="object-type">Git branch</span><strong>feature/semantic-links</strong><small>12 commits ahead</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Represent a branch as a named revision line, not as a generic folder.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--dev-compact&quot;
+   data-object=&quot;Git branch&quot;
+   href=&quot;/repos/object-links/tree/feature/semantic-links&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Git branch&lt;/span&gt;
+    &lt;strong&gt;feature/semantic-links&lt;/strong&gt;
+    &lt;small&gt;12 commits ahead&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="developer" data-search="commit git commit dev-compact 9f3a1c7 refactor object-link tokens developer objects">
+      <header class="component-head"><div><span class="eyebrow">Git commit</span><h3>Commit</h3></div><span class="variant-badge">dev-compact</span></header>
+      <div class="demo-stage"><a class="object-link object-link--dev-compact" href="/commit/9f3a1c7" data-object="Git commit"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M2 12h6m8 0h6"/></svg></span><span class="object-copy"><span class="object-type">Git commit</span><strong>9f3a1c7</strong><small>Refactor object-link tokens</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>A short hash plus commit subject identifies the destination better than “view commit.”</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--dev-compact&quot;
+   data-object=&quot;Git commit&quot;
+   href=&quot;/commit/9f3a1c7&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Git commit&lt;/span&gt;
+    &lt;strong&gt;9f3a1c7&lt;/strong&gt;
+    &lt;small&gt;Refactor object-link tokens&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="developer" data-search="issue issue ticket #284 focus ring clipped inside cards developer objects">
+      <header class="component-head"><div><span class="eyebrow">Issue</span><h3>Issue</h3></div><span class="variant-badge">ticket</span></header>
+      <div class="demo-stage"><a class="object-link object-link--ticket" href="/issues/284" data-object="Issue"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/></svg></span><span class="object-copy"><span class="object-type">Issue</span><strong>#284</strong><small>Focus ring clipped inside cards</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Issue number, state, and title jointly identify the object.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--ticket&quot;
+   data-object=&quot;Issue&quot;
+   href=&quot;/issues/284&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Issue&lt;/span&gt;
+    &lt;strong&gt;#284&lt;/strong&gt;
+    &lt;small&gt;Focus ring clipped inside cards&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="developer" data-search="pull request pull request ticket pr #391 add semantic object variants developer objects">
+      <header class="component-head"><div><span class="eyebrow">Pull request</span><h3>Pull request</h3></div><span class="variant-badge">ticket</span></header>
+      <div class="demo-stage"><a class="object-link object-link--ticket" href="/pull/391" data-object="Pull request"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10m2-5h3a7 7 0 0 0 7-4"/></svg></span><span class="object-copy"><span class="object-type">Pull request</span><strong>PR #391</strong><small>Add semantic object variants</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Use PR-specific terminology and merge/review state rather than a generic document style.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--ticket&quot;
+   data-object=&quot;Pull request&quot;
+   href=&quot;/pull/391&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Pull request&lt;/span&gt;
+    &lt;strong&gt;PR #391&lt;/strong&gt;
+    &lt;small&gt;Add semantic object variants&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="developer" data-search="release software release release v3.4.0 stable · released jul 14, 2026 developer objects">
+      <header class="component-head"><div><span class="eyebrow">Software release</span><h3>Release</h3></div><span class="variant-badge">release</span></header>
+      <div class="demo-stage"><a class="object-link object-link--release" href="/releases/v3.4.0" data-object="Software release"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4-8 4-8-4zM4 7v10l8 4 8-4V7m-8 4v10"/></svg></span><span class="object-copy"><span class="object-type">Software release</span><strong>v3.4.0</strong><small>Stable · Released Jul 14, 2026</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Version, channel, and date define the release object.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--release&quot;
+   data-object=&quot;Software release&quot;
+   href=&quot;/releases/v3.4.0&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Software release&lt;/span&gt;
+    &lt;strong&gt;v3.4.0&lt;/strong&gt;
+    &lt;small&gt;Stable · Released Jul 14, 2026&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="developer" data-search="package software package dev @acme/object-link npm · 24.6 kb unpacked developer objects">
+      <header class="component-head"><div><span class="eyebrow">Software package</span><h3>Package</h3></div><span class="variant-badge">dev</span></header>
+      <div class="demo-stage"><a class="object-link object-link--dev" href="https://www.npmjs.com/package/@acme/object-link" data-object="Software package" rel="external"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4-8 4-8-4zM4 7v10l8 4 8-4V7m-8 4v10"/></svg></span><span class="object-copy"><span class="object-type">Software package</span><strong>@acme/object-link</strong><small>npm · 24.6 kB unpacked</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>The package registry and install identity are essential metadata.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--dev&quot;
+   data-object=&quot;Software package&quot;
+   href=&quot;https://www.npmjs.com/package/@acme/object-link&quot; rel=&quot;external&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Software package&lt;/span&gt;
+    &lt;strong&gt;@acme/object-link&lt;/strong&gt;
+    &lt;small&gt;npm · 24.6 kB unpacked&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="developer" data-search="api endpoint api endpoint endpoint get /v1/users/:id returns a user resource developer objects">
+      <header class="component-head"><div><span class="eyebrow">API endpoint</span><h3>API endpoint</h3></div><span class="variant-badge">endpoint</span></header>
+      <div class="demo-stage"><a class="object-link object-link--endpoint" href="/api-reference/get-user" data-object="API endpoint"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3 12l5 8m8-16 5 8-5 8M14 3l-4 18"/></svg></span><span class="object-copy"><span class="object-type">API endpoint</span><strong>GET /v1/users/:id</strong><small>Returns a user resource</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Method and path are part of the linked object identity; never style this as a run action.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--endpoint&quot;
+   data-object=&quot;API endpoint&quot;
+   href=&quot;/api-reference/get-user&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;API endpoint&lt;/span&gt;
+    &lt;strong&gt;GET /v1/users/:id&lt;/strong&gt;
+    &lt;small&gt;Returns a user resource&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="developer" data-search="source file source file file src/components/objectlink.tsx 4.8 kb · typescript developer objects">
+      <header class="component-head"><div><span class="eyebrow">Source file</span><h3>Source file</h3></div><span class="variant-badge">file</span></header>
+      <div class="demo-stage"><a class="object-link object-link--file" href="/blob/main/src/components/ObjectLink.tsx" data-object="Source file"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6zM14 2v5h5"/></svg></span><span class="object-copy"><span class="object-type">Source file</span><strong>src/components/ObjectLink.tsx</strong><small>4.8 kB · TypeScript</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Path is the primary label; type and size are secondary.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--file&quot;
+   data-object=&quot;Source file&quot;
+   href=&quot;/blob/main/src/components/ObjectLink.tsx&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Source file&lt;/span&gt;
+    &lt;strong&gt;src/components/ObjectLink.tsx&lt;/strong&gt;
+    &lt;small&gt;4.8 kB · TypeScript&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="developer" data-search="code symbol code symbol symbol createobjectlink() function · object-link.ts:42 developer objects">
+      <header class="component-head"><div><span class="eyebrow">Code symbol</span><h3>Code symbol</h3></div><span class="variant-badge">symbol</span></header>
+      <div class="demo-stage"><a class="object-link object-link--symbol" href="/code/object-link.ts#L42" data-object="Code symbol"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-11-4 14"/></svg></span><span class="object-copy"><span class="object-type">Code symbol</span><strong>createObjectLink()</strong><small>Function · object-link.ts:42</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Use monospace for symbols and include symbol kind or source location.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--symbol&quot;
+   data-object=&quot;Code symbol&quot;
+   href=&quot;/code/object-link.ts#L42&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Code symbol&lt;/span&gt;
+    &lt;strong&gt;createObjectLink()&lt;/strong&gt;
+    &lt;small&gt;Function · object-link.ts:42&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article></div>
+    </section><section class="library-section" id="commerce">
+      <div class="section-heading"><div><span class="section-index">04</span><h2>Commerce &amp; records</h2></div><p>8 semantic destination patterns</p></div>
+      <div class="component-grid"><article class="component-card widget" data-category="commerce" data-search="product product product arc mechanical keyboard €149 · in stock commerce &amp; records">
+      <header class="component-head"><div><span class="eyebrow">Product</span><h3>Product</h3></div><span class="variant-badge">product</span></header>
+      <div class="demo-stage"><a class="object-link object-link--product" href="/products/arc-keyboard" data-object="Product"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 9-4 9 4-9 4zM3 6v12l9 4 9-4V6m-9 4v12"/></svg></span><span class="object-copy"><span class="object-type">Product</span><strong>Arc Mechanical Keyboard</strong><small>€149 · In stock</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Link to the product detail object; purchasing remains a separate button/action.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--product&quot;
+   data-object=&quot;Product&quot;
+   href=&quot;/products/arc-keyboard&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Product&lt;/span&gt;
+    &lt;strong&gt;Arc Mechanical Keyboard&lt;/strong&gt;
+    &lt;small&gt;€149 · In stock&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="commerce" data-search="product collection collection collection mechanical keyboards 24 products commerce &amp; records">
+      <header class="component-head"><div><span class="eyebrow">Collection</span><h3>Product collection</h3></div><span class="variant-badge">collection</span></header>
+      <div class="demo-stage"><a class="object-link object-link--collection" href="/collections/mechanical-keyboards" data-object="Collection"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg></span><span class="object-copy"><span class="object-type">Collection</span><strong>Mechanical keyboards</strong><small>24 products</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>A collection link communicates category scope rather than one item.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--collection&quot;
+   data-object=&quot;Collection&quot;
+   href=&quot;/collections/mechanical-keyboards&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Collection&lt;/span&gt;
+    &lt;strong&gt;Mechanical keyboards&lt;/strong&gt;
+    &lt;small&gt;24 products&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="commerce" data-search="order order record record order #10482 paid · 3 items · €238.00 commerce &amp; records">
+      <header class="component-head"><div><span class="eyebrow">Order record</span><h3>Order</h3></div><span class="variant-badge">record</span></header>
+      <div class="demo-stage"><a class="object-link object-link--record" href="/orders/10482" data-object="Order record"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 11h11l2-8H7m2 12h.01m8 0h.01"/></svg></span><span class="object-copy"><span class="object-type">Order record</span><strong>Order #10482</strong><small>Paid · 3 items · €238.00</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Order number is the stable object identifier; status and total support recognition.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--record&quot;
+   data-object=&quot;Order record&quot;
+   href=&quot;/orders/10482&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Order record&lt;/span&gt;
+    &lt;strong&gt;Order #10482&lt;/strong&gt;
+    &lt;small&gt;Paid · 3 items · €238.00&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="commerce" data-search="invoice invoice record invoice inv-2026-0715 due jul 30 · €1,240.00 commerce &amp; records">
+      <header class="component-head"><div><span class="eyebrow">Invoice</span><h3>Invoice</h3></div><span class="variant-badge">record</span></header>
+      <div class="demo-stage"><a class="object-link object-link--record" href="/invoices/INV-2026-0715" data-object="Invoice"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h3"/></svg></span><span class="object-copy"><span class="object-type">Invoice</span><strong>Invoice INV-2026-0715</strong><small>Due Jul 30 · €1,240.00</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Use the document identifier and payment state; downloading the PDF is a separate link.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--record&quot;
+   data-object=&quot;Invoice&quot;
+   href=&quot;/invoices/INV-2026-0715&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Invoice&lt;/span&gt;
+    &lt;strong&gt;Invoice INV-2026-0715&lt;/strong&gt;
+    &lt;small&gt;Due Jul 30 · €1,240.00&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="commerce" data-search="customer account customer record record acme b.v. customer · amsterdam commerce &amp; records">
+      <header class="component-head"><div><span class="eyebrow">Customer record</span><h3>Customer account</h3></div><span class="variant-badge">record</span></header>
+      <div class="demo-stage"><a class="object-link object-link--record" href="/customers/acme-bv" data-object="Customer record"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14M8 10h2m4 0h2M8 14h2m4 0h2M8 18h8"/></svg></span><span class="object-copy"><span class="object-type">Customer record</span><strong>Acme B.V.</strong><small>Customer · Amsterdam</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Business identity plus record type prevents confusion with a public organization page.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--record&quot;
+   data-object=&quot;Customer record&quot;
+   href=&quot;/customers/acme-bv&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Customer record&lt;/span&gt;
+    &lt;strong&gt;Acme B.V.&lt;/strong&gt;
+    &lt;small&gt;Customer · Amsterdam&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="commerce" data-search="subscription subscription record record pro workspace plan renews aug 15 · 12 seats commerce &amp; records">
+      <header class="component-head"><div><span class="eyebrow">Subscription record</span><h3>Subscription</h3></div><span class="variant-badge">record</span></header>
+      <div class="demo-stage"><a class="object-link object-link--record" href="/subscriptions/pro-workspace" data-object="Subscription record"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM8 2v6m8-6v6M4 10h16"/></svg></span><span class="object-copy"><span class="object-type">Subscription record</span><strong>Pro workspace plan</strong><small>Renews Aug 15 · 12 seats</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>The plan object and renewal state are more informative than “manage subscription.”</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--record&quot;
+   data-object=&quot;Subscription record&quot;
+   href=&quot;/subscriptions/pro-workspace&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Subscription record&lt;/span&gt;
+    &lt;strong&gt;Pro workspace plan&lt;/strong&gt;
+    &lt;small&gt;Renews Aug 15 · 12 seats&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="commerce" data-search="shipment shipment record record shipment nl-88213 in transit · eta jul 17 commerce &amp; records">
+      <header class="component-head"><div><span class="eyebrow">Shipment record</span><h3>Shipment</h3></div><span class="variant-badge">record</span></header>
+      <div class="demo-stage"><a class="object-link object-link--record" href="/shipments/NL-88213" data-object="Shipment record"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4-8 4-8-4zM4 7v10l8 4 8-4V7m-8 4v10"/></svg></span><span class="object-copy"><span class="object-type">Shipment record</span><strong>Shipment NL-88213</strong><small>In transit · ETA Jul 17</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Tracking state is metadata; the shipment identifier remains the link label.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--record&quot;
+   data-object=&quot;Shipment record&quot;
+   href=&quot;/shipments/NL-88213&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Shipment record&lt;/span&gt;
+    &lt;strong&gt;Shipment NL-88213&lt;/strong&gt;
+    &lt;small&gt;In transit · ETA Jul 17&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="commerce" data-search="downloadable receipt file download download receipt for order #10482 pdf · 94 kb commerce &amp; records">
+      <header class="component-head"><div><span class="eyebrow">File download</span><h3>Downloadable receipt</h3></div><span class="variant-badge">download</span></header>
+      <div class="demo-stage"><a class="object-link object-link--download" href="/receipts/10482.pdf" data-object="File download" download="receipt-10482.pdf" type="application/pdf"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6zM14 2v5h5"/></svg></span><span class="object-copy"><span class="object-type">File download</span><strong>Receipt for order #10482</strong><small>PDF · 94 kB</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Use download only when the user expects a file rather than navigation.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--download&quot;
+   data-object=&quot;File download&quot;
+   href=&quot;/receipts/10482.pdf&quot; download=&quot;receipt-10482.pdf&quot; type=&quot;application/pdf&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;File download&lt;/span&gt;
+    &lt;strong&gt;Receipt for order #10482&lt;/strong&gt;
+    &lt;small&gt;PDF · 94 kB&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article></div>
+    </section><section class="library-section" id="data">
+      <div class="section-heading"><div><span class="section-index">05</span><h2>Data &amp; operations</h2></div><p>8 semantic destination patterns</p></div>
+      <div class="component-grid"><article class="component-card widget" data-category="data" data-search="dataset dataset data eu energy prices 2015–2026 csv · 2.4m rows · updated daily data &amp; operations">
+      <header class="component-head"><div><span class="eyebrow">Dataset</span><h3>Dataset</h3></div><span class="variant-badge">data</span></header>
+      <div class="demo-stage"><a class="object-link object-link--data" href="/datasets/eu-energy-prices" data-object="Dataset"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><span class="object-copy"><span class="object-type">Dataset</span><strong>EU energy prices 2015–2026</strong><small>CSV · 2.4M rows · Updated daily</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Expose format, scale, and freshness because these distinguish datasets with similar names.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--data&quot;
+   data-object=&quot;Dataset&quot;
+   href=&quot;/datasets/eu-energy-prices&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Dataset&lt;/span&gt;
+    &lt;strong&gt;EU energy prices 2015–2026&lt;/strong&gt;
+    &lt;small&gt;CSV · 2.4M rows · Updated daily&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="data" data-search="dashboard dashboard data marketplace revenue live · 14 panels data &amp; operations">
+      <header class="component-head"><div><span class="eyebrow">Dashboard</span><h3>Dashboard</h3></div><span class="variant-badge">data</span></header>
+      <div class="demo-stage"><a class="object-link object-link--data" href="/dashboards/marketplace-revenue" data-object="Dashboard"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg></span><span class="object-copy"><span class="object-type">Dashboard</span><strong>Marketplace revenue</strong><small>Live · 14 panels</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>A dashboard is a navigable analytical object, not a chart action.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--data&quot;
+   data-object=&quot;Dashboard&quot;
+   href=&quot;/dashboards/marketplace-revenue&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Dashboard&lt;/span&gt;
+    &lt;strong&gt;Marketplace revenue&lt;/strong&gt;
+    &lt;small&gt;Live · 14 panels&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="data" data-search="report report content q2 accessibility audit pdf report · 46 pages data &amp; operations">
+      <header class="component-head"><div><span class="eyebrow">Report</span><h3>Report</h3></div><span class="variant-badge">content</span></header>
+      <div class="demo-stage"><a class="object-link object-link--content" href="/reports/q2-accessibility-audit" data-object="Report"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4"/></svg></span><span class="object-copy"><span class="object-type">Report</span><strong>Q2 accessibility audit</strong><small>PDF report · 46 pages</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>A report link should state subject, format, and extent when available.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--content&quot;
+   data-object=&quot;Report&quot;
+   href=&quot;/reports/q2-accessibility-audit&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Report&lt;/span&gt;
+    &lt;strong&gt;Q2 accessibility audit&lt;/strong&gt;
+    &lt;small&gt;PDF report · 46 pages&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="data" data-search="log entry log record log 2026-07-15 09:42:18 utc error · request_id=7ac9 data &amp; operations">
+      <header class="component-head"><div><span class="eyebrow">Log record</span><h3>Log entry</h3></div><span class="variant-badge">log</span></header>
+      <div class="demo-stage"><a class="object-link object-link--log" href="/logs/7ac9" data-object="Log record"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-11-4 14"/></svg></span><span class="object-copy"><span class="object-type">Log record</span><strong>2026-07-15 09:42:18 UTC</strong><small>ERROR · request_id=7ac9</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Timestamp plus severity and correlation ID identify a log record.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--log&quot;
+   data-object=&quot;Log record&quot;
+   href=&quot;/logs/7ac9&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Log record&lt;/span&gt;
+    &lt;strong&gt;2026-07-15 09:42:18 UTC&lt;/strong&gt;
+    &lt;small&gt;ERROR · request_id=7ac9&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="data" data-search="job run automation run job deploy production #1842 succeeded · 3m 12s data &amp; operations">
+      <header class="component-head"><div><span class="eyebrow">Automation run</span><h3>Job run</h3></div><span class="variant-badge">job</span></header>
+      <div class="demo-stage"><a class="object-link object-link--job" href="/runs/1842" data-object="Automation run"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10m2-5h3a7 7 0 0 0 7-4"/></svg></span><span class="object-copy"><span class="object-type">Automation run</span><strong>Deploy production #1842</strong><small>Succeeded · 3m 12s</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Run number, workflow, status, and duration distinguish executions.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--job&quot;
+   data-object=&quot;Automation run&quot;
+   href=&quot;/runs/1842&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Automation run&lt;/span&gt;
+    &lt;strong&gt;Deploy production #1842&lt;/strong&gt;
+    &lt;small&gt;Succeeded · 3m 12s&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="data" data-search="incident incident incident inc-204: api latency resolved · 47 min data &amp; operations">
+      <header class="component-head"><div><span class="eyebrow">Incident</span><h3>Incident</h3></div><span class="variant-badge">incident</span></header>
+      <div class="demo-stage"><a class="object-link object-link--incident" href="/incidents/INC-204" data-object="Incident"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/></svg></span><span class="object-copy"><span class="object-type">Incident</span><strong>INC-204: API latency</strong><small>Resolved · 47 min</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Incident ID, status, and duration are semantically meaningful.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--incident&quot;
+   data-object=&quot;Incident&quot;
+   href=&quot;/incidents/INC-204&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Incident&lt;/span&gt;
+    &lt;strong&gt;INC-204: API latency&lt;/strong&gt;
+    &lt;small&gt;Resolved · 47 min&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="data" data-search="metric detail metric metric api p95 latency 182 ms · +12% data &amp; operations">
+      <header class="component-head"><div><span class="eyebrow">Metric</span><h3>Metric detail</h3></div><span class="variant-badge">metric</span></header>
+      <div class="demo-stage"><a class="object-link object-link--metric" href="/metrics/api-p95-latency" data-object="Metric"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg></span><span class="object-copy"><span class="object-type">Metric</span><strong>API p95 latency</strong><small>182 ms · +12%</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Link to the metric definition or detail page, not to an action that changes the chart.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--metric&quot;
+   data-object=&quot;Metric&quot;
+   href=&quot;/metrics/api-p95-latency&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Metric&lt;/span&gt;
+    &lt;strong&gt;API p95 latency&lt;/strong&gt;
+    &lt;small&gt;182 ms · +12%&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="data" data-search="status page external service status all systems operational status.example.com data &amp; operations">
+      <header class="component-head"><div><span class="eyebrow">External service</span><h3>Status page</h3></div><span class="variant-badge">status</span></header>
+      <div class="demo-stage"><a class="object-link object-link--status" href="https://status.example.com" data-object="External service" rel="external"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9M20 14v6H4V4h6"/></svg></span><span class="object-copy"><span class="object-type">External service</span><strong>All systems operational</strong><small>status.example.com</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>The status indicator needs a textual state, while the destination is an external status service.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--status&quot;
+   data-object=&quot;External service&quot;
+   href=&quot;https://status.example.com&quot; rel=&quot;external&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;External service&lt;/span&gt;
+    &lt;strong&gt;All systems operational&lt;/strong&gt;
+    &lt;small&gt;status.example.com&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article></div>
+    </section><section class="library-section" id="place">
+      <div class="section-heading"><div><span class="section-index">06</span><h2>Place &amp; time</h2></div><p>8 semantic destination patterns</p></div>
+      <div class="component-grid"><article class="component-card widget" data-category="place" data-search="location place place nemo science museum oosterdok 2, amsterdam place &amp; time">
+      <header class="component-head"><div><span class="eyebrow">Place</span><h3>Location</h3></div><span class="variant-badge">place</span></header>
+      <div class="demo-stage"><a class="object-link object-link--place" href="/places/nemo-science-museum" data-object="Place"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/></svg></span><span class="object-copy"><span class="object-type">Place</span><strong>NEMO Science Museum</strong><small>Oosterdok 2, Amsterdam</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Place name is primary; address establishes which physical object is meant.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--place&quot;
+   data-object=&quot;Place&quot;
+   href=&quot;/places/nemo-science-museum&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Place&lt;/span&gt;
+    &lt;strong&gt;NEMO Science Museum&lt;/strong&gt;
+    &lt;small&gt;Oosterdok 2, Amsterdam&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="place" data-search="coordinates geographic coordinates coordinates 52.3742, 4.9123 open map place &amp; time">
+      <header class="component-head"><div><span class="eyebrow">Geographic coordinates</span><h3>Coordinates</h3></div><span class="variant-badge">coordinates</span></header>
+      <div class="demo-stage"><a class="object-link object-link--coordinates" href="https://www.openstreetmap.org/?mlat=52.3742&amp;mlon=4.9123" data-object="Geographic coordinates" rel="external"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/></svg></span><span class="object-copy"><span class="object-type">Geographic coordinates</span><strong>52.3742, 4.9123</strong><small>Open map</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Coordinates are the object identity; map provider is destination metadata.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--coordinates&quot;
+   data-object=&quot;Geographic coordinates&quot;
+   href=&quot;https://www.openstreetmap.org/?mlat=52.3742&amp;mlon=4.9123&quot; rel=&quot;external&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Geographic coordinates&lt;/span&gt;
+    &lt;strong&gt;52.3742, 4.9123&lt;/strong&gt;
+    &lt;small&gt;Open map&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="place" data-search="event event event frontend architecture meetup jul 24 · 18:30 · amsterdam place &amp; time">
+      <header class="component-head"><div><span class="eyebrow">Event</span><h3>Event</h3></div><span class="variant-badge">event</span></header>
+      <div class="demo-stage"><a class="object-link object-link--event" href="/events/frontend-architecture" data-object="Event"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM8 2v6m8-6v6M4 10h16"/></svg></span><span class="object-copy"><span class="object-type">Event</span><strong>Frontend Architecture Meetup</strong><small>Jul 24 · 18:30 · Amsterdam</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Title, date, and location collectively identify an event.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--event&quot;
+   data-object=&quot;Event&quot;
+   href=&quot;/events/frontend-architecture&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Event&lt;/span&gt;
+    &lt;strong&gt;Frontend Architecture Meetup&lt;/strong&gt;
+    &lt;small&gt;Jul 24 · 18:30 · Amsterdam&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="place" data-search="calendar day date archive date 15 july 2026 12 published items place &amp; time">
+      <header class="component-head"><div><span class="eyebrow">Date archive</span><h3>Calendar day</h3></div><span class="variant-badge">date</span></header>
+      <div class="demo-stage"><a class="object-link object-link--date" href="/archive/2026/07/15" data-object="Date archive"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM8 2v6m8-6v6M4 10h16"/></svg></span><span class="object-copy"><span class="object-type">Date archive</span><strong>15 July 2026</strong><small>12 published items</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>A date link usually opens an archive or schedule scoped to that exact date.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--date&quot;
+   data-object=&quot;Date archive&quot;
+   href=&quot;/archive/2026/07/15&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Date archive&lt;/span&gt;
+    &lt;strong&gt;15 July 2026&lt;/strong&gt;
+    &lt;small&gt;12 published items&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="place" data-search="time range timeline range date q3 2026 roadmap period place &amp; time">
+      <header class="component-head"><div><span class="eyebrow">Timeline range</span><h3>Time range</h3></div><span class="variant-badge">date</span></header>
+      <div class="demo-stage"><a class="object-link object-link--date" href="/roadmap/2026/q3" data-object="Timeline range"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg></span><span class="object-copy"><span class="object-type">Timeline range</span><strong>Q3 2026</strong><small>Roadmap period</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>State the range as the object, not “view roadmap.”</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--date&quot;
+   data-object=&quot;Timeline range&quot;
+   href=&quot;/roadmap/2026/q3&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Timeline range&lt;/span&gt;
+    &lt;strong&gt;Q3 2026&lt;/strong&gt;
+    &lt;small&gt;Roadmap period&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="place" data-search="venue room place sub-object place auditorium 2 floor 1 · 180 seats place &amp; time">
+      <header class="component-head"><div><span class="eyebrow">Place sub-object</span><h3>Venue room</h3></div><span class="variant-badge">place</span></header>
+      <div class="demo-stage"><a class="object-link object-link--place" href="/venues/nemo/auditorium-2" data-object="Place sub-object"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/></svg></span><span class="object-copy"><span class="object-type">Place sub-object</span><strong>Auditorium 2</strong><small>Floor 1 · 180 seats</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>A room is a child place; include parent context when ambiguity is possible.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--place&quot;
+   data-object=&quot;Place sub-object&quot;
+   href=&quot;/venues/nemo/auditorium-2&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Place sub-object&lt;/span&gt;
+    &lt;strong&gt;Auditorium 2&lt;/strong&gt;
+    &lt;small&gt;Floor 1 · 180 seats&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="place" data-search="route route route amsterdam → utrecht intercity · 27 min place &amp; time">
+      <header class="component-head"><div><span class="eyebrow">Route</span><h3>Route</h3></div><span class="variant-badge">route</span></header>
+      <div class="demo-stage"><a class="object-link object-link--route" href="/routes/amsterdam-utrecht" data-object="Route"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><span class="object-copy"><span class="object-type">Route</span><strong>Amsterdam → Utrecht</strong><small>Intercity · 27 min</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Origin, destination, mode, and duration define the route object.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--route&quot;
+   data-object=&quot;Route&quot;
+   href=&quot;/routes/amsterdam-utrecht&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Route&lt;/span&gt;
+    &lt;strong&gt;Amsterdam → Utrecht&lt;/strong&gt;
+    &lt;small&gt;Intercity · 27 min&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="place" data-search="timezone timezone date europe/amsterdam utc+2 · cest place &amp; time">
+      <header class="component-head"><div><span class="eyebrow">Timezone</span><h3>Timezone</h3></div><span class="variant-badge">date</span></header>
+      <div class="demo-stage"><a class="object-link object-link--date" href="/timezones/europe-amsterdam" data-object="Timezone"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg></span><span class="object-copy"><span class="object-type">Timezone</span><strong>Europe/Amsterdam</strong><small>UTC+2 · CEST</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Timezone identifier is the stable object label; offset is contextual and seasonal.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--date&quot;
+   data-object=&quot;Timezone&quot;
+   href=&quot;/timezones/europe-amsterdam&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Timezone&lt;/span&gt;
+    &lt;strong&gt;Europe/Amsterdam&lt;/strong&gt;
+    &lt;small&gt;UTC+2 · CEST&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article></div>
+    </section><section class="library-section" id="media">
+      <div class="section-heading"><div><span class="section-index">07</span><h2>Media &amp; files</h2></div><p>8 semantic destination patterns</p></div>
+      <div class="component-grid"><article class="component-card widget" data-category="media" data-search="image asset image media hero-object-links.webp 2400 × 1600 · 318 kb media &amp; files">
+      <header class="component-head"><div><span class="eyebrow">Image</span><h3>Image asset</h3></div><span class="variant-badge">media</span></header>
+      <div class="demo-stage"><a class="object-link object-link--media" href="/media/hero-object-links.webp" data-object="Image" type="image/webp"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 2-2 6 6"/></svg></span><span class="object-copy"><span class="object-type">Image</span><strong>hero-object-links.webp</strong><small>2400 × 1600 · 318 kB</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Use filename or descriptive subject and expose dimensions for asset-management contexts.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--media&quot;
+   data-object=&quot;Image&quot;
+   href=&quot;/media/hero-object-links.webp&quot; type=&quot;image/webp&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Image&lt;/span&gt;
+    &lt;strong&gt;hero-object-links.webp&lt;/strong&gt;
+    &lt;small&gt;2400 × 1600 · 318 kB&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="media" data-search="video video media object links: design critique 18:42 · captions available media &amp; files">
+      <header class="component-head"><div><span class="eyebrow">Video</span><h3>Video</h3></div><span class="variant-badge">media</span></header>
+      <div class="demo-stage"><a class="object-link object-link--media" href="/videos/object-links-critique" data-object="Video"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 10 4-2v8l-4-2z"/></svg></span><span class="object-copy"><span class="object-type">Video</span><strong>Object links: design critique</strong><small>18:42 · Captions available</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Duration and accessibility metadata help users decide before navigation.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--media&quot;
+   data-object=&quot;Video&quot;
+   href=&quot;/videos/object-links-critique&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Video&lt;/span&gt;
+    &lt;strong&gt;Object links: design critique&lt;/strong&gt;
+    &lt;small&gt;18:42 · Captions available&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="media" data-search="audio episode audio media design systems podcast #84 42 min · transcript media &amp; files">
+      <header class="component-head"><div><span class="eyebrow">Audio</span><h3>Audio episode</h3></div><span class="variant-badge">media</span></header>
+      <div class="demo-stage"><a class="object-link object-link--media" href="/podcasts/84" data-object="Audio"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l10-2v13M9 18a3 3 0 1 1-3-3h3m10 1a3 3 0 1 1-3-3h3"/></svg></span><span class="object-copy"><span class="object-type">Audio</span><strong>Design Systems Podcast #84</strong><small>42 min · Transcript</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Episode number, duration, and transcript availability define the media object.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--media&quot;
+   data-object=&quot;Audio&quot;
+   href=&quot;/podcasts/84&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Audio&lt;/span&gt;
+    &lt;strong&gt;Design Systems Podcast #84&lt;/strong&gt;
+    &lt;small&gt;42 min · Transcript&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="media" data-search="playlist media collection collection ui architecture lectures 12 videos · 4h 18m media &amp; files">
+      <header class="component-head"><div><span class="eyebrow">Media collection</span><h3>Playlist</h3></div><span class="variant-badge">collection</span></header>
+      <div class="demo-stage"><a class="object-link object-link--collection" href="/playlists/ui-architecture" data-object="Media collection"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg></span><span class="object-copy"><span class="object-type">Media collection</span><strong>UI architecture lectures</strong><small>12 videos · 4h 18m</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>A playlist is a collection; item count and total duration indicate scope.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--collection&quot;
+   data-object=&quot;Media collection&quot;
+   href=&quot;/playlists/ui-architecture&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Media collection&lt;/span&gt;
+    &lt;strong&gt;UI architecture lectures&lt;/strong&gt;
+    &lt;small&gt;12 videos · 4h 18m&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="media" data-search="generic attachment attachment file accessibility-audit.pdf pdf · 3.8 mb media &amp; files">
+      <header class="component-head"><div><span class="eyebrow">Attachment</span><h3>Generic attachment</h3></div><span class="variant-badge">file</span></header>
+      <div class="demo-stage"><a class="object-link object-link--file" href="/attachments/accessibility-audit.pdf" data-object="Attachment" type="application/pdf"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6zM14 2v5h5"/></svg></span><span class="object-copy"><span class="object-type">Attachment</span><strong>accessibility-audit.pdf</strong><small>PDF · 3.8 MB</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Use navigation when viewing in browser; add download only when forcing a download is intended.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--file&quot;
+   data-object=&quot;Attachment&quot;
+   href=&quot;/attachments/accessibility-audit.pdf&quot; type=&quot;application/pdf&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Attachment&lt;/span&gt;
+    &lt;strong&gt;accessibility-audit.pdf&lt;/strong&gt;
+    &lt;small&gt;PDF · 3.8 MB&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="media" data-search="direct download file download download download source archive zip · 2.1 mb media &amp; files">
+      <header class="component-head"><div><span class="eyebrow">File download</span><h3>Direct download</h3></div><span class="variant-badge">download</span></header>
+      <div class="demo-stage"><a class="object-link object-link--download" href="/downloads/object-link-library.zip" data-object="File download" download type="application/zip"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6zM14 2v5h5"/></svg></span><span class="object-copy"><span class="object-type">File download</span><strong>Download source archive</strong><small>ZIP · 2.1 MB</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>State the file format and approximate size before the user commits to downloading.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--download&quot;
+   data-object=&quot;File download&quot;
+   href=&quot;/downloads/object-link-library.zip&quot; download type=&quot;application/zip&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;File download&lt;/span&gt;
+    &lt;strong&gt;Download source archive&lt;/strong&gt;
+    &lt;small&gt;ZIP · 2.1 MB&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="media" data-search="thumbnail link media detail thumbnail object-link anatomy diagram open full-size image media &amp; files">
+      <header class="component-head"><div><span class="eyebrow">Media detail</span><h3>Thumbnail link</h3></div><span class="variant-badge">thumbnail</span></header>
+      <div class="demo-stage"><a class="object-link object-link--thumbnail" href="/media/object-link-anatomy" data-object="Media detail"><span class="thumb-art"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 2-2 6 6"/></svg></span><span><strong>Object-link anatomy diagram</strong><small>Open full-size image</small></span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>The image and visible caption should form one accessible link name.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--thumbnail&quot;
+   data-object=&quot;Media detail&quot;
+   href=&quot;/media/object-link-anatomy&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Media detail&lt;/span&gt;
+    &lt;strong&gt;Object-link anatomy diagram&lt;/strong&gt;
+    &lt;small&gt;Open full-size image&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="media" data-search="transcript transcript document content read video transcript html · 2,184 words media &amp; files">
+      <header class="component-head"><div><span class="eyebrow">Transcript document</span><h3>Transcript</h3></div><span class="variant-badge">content</span></header>
+      <div class="demo-stage"><a class="object-link object-link--content" href="/videos/object-links/transcript" data-object="Transcript document"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4"/></svg></span><span class="object-copy"><span class="object-type">Transcript document</span><strong>Read video transcript</strong><small>HTML · 2,184 words</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>A transcript is a document object related to the media, not a playback action.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--content&quot;
+   data-object=&quot;Transcript document&quot;
+   href=&quot;/videos/object-links/transcript&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Transcript document&lt;/span&gt;
+    &lt;strong&gt;Read video transcript&lt;/strong&gt;
+    &lt;small&gt;HTML · 2,184 words&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article></div>
+    </section><section class="library-section" id="navigation">
+      <div class="section-heading"><div><span class="section-index">08</span><h2>Navigation &amp; relationships</h2></div><p>8 semantic destination patterns</p></div>
+      <div class="component-grid"><article class="component-card widget" data-category="navigation" data-search="breadcrumb ancestor ancestor page breadcrumb components design system section navigation &amp; relationships">
+      <header class="component-head"><div><span class="eyebrow">Ancestor page</span><h3>Breadcrumb ancestor</h3></div><span class="variant-badge">breadcrumb</span></header>
+      <div class="demo-stage"><a class="object-link object-link--breadcrumb" href="/components" data-object="Ancestor page"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg></span><span class="object-copy"><span class="object-type">Ancestor page</span><strong>Components</strong><small>Design system section</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Breadcrumbs encode hierarchy; mark only the current page with aria-current=&quot;page&quot;.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--breadcrumb&quot;
+   data-object=&quot;Ancestor page&quot;
+   href=&quot;/components&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Ancestor page&lt;/span&gt;
+    &lt;strong&gt;Components&lt;/strong&gt;
+    &lt;small&gt;Design system section&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="navigation" data-search="parent object parent resource relation back to repository kdmaster/object-links navigation &amp; relationships">
+      <header class="component-head"><div><span class="eyebrow">Parent resource</span><h3>Parent object</h3></div><span class="variant-badge">relation</span></header>
+      <div class="demo-stage"><a class="object-link object-link--relation" href="/repos/kdmaster/object-links" data-object="Parent resource"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2zM9 7h6M9 11h4M5 17h14"/></svg></span><span class="object-copy"><span class="object-type">Parent resource</span><strong>Back to repository</strong><small>kdmaster/object-links</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Label the relationship and object; avoid relying on browser-history behavior.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--relation&quot;
+   data-object=&quot;Parent resource&quot;
+   href=&quot;/repos/kdmaster/object-links&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Parent resource&lt;/span&gt;
+    &lt;strong&gt;Back to repository&lt;/strong&gt;
+    &lt;small&gt;kdmaster/object-links&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="navigation" data-search="previous article sequential predecessor sequence previous: link anatomy part 2 of 6 navigation &amp; relationships">
+      <header class="component-head"><div><span class="eyebrow">Sequential predecessor</span><h3>Previous article</h3></div><span class="variant-badge">sequence</span></header>
+      <div class="demo-stage"><a class="object-link object-link--sequence" href="/guide/link-anatomy" data-object="Sequential predecessor" rel="prev"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><span class="object-copy"><span class="object-type">Sequential predecessor</span><strong>Previous: Link anatomy</strong><small>Part 2 of 6</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Use rel=&quot;prev&quot; for the previous resource in a sequence.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--sequence&quot;
+   data-object=&quot;Sequential predecessor&quot;
+   href=&quot;/guide/link-anatomy&quot; rel=&quot;prev&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Sequential predecessor&lt;/span&gt;
+    &lt;strong&gt;Previous: Link anatomy&lt;/strong&gt;
+    &lt;small&gt;Part 2 of 6&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="navigation" data-search="next article sequential successor sequence next: interaction states part 4 of 6 navigation &amp; relationships">
+      <header class="component-head"><div><span class="eyebrow">Sequential successor</span><h3>Next article</h3></div><span class="variant-badge">sequence</span></header>
+      <div class="demo-stage"><a class="object-link object-link--sequence" href="/guide/interaction-states" data-object="Sequential successor" rel="next"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><span class="object-copy"><span class="object-type">Sequential successor</span><strong>Next: Interaction states</strong><small>Part 4 of 6</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Use rel=&quot;next&quot; for the next resource in a sequence.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--sequence&quot;
+   data-object=&quot;Sequential successor&quot;
+   href=&quot;/guide/interaction-states&quot; rel=&quot;next&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Sequential successor&lt;/span&gt;
+    &lt;strong&gt;Next: Interaction states&lt;/strong&gt;
+    &lt;small&gt;Part 4 of 6&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="navigation" data-search="canonical external source original source external read the original w3c specification w3.org · external navigation &amp; relationships">
+      <header class="component-head"><div><span class="eyebrow">Original source</span><h3>Canonical external source</h3></div><span class="variant-badge">external</span></header>
+      <div class="demo-stage"><a class="object-link object-link--external" href="https://www.w3.org/TR/WCAG22/" data-object="Original source" rel="external"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9M20 14v6H4V4h6"/></svg></span><span class="object-copy"><span class="object-type">Original source</span><strong>Read the original W3C specification</strong><small>w3.org · External</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Describe the source organization in text rather than depending on an external-link icon.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--external&quot;
+   data-object=&quot;Original source&quot;
+   href=&quot;https://www.w3.org/TR/WCAG22/&quot; rel=&quot;external&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Original source&lt;/span&gt;
+    &lt;strong&gt;Read the original W3C specification&lt;/strong&gt;
+    &lt;small&gt;w3.org · External&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="navigation" data-search="skip link page region skip skip to component library main content navigation &amp; relationships">
+      <header class="component-head"><div><span class="eyebrow">Page region</span><h3>Skip link</h3></div><span class="variant-badge">skip</span></header>
+      <div class="demo-stage"><a class="object-link object-link--skip" href="#library" data-object="Page region"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><span class="object-copy"><span class="object-type">Page region</span><strong>Skip to component library</strong><small>Main content</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>Skip links target a page region and become visible on keyboard focus.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--skip&quot;
+   data-object=&quot;Page region&quot;
+   href=&quot;#library&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Page region&lt;/span&gt;
+    &lt;strong&gt;Skip to component library&lt;/strong&gt;
+    &lt;small&gt;Main content&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="navigation" data-search="pagination page page in collection pagination page 4 current collection: components navigation &amp; relationships">
+      <header class="component-head"><div><span class="eyebrow">Page in collection</span><h3>Pagination page</h3></div><span class="variant-badge">pagination</span></header>
+      <div class="demo-stage"><a class="object-link object-link--pagination" href="?page=4" data-object="Page in collection" aria-label="Page 4"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4"/></svg></span><span class="object-copy"><span class="object-type">Page in collection</span><strong>Page 4</strong><small>Current collection: components</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>The accessible name needs page context; aria-current belongs on the active page.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--pagination&quot;
+   data-object=&quot;Page in collection&quot;
+   href=&quot;?page=4&quot; aria-label=&quot;Page 4&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Page in collection&lt;/span&gt;
+    &lt;strong&gt;Page 4&lt;/strong&gt;
+    &lt;small&gt;Current collection: components&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article><article class="component-card widget" data-category="navigation" data-search="faceted result filter filtered collection filter open issues 184 results navigation &amp; relationships">
+      <header class="component-head"><div><span class="eyebrow">Filtered collection</span><h3>Faceted result filter</h3></div><span class="variant-badge">filter</span></header>
+      <div class="demo-stage"><a class="object-link object-link--filter" href="/issues?state=open" data-object="Filtered collection"><span class="object-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/></svg></span><span class="object-copy"><span class="object-type">Filtered collection</span><strong>Open issues</strong><small>184 results</small></span><span class="object-affordance" aria-hidden="true">↗</span></a></div>
+      <div class="semantic-note"><strong>Semantic intent</strong><p>A link changes the URL-backed collection view; a button would instead mutate local state.</p></div>
+      <details><summary>Markup</summary><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code>&lt;a class=&quot;object-link object-link--filter&quot;
+   data-object=&quot;Filtered collection&quot;
+   href=&quot;/issues?state=open&quot;&gt;
+  &lt;span class=&quot;object-copy&quot;&gt;
+    &lt;span class=&quot;object-type&quot;&gt;Filtered collection&lt;/span&gt;
+    &lt;strong&gt;Open issues&lt;/strong&gt;
+    &lt;small&gt;184 results&lt;/small&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre></div></details>
+    </article></div>
+    </section></div>
+<section class="library-section" id="rules"><div class="section-heading"><div><span class="section-index">09</span><h2>Semantic implementation rules</h2></div></div><div class="component-grid">
+<article class="component-card"><div class="semantic-note"><strong>Anchor versus button</strong><p>Use <code>&lt;a href&gt;</code> when activation navigates to an addressable resource. Use <code>&lt;button&gt;</code> when activation changes application state, submits, opens a menu, copies, deletes, or performs another command.</p></div></article>
+<article class="component-card"><div class="semantic-note"><strong>Whole-card links</strong><p>Make the whole container clickable only when it has one destination. Keep unrelated controls outside the anchor; nested interactive elements are invalid and create ambiguous input behavior.</p></div></article>
+<article class="component-card"><div class="semantic-note"><strong>Accessible name</strong><p>The link name must identify the destination. Repeated “Read more,” icon-only links, issue numbers without titles, and generic “Open” labels require contextual text or an explicit accessible name.</p></div></article>
+<article class="component-card"><div class="semantic-note"><strong>Relationship attributes</strong><p>Use <code>rel="author"</code>, <code>rel="cite"</code>, <code>rel="prev"</code>, <code>rel="next"</code>, <code>rel="alternate"</code>, and <code>hreflang</code> when they truthfully describe the destination relationship.</p></div></article>
+<article class="component-card"><div class="semantic-note"><strong>Download versus navigation</strong><p>The <code>download</code> attribute expresses a download intent. Do not add it to every file link: PDFs, images, and source files may be intended for in-browser viewing.</p></div></article>
+<article class="component-card"><div class="semantic-note"><strong>External destinations</strong><p>Communicate external provenance in the text or metadata. An icon can support this signal, but should not be the only indication and does not replace destination-specific wording.</p></div></article>
+</div></section>
+<section class="library-section" id="sources"><div class="section-heading"><div><span class="section-index">10</span><h2>Primary references</h2></div></div><div class="component-grid">
+<article class="component-card"><div class="semantic-note"><strong>Web platform</strong><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a">MDN: &lt;a&gt; element</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel">MDN: rel attribute</a> · <a href="https://html.spec.whatwg.org/multipage/links.html">WHATWG HTML links</a></p></div></article>
+<article class="component-card"><div class="semantic-note"><strong>Content and accessibility</strong><p><a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> · <a href="https://design-system.service.gov.uk/styles/links/">GOV.UK link guidance</a> · <a href="https://design-system.service.gov.uk/components/skip-link/">GOV.UK skip link</a></p></div></article>
+</div></section>
+</div></main></div>
+<script>
+const root=document.documentElement, theme=document.querySelector('#theme'), search=document.querySelector('#search');
+const stored=localStorage.getItem('object-link-theme');if(stored)root.dataset.theme=stored;
+theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('object-link-theme',root.dataset.theme)});
+const widgets=[...document.querySelectorAll('.widget')];let active='all';
+function apply(){const q=search.value.trim().toLowerCase();widgets.forEach(w=>{const matchCategory=active==='all'||w.dataset.category===active;const matchSearch=(w.dataset.search+' '+w.textContent).toLowerCase().includes(q);w.classList.toggle('hidden',!(matchCategory&&matchSearch));});document.querySelectorAll('.library-section').forEach(s=>{if(!s.querySelector('.widget'))return;const visible=[...s.querySelectorAll('.widget')].some(w=>!w.classList.contains('hidden'));s.classList.toggle('hidden',!visible)})}
+search.addEventListener('input',apply);document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.filter.active')?.classList.remove('active');b.classList.add('active');active=b.dataset.filter;apply()}));
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.nextElementSibling.innerText;try{await navigator.clipboard.writeText(t);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1100)}catch{b.textContent='Select'}}));
+</script></body></html>

@@ -1,0 +1,60 @@
+{
+  "name": "@kdmaster/design-component-library",
+  "version": "0.1.0",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "svelte": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "prepare": "svelte-kit sync",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+    "test": "node --test tests/*.test.mjs",
+    "package": "svelte-package",
+    "lint": "prettier --check .",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@sveltejs/adapter-static": "latest",
+    "@sveltejs/kit": "^2.70.1",
+    "@sveltejs/package": "latest",
+    "@sveltejs/vite-plugin-svelte": "latest",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.3",
+    "happy-dom": "latest",
+    "prettier": "latest",
+    "prettier-plugin-svelte": "latest",
+    "prettier-plugin-tailwindcss": "latest",
+    "svelte": "^5.56.8",
+    "svelte-check": "latest",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^6.0.0",
+    "vite": "^8.1.5"
+  },
+  "dependencies": {
+    "@tanstack/match-sorter-utils": "latest",
+    "clsx": "latest",
+    "@lucide/svelte": "latest",
+    "tailwind-merge": "latest"
+  },
+  "peerDependencies": {
+    "svelte": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Heading Design Library — 48 reusable HTML/CSS patterns</title>
+  <style>
+    :root {
+      --page: #f5f6f8;
+      --surface: rgba(255,255,255,.88);
+      --surface-2: #fff;
+      --text: #17181c;
+      --muted: #666b76;
+      --line: #dfe2e8;
+      --accent: #6558f5;
+      --accent-2: #00a67e;
+      --shadow: 0 12px 38px rgba(31,35,48,.08);
+      --radius: 18px;
+      --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: Iowan Old Style, Palatino Linotype, Book Antiqua, Palatino, Georgia, serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    [data-theme="dark"] {
+      --page: #101116;
+      --surface: rgba(25,27,34,.88);
+      --surface-2: #191b22;
+      --text: #f4f5f7;
+      --muted: #a7acb7;
+      --line: #30333d;
+      --accent: #9388ff;
+      --accent-2: #39d8ad;
+      --shadow: 0 16px 45px rgba(0,0,0,.28);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 8% 2%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 28rem),
+        var(--page);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+    }
+
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    :focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 65%, white); outline-offset: 3px; }
+
+    .app-shell { width: min(1480px, calc(100% - 28px)); margin: 0 auto; padding: 24px 0 72px; }
+    .topbar {
+      position: sticky; top: 12px; z-index: 20;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 12px;
+      border: 1px solid var(--line); border-radius: 16px;
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      backdrop-filter: blur(18px); box-shadow: var(--shadow);
+    }
+    .brand { font-weight: 850; letter-spacing: -.03em; margin-right: auto; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    .control, .icon-btn {
+      border: 1px solid var(--line); background: var(--surface-2); border-radius: 10px;
+      min-height: 40px; padding: 8px 11px;
+    }
+    .icon-btn { cursor: pointer; }
+    .search { min-width: min(310px, 72vw); }
+
+    .hero { padding: clamp(56px, 10vw, 130px) 4px 56px; max-width: 1050px; }
+    .eyebrow { color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .hero h1 { margin: 12px 0 18px; font-size: clamp(2.7rem, 8vw, 7.7rem); line-height: .88; letter-spacing: -.075em; max-width: 11ch; }
+    .hero p { max-width: 760px; color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.2rem); }
+    .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .pill { border: 1px solid var(--line); border-radius: 999px; background: var(--surface); padding: 7px 11px; color: var(--muted); font-size: .88rem; }
+
+    .category-nav { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 20px; scrollbar-width: thin; }
+    .filter-btn { white-space: nowrap; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); padding: 8px 13px; cursor: pointer; }
+    .filter-btn[aria-pressed="true"] { background: var(--text); color: var(--page); border-color: var(--text); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 18px; }
+    .card { border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); overflow: clip; box-shadow: var(--shadow); }
+    .preview {
+      min-height: 245px; display: grid; place-items: center; position: relative; overflow: hidden;
+      padding: 34px; isolation: isolate; background: var(--surface-2);
+    }
+    .preview::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--line); }
+    .sample { position: relative; z-index: 1; margin: 0; width: 100%; }
+    .meta { padding: 16px; }
+    .meta-row { display: flex; gap: 10px; align-items: start; }
+    .meta h2 { font-size: 1rem; margin: 0; }
+    .tag { margin-left: auto; font: 700 .68rem/1 var(--font-mono); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 8px; }
+    .meta p { color: var(--muted); font-size: .86rem; margin: 7px 0 14px; }
+    .actions { display: flex; gap: 8px; }
+    .copy-btn { flex: 1; cursor: pointer; border: 1px solid var(--line); border-radius: 9px; background: transparent; padding: 8px 10px; font-weight: 700; font-size: .8rem; }
+    .copy-btn:hover { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+    .empty { display: none; padding: 70px 20px; text-align: center; color: var(--muted); }
+
+    /* 01 */ .h-minimal { font-size: clamp(2rem, 5vw, 4.6rem); line-height: .98; letter-spacing: -.055em; font-weight: 780; }
+    /* 02 */ .h-hairline { font: 500 clamp(2rem, 5vw, 4rem)/1.04 var(--font-serif); letter-spacing: -.04em; padding-bottom: 18px; border-bottom: 1px solid currentColor; }
+    /* 03 */ .h-accent-bar { font-size: clamp(2rem, 5vw, 4rem); line-height: 1; letter-spacing: -.045em; padding-left: 20px; }
+    .h-accent-bar::before { content:""; position:absolute; left:0; top:.08em; bottom:.06em; width:7px; border-radius:99px; background:var(--accent); }
+    /* 04 */ .h-kicker { font-size: clamp(2rem, 5vw, 4rem); line-height: .95; letter-spacing: -.05em; }
+    .h-kicker::before { content:"Research / 04"; display:block; margin-bottom:12px; color:var(--accent); font:800 .72rem/1 var(--font-mono); letter-spacing:.14em; text-transform:uppercase; }
+    /* 05 */ .h-index { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:16px; font-size:clamp(1.8rem,4vw,3.5rem); line-height:1; letter-spacing:-.04em; }
+    .h-index::before { content:"05"; color:var(--muted); font:600 .75rem/1 var(--font-mono); }
+    /* 06 */ .h-rule-word { display:flex; align-items:center; gap:14px; font-size:clamp(1.7rem,4vw,3.2rem); line-height:1; letter-spacing:-.04em; }
+    .h-rule-word::after { content:""; height:2px; flex:1; background:linear-gradient(90deg,var(--accent),transparent); }
+    /* 07 */ .h-highlight { display:inline; font:800 clamp(2rem,5vw,4rem)/1.05 var(--font-sans); letter-spacing:-.05em; background:linear-gradient(transparent 62%,color-mix(in srgb,var(--accent) 40%,transparent) 62%); }
+    /* 08 */ .h-marker { display:inline; padding:0 .12em; font:800 clamp(2rem,5vw,4rem)/1.15 var(--font-sans); letter-spacing:-.05em; background:linear-gradient(104deg,transparent 3%,#ffe173 3% 97%,transparent 97%); color:#17120b; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+    /* 09 */ .h-double-rule { text-align:center; font:700 clamp(1.8rem,4vw,3.4rem)/1 var(--font-serif); letter-spacing:-.035em; display:flex; align-items:center; gap:14px; }
+    .h-double-rule::before,.h-double-rule::after{content:"";height:1px;flex:1;background:currentColor;opacity:.45}
+    /* 10 */ .h-bracket { font:800 clamp(2rem,5vw,4rem)/1 var(--font-mono); letter-spacing:-.07em; }
+    .h-bracket::before{content:"[ ";color:var(--accent)} .h-bracket::after{content:" ]";color:var(--accent)}
+    /* 11 */ .h-terminal { padding:18px 20px; color:#9fffbf; background:#07110b; border:1px solid #22442c; border-radius:9px; font:700 clamp(1.45rem,4vw,2.8rem)/1.15 var(--font-mono); box-shadow:inset 0 0 28px rgba(54,255,119,.06); }
+    .h-terminal::before{content:"$ ";color:#44ff82}
+    /* 12 */ .h-code-token { font:750 clamp(1.8rem,4vw,3.4rem)/1 var(--font-mono); letter-spacing:-.06em; }
+    .h-code-token .token{color:#c678dd}.h-code-token .name{color:#61afef}.h-code-token .punct{color:var(--muted)}
+    /* 13 */ .h-editorial { font:700 clamp(2.5rem,6vw,5.6rem)/.86 var(--font-serif); letter-spacing:-.065em; text-wrap:balance; }
+    /* 14 */ .h-dropcap { font:700 clamp(2.1rem,5vw,4.3rem)/.95 var(--font-serif); letter-spacing:-.045em; }
+    .h-dropcap::first-letter{font-size:1.7em;color:var(--accent);float:left;line-height:.72;margin-right:.06em}
+    /* 15 */ .h-newspaper { text-align:center; text-transform:uppercase; font:900 clamp(1.9rem,5vw,4rem)/.9 var(--font-serif); letter-spacing:-.025em; border-block:4px double currentColor; padding:14px 0; }
+    /* 16 */ .h-magazine { font:900 clamp(2.1rem,5vw,4.5rem)/.86 var(--font-sans); letter-spacing:-.075em; text-transform:uppercase; transform:skewY(-2deg); }
+    .h-magazine span{color:var(--accent)}
+    /* 17 */ .h-captioned { font:650 clamp(2rem,5vw,4rem)/1 var(--font-serif); letter-spacing:-.045em; }
+    .h-captioned::after{content:"Independent design notes · Volume 12";display:block;margin-top:14px;color:var(--muted);font:600 .72rem/1.3 var(--font-sans);letter-spacing:.08em;text-transform:uppercase}
+    /* 18 */ .h-quote { font:650 italic clamp(1.9rem,5vw,3.8rem)/1.05 var(--font-serif); letter-spacing:-.035em; padding-left:.65em; }
+    .h-quote::before{content:"“";position:absolute;left:0;top:-.15em;color:var(--accent);font-size:1.7em}
+    /* 19 */ .h-gradient { font:850 clamp(2.2rem,6vw,5rem)/.95 var(--font-sans); letter-spacing:-.065em; color:transparent; background:linear-gradient(110deg,#7347ff,#e95cab 45%,#ff8a32); background-clip:text; -webkit-background-clip:text; }
+    /* 20 */ .h-spectrum { font:900 clamp(2.2rem,6vw,4.7rem)/.95 var(--font-sans); letter-spacing:-.07em; color:transparent; background:linear-gradient(90deg,#ff4d6d,#ffb703,#06d6a0,#4cc9f0,#8b5cf6); background-size:180% 100%; background-clip:text; -webkit-background-clip:text; animation:spectrum 7s linear infinite; }
+    /* 21 */ .h-outline { color:transparent; -webkit-text-stroke:2px var(--text); font:900 clamp(2.5rem,7vw,5.5rem)/.88 var(--font-sans); letter-spacing:-.065em; }
+    /* 22 */ .h-shadow-stack { color:#fff; font:900 clamp(2.1rem,6vw,4.8rem)/.9 var(--font-sans); letter-spacing:-.07em; text-shadow:3px 3px 0 #ff477e,6px 6px 0 #7357ff,9px 9px 0 #14151a; }
+    .p-shadow{background:#ffcf4d}
+    /* 23 */ .h-chrome { font:900 clamp(2.2rem,6vw,5rem)/.9 var(--font-sans); letter-spacing:-.06em; color:transparent; background:linear-gradient(#fefefe 5%,#777 45%,#fff 55%,#222 72%,#d9d9d9 90%); background-clip:text;-webkit-background-clip:text; filter:drop-shadow(0 2px 0 #000); }
+    .p-chrome{background:radial-gradient(circle at 50% 20%,#353945,#08090c)}
+    /* 24 */ .h-glass { width:auto; padding:.22em .34em; border:1px solid rgba(255,255,255,.35); border-radius:14px; background:rgba(255,255,255,.15); backdrop-filter:blur(12px); box-shadow:inset 0 1px rgba(255,255,255,.4); color:#fff; font:800 clamp(2rem,5vw,4.1rem)/1 var(--font-sans); letter-spacing:-.055em; }
+    .p-glass{background:linear-gradient(125deg,#263dff,#ff4ca0 58%,#ff9e43)}
+    /* 25 */ .h-brutal { display:inline-block; width:auto; padding:.18em .25em; border:4px solid #111; background:#ffde59;color:#111;box-shadow:9px 9px 0 #111;font:950 clamp(2rem,5vw,4rem)/.96 var(--font-sans);letter-spacing:-.055em;text-transform:uppercase;transform:rotate(-1deg)}
+    /* 26 */ .h-sticker { display:inline-block;width:auto;padding:.24em .42em;border-radius:999px;background:#ff4f85;color:white;border:5px solid white;outline:3px solid #111;box-shadow:7px 8px 0 #111;font:900 clamp(1.8rem,4.5vw,3.7rem)/1 var(--font-sans);letter-spacing:-.055em;transform:rotate(2deg)}
+    .p-sticker{background:#b8f25d}
+    /* 27 */ .h-cutout { font:950 clamp(2.2rem,6vw,5rem)/.85 var(--font-sans);letter-spacing:-.08em;text-transform:uppercase;color:#121212;transform:rotate(-2deg); }
+    .h-cutout::before{content:"";position:absolute;inset:-.18em -.12em;z-index:-1;background:#f04f38;clip-path:polygon(2% 9%,96% 0,100% 87%,5% 100%)}
+    .p-cutout{background:#f6e7c7}
+    /* 28 */ .h-tape { display:inline-block;width:auto;padding:.18em .35em;background:rgba(255,234,120,.82);color:#242017;font:800 clamp(1.9rem,5vw,3.8rem)/1 var(--font-sans);letter-spacing:-.05em;transform:rotate(-1.3deg);box-shadow:0 2px 3px rgba(0,0,0,.12)}
+    .h-tape::before,.h-tape::after{content:"";position:absolute;top:-10px;width:38px;height:26px;background:rgba(228,218,180,.72);transform:rotate(-12deg)} .h-tape::before{left:-22px}.h-tape::after{right:-22px;transform:rotate(14deg)}
+    /* 29 */ .h-retro { color:#ffdb66;font:900 clamp(2.2rem,6vw,4.8rem)/.9 var(--font-serif);letter-spacing:-.045em;text-transform:uppercase;text-shadow:0 3px #f17552,0 7px #9d4050,0 11px #472b45;transform:perspective(300px) rotateX(8deg)}
+    .p-retro{background:linear-gradient(#1d1234,#402052)}
+    /* 30 */ .h-neon { color:#fff;font:750 clamp(2.2rem,6vw,4.6rem)/1 var(--font-sans);letter-spacing:-.04em;text-shadow:0 0 5px #fff,0 0 12px #33d6ff,0 0 32px #126cff,0 0 65px #126cff; }
+    .p-neon{background:#050916}
+    /* 31 */ .h-pixel { color:#f6f7fb;font:800 clamp(1.4rem,4vw,2.8rem)/1.15 var(--font-mono);letter-spacing:.03em;text-transform:uppercase;text-shadow:4px 0 #ef476f,0 4px #06d6a0;image-rendering:pixelated; }
+    .p-pixel{background:#131522;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:16px 16px}
+    /* 32 */ .h-artdeco { text-align:center;color:#d9b45b;font:500 clamp(1.9rem,5vw,3.7rem)/1 var(--font-serif);letter-spacing:.12em;text-transform:uppercase;padding:18px 30px;border:1px solid #d9b45b;outline:1px solid #d9b45b;outline-offset:6px; }
+    .p-deco{background:#101918}
+    /* 33 */ .h-luxury { text-align:center;font:400 clamp(2.1rem,5vw,4.2rem)/1 var(--font-serif);letter-spacing:.08em;text-transform:uppercase; }
+    .h-luxury::before{content:"Maison";display:block;color:#b38b43;font:600 .64rem/1 var(--font-sans);letter-spacing:.46em;margin-bottom:17px}.h-luxury::after{content:"";display:block;width:54px;height:1px;background:#b38b43;margin:18px auto 0}
+    /* 34 */ .h-organic { font:750 clamp(2rem,5vw,4.3rem)/.95 var(--font-serif);letter-spacing:-.055em;color:#173f2c; }
+    .h-organic::after{content:"";display:block;width:45%;height:12px;margin-top:12px;background:radial-gradient(ellipse at center,#7caf62 0 46%,transparent 49%) 0 0/16px 12px repeat-x}
+    .p-organic{background:#edf3df}
+    /* 35 */ .h-tech { color:#dffcff;font:700 clamp(1.8rem,5vw,3.7rem)/1 var(--font-mono);letter-spacing:-.055em;text-transform:uppercase;padding:18px 20px;border-left:2px solid #42e8ff;border-bottom:2px solid #42e8ff;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%);background:linear-gradient(120deg,rgba(42,220,255,.14),transparent)}
+    .p-tech{background:#07131a}
+    /* 36 */ .h-cyber { color:#f3fbff;font:900 clamp(2rem,5vw,4.2rem)/.9 var(--font-sans);letter-spacing:-.06em;text-transform:uppercase;text-shadow:-3px 0 #00f5ff,3px 0 #ff1e8a;animation:glitch 2.7s steps(1) infinite; }
+    .p-cyber{background:#090812}
+    /* 37 */ .h-dashboard { font:760 clamp(1.7rem,4vw,3.1rem)/1 var(--font-sans);letter-spacing:-.045em; }
+    .h-dashboard::before{content:"Analytics";display:block;color:var(--muted);font:700 .72rem/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}.h-dashboard::after{content:"↗ 18.4% this month";display:inline-block;color:#087b5b;background:#dff8ef;border-radius:999px;padding:6px 9px;margin-top:14px;font:750 .7rem/1 var(--font-sans);letter-spacing:0}
+    /* 38 */ .h-docs { font:730 clamp(2rem,5vw,3.9rem)/1 var(--font-sans);letter-spacing:-.05em; }
+    .h-docs::before{content:"GUIDE";display:inline-block;vertical-align:.35em;margin-right:10px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:5px;padding:5px 7px;font:800 .58rem/1 var(--font-mono);letter-spacing:.08em}
+    /* 39 */ .h-product { font:780 clamp(2rem,5vw,4.2rem)/.96 var(--font-sans);letter-spacing:-.06em;text-wrap:balance; }
+    .h-product em{font-family:var(--font-serif);font-weight:500;color:var(--accent)}
+    /* 40 */ .h-label { display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;font:760 clamp(1.8rem,4vw,3.2rem)/1 var(--font-sans);letter-spacing:-.045em}.h-label::before{content:"NEW";background:#f04444;color:#fff;border-radius:5px;padding:7px 8px;font:850 .62rem/1 var(--font-sans);letter-spacing:.08em}
+    /* 41 */ .h-vertical { writing-mode:vertical-rl;transform:rotate(180deg);height:160px;width:auto;font:850 clamp(2rem,5vw,3.7rem)/1 var(--font-sans);letter-spacing:-.05em;text-transform:uppercase;border-left:8px solid var(--accent);padding-left:12px}
+    /* 42 */ .h-split { font:850 clamp(2.1rem,6vw,4.7rem)/.9 var(--font-sans);letter-spacing:-.07em;text-transform:uppercase}.h-split span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--text)}
+    /* 43 */ .h-ghost { font:900 clamp(2.2rem,6vw,5rem)/.9 var(--font-sans);letter-spacing:-.07em; }
+    .h-ghost::before{content:"Layers";position:absolute;left:0;top:-.52em;z-index:-1;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--text) 20%,transparent);font-size:1.55em;white-space:nowrap}
+    /* 44 */ .h-numbered { counter-reset: none;font:800 clamp(2rem,5vw,4rem)/1 var(--font-sans);letter-spacing:-.055em}.h-numbered::before{content:"04.";display:block;color:var(--accent);font:800 .9rem/1 var(--font-mono);letter-spacing:0;margin-bottom:12px}
+    /* 45 */ .h-wave { font:850 clamp(2rem,5vw,4.2rem)/1 var(--font-sans);letter-spacing:-.055em;text-decoration-line:underline;text-decoration-style:wavy;text-decoration-color:var(--accent);text-decoration-thickness:.09em;text-underline-offset:.2em}
+    /* 46 */ .h-hover-fill { color:transparent;-webkit-text-stroke:1.5px var(--text);font:900 clamp(2.2rem,6vw,4.8rem)/.9 var(--font-sans);letter-spacing:-.07em;transition:color .35s ease,transform .35s ease}.card:hover .h-hover-fill{color:var(--text);transform:translateY(-3px)}
+    /* 47 */ .h-reveal { overflow:hidden;font:850 clamp(2rem,5vw,4.2rem)/1 var(--font-sans);letter-spacing:-.06em}.h-reveal span{display:block;animation:reveal 1s cubic-bezier(.2,.8,.2,1) both}
+    /* 48 */ .h-orbit { text-align:center;font:800 clamp(2rem,5vw,4rem)/1 var(--font-sans);letter-spacing:-.055em}.h-orbit::before{content:"";position:absolute;inset:50% auto auto 50%;width:150px;height:150px;border:1px solid color-mix(in srgb,var(--accent) 52%,transparent);border-radius:50%;translate:-50% -50%;z-index:-1;animation:orbit 8s linear infinite}.h-orbit::after{content:"";position:absolute;left:calc(50% + 66px);top:calc(50% - 34px);width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px var(--accent)}
+
+    @keyframes spectrum { to { background-position: 180% 0; } }
+    @keyframes glitch { 0%,92%,100%{transform:none}93%{transform:translate(-2px,1px)}95%{transform:translate(3px,-1px)}97%{transform:translate(-1px,0)} }
+    @keyframes reveal { from { transform:translateY(115%); } to { transform:translateY(0); } }
+    @keyframes orbit { to { transform:rotate(360deg); } }
+
+    .sources { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 30px; color: var(--muted); }
+    .sources h2 { color: var(--text); }
+    .sources a { color: var(--accent); }
+    .sources li { margin: 8px 0; }
+
+    @media (max-width: 640px) {
+      .app-shell { width: min(100% - 18px, 1480px); }
+      .topbar { top: 7px; }
+      .search { width: 100%; min-width: 0; }
+      .preview { min-height: 220px; padding: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <nav class="topbar" aria-label="Library controls">
+      <div class="brand">Heading Library</div>
+      <input id="search" class="control search" type="search" placeholder="Search styles, e.g. editorial, neon…" aria-label="Search heading styles">
+      <div class="controls">
+        <select id="density" class="control" aria-label="Grid density">
+          <option value="comfortable">Comfortable</option>
+          <option value="compact">Compact</option>
+        </select>
+        <button id="theme" class="icon-btn" type="button" aria-label="Toggle color theme">Dark theme</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">Self-contained HTML · no dependencies</div>
+      <h1>Heading design library</h1>
+      <p>Forty-eight reusable heading patterns spanning product UI, documentation, editorial layouts, expressive display typography, retro themes, and motion. Each card can copy its minimal HTML or CSS.</p>
+      <div class="stats">
+        <span class="pill">48 patterns</span><span class="pill">9 categories</span><span class="pill">Responsive type</span><span class="pill">Dark mode</span><span class="pill">Reduced motion</span>
+      </div>
+    </header>
+
+    <div id="filters" class="category-nav" aria-label="Filter by category"></div>
+    <section id="grid" class="grid" aria-live="polite"></section>
+    <div id="empty" class="empty">No heading patterns match the current filters.</div>
+
+    <section class="sources">
+      <h2>Design and implementation references</h2>
+      <p>The collection synthesizes common web typography patterns rather than reproducing any single source.</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-decoration">MDN: text-decoration</a> — underline styles, thickness, color, and offset.</li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion">MDN: prefers-reduced-motion</a> — motion preference handling.</li>
+        <li><a href="https://web.dev/learn/css/typography">web.dev: Text and typography</a> — foundational web typography techniques.</li>
+        <li><a href="https://web.dev/learn/css/paths-shapes-clipping-masking">web.dev: clipping and masking</a> — shape and cutout techniques.</li>
+        <li><a href="https://www.w3.org/TR/WCAG22/">W3C: WCAG 2.2</a> — accessibility baseline.</li>
+        <li><a href="https://www.figma.com/resource-library/web-design-trends/">Figma: web design trends</a> — contemporary gradients, neo-brutalism, and expressive design direction.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const patterns = [
+      ["Minimal display","minimal","production","Clean variable-weight sans heading.",`<h2 class="h-minimal">Clear hierarchy wins</h2>`],
+      ["Serif hairline","minimal editorial","production","Quiet editorial serif with a full-width rule.",`<h2 class="h-hairline">Notes on modern form</h2>`],
+      ["Accent bar","minimal product","production","Strong left marker for sections and dashboards.",`<h2 class="h-accent-bar">Quarterly overview</h2>`],
+      ["Kicker label","editorial docs","production","Small contextual label above a display heading.",`<h2 class="h-kicker">Designing useful systems</h2>`],
+      ["Indexed heading","minimal docs","production","Numbered navigation or chapter title.",`<h2 class="h-index">Foundations</h2>`],
+      ["Trailing rule","minimal editorial","production","Heading integrated into a horizontal divider.",`<h2 class="h-rule-word">Selected work</h2>`],
+      ["Soft highlight","minimal editorial","production","Subtle marker-like underline via gradient.",`<h2 class="h-highlight">Important context</h2>`],
+      ["Marker swipe","playful editorial","display","High-energy hand-highlight effect.",`<h2 class="h-marker">Read this first</h2>`],
+      ["Double rule","editorial luxury","production","Centered classical divider treatment.",`<h2 class="h-double-rule">Archive</h2>`],
+      ["Code brackets","code docs","production","Developer-oriented bracketed heading.",`<h2 class="h-bracket">Configuration</h2>`],
+      ["Terminal prompt","code retro","production","Command-line panel heading.",`<h2 class="h-terminal">deploy production</h2>`],
+      ["Syntax tokens","code docs","display","Heading styled like source-code tokens.",`<h2 class="h-code-token"><span class="token">const</span> <span class="name">future</span><span class="punct">;</span></h2>`],
+      ["Editorial serif","editorial","production","Large, tightly set magazine headline.",`<h2 class="h-editorial">Ideas should feel inevitable.</h2>`],
+      ["Drop-cap heading","editorial","display","Oversized initial for literary layouts.",`<h2 class="h-dropcap">Modern craft</h2>`],
+      ["Newspaper masthead","editorial retro","display","Double rules and uppercase serif display.",`<h2 class="h-newspaper">The Daily Form</h2>`],
+      ["Magazine tilt","editorial playful","display","Compressed uppercase composition with tilt.",`<h2 class="h-magazine">New <span>visual</span> culture</h2>`],
+      ["Captioned serif","editorial","production","Heading with integrated issue metadata.",`<h2 class="h-captioned">The quiet interface</h2>`],
+      ["Pull-quote title","editorial","display","Italic serif with oversized quotation mark.",`<h2 class="h-quote">Design is edited attention</h2>`],
+      ["Gradient text","gradient product","production","Modern multi-stop gradient using background clipping.",`<h2 class="h-gradient">Build beyond ordinary</h2>`],
+      ["Animated spectrum","gradient motion","display","Slowly shifting rainbow gradient.",`<h2 class="h-spectrum">Creative systems</h2>`],
+      ["Outline display","display minimal","display","Hollow text using text stroke.",`<h2 class="h-outline">Outline</h2>`],
+      ["Stacked shadow","playful brutalist","display","Offset chromatic layers with hard shadow.",`<h2 class="h-shadow-stack">LOUD TYPE</h2>`],
+      ["Chrome type","retro gradient","display","Metallic display fill for poster-like headings.",`<h2 class="h-chrome">Chrome future</h2>`],
+      ["Glass label","gradient product","display","Glassmorphism heading panel on vivid color.",`<h2 class="h-glass">Liquid interface</h2>`],
+      ["Neo-brutalist block","brutalist playful","display","Heavy border, hard shadow, rotated block.",`<h2 class="h-brutal">Noisy ideas</h2>`],
+      ["Sticker badge","playful brutalist","display","Outlined pill sticker for youth-oriented branding.",`<h2 class="h-sticker">Fresh drop</h2>`],
+      ["Paper cutout","brutalist editorial","display","Irregular polygon backing shape.",`<h2 class="h-cutout">Cut through</h2>`],
+      ["Tape note","playful editorial","display","Physical sticky-note and masking-tape metaphor.",`<h2 class="h-tape">Working theory</h2>`],
+      ["Seventies dimensional","retro","display","Layered warm shadows and perspective.",`<h2 class="h-retro">Good vibrations</h2>`],
+      ["Neon sign","retro tech","display","Glowing signage on a dark field.",`<h2 class="h-neon">Open all night</h2>`],
+      ["Pixel terminal","retro code","display","Grid-backed pseudo-pixel title.",`<h2 class="h-pixel">Level complete</h2>`],
+      ["Art Deco frame","luxury retro","display","Geometric gold frame and tracked capitals.",`<h2 class="h-artdeco">Metropolis</h2>`],
+      ["Luxury wordmark","luxury editorial","production","High tracking, fine details, restrained gold accent.",`<h2 class="h-luxury">Atelier</h2>`],
+      ["Organic serif","organic editorial","production","Botanical palette with dotted leaf-like rule.",`<h2 class="h-organic">Rooted in place</h2>`],
+      ["Technical frame","tech code","production","Angular frame for technical products.",`<h2 class="h-tech">System online</h2>`],
+      ["Cyber glitch","tech motion","display","RGB split with occasional stepped displacement.",`<h2 class="h-cyber">Signal breach</h2>`],
+      ["Dashboard metric","product","production","Context label and inline trend badge.",`<h2 class="h-dashboard">Revenue performance</h2>`],
+      ["Documentation badge","docs code","production","Compact content-type badge before the title.",`<h2 class="h-docs">Authentication</h2>`],
+      ["Product contrast","product editorial","production","Sans/serif contrast for landing-page messaging.",`<h2 class="h-product">Ship work that feels <em>finished</em></h2>`],
+      ["Status label","product","production","Integrated short status badge.",`<h2 class="h-label">Component architecture</h2>`],
+      ["Vertical title","editorial display","display","Rotated writing mode for side labels.",`<h2 class="h-vertical">Journal</h2>`],
+      ["Split outline","display product","display","Solid first line with outlined second line.",`<h2 class="h-split">Design <span>systems</span></h2>`],
+      ["Ghost layer","display minimal","display","Oversized outlined duplicate behind the main word.",`<h2 class="h-ghost">Layers</h2>`],
+      ["Chapter number","docs editorial","production","Compact numeric preface for long-form content.",`<h2 class="h-numbered">Interaction states</h2>`],
+      ["Wavy underline","playful minimal","production","Native text-decoration with offset and thickness.",`<h2 class="h-wave">Make it human</h2>`],
+      ["Hover fill","motion display","display","Outline transitions to solid on card hover.",`<h2 class="h-hover-fill">Explore</h2>`],
+      ["Masked reveal","motion product","display","Single entrance reveal contained by the heading box.",`<h2 class="h-reveal"><span>Reveal the idea</span></h2>`],
+      ["Orbital accent","motion tech","display","Decorative orbit shape behind centered type.",`<h2 class="h-orbit">New worlds</h2>`]
+    ];
+
+    const categorySet = new Set(["all"]);
+    patterns.forEach(([,cats]) => cats.split(" ").forEach(c => categorySet.add(c)));
+    const state = { category: "all", query: "" };
+    const grid = document.querySelector("#grid");
+    const empty = document.querySelector("#empty");
+
+    const previewClasses = {
+      "Stacked shadow":"p-shadow", "Chrome type":"p-chrome", "Glass label":"p-glass", "Sticker badge":"p-sticker",
+      "Paper cutout":"p-cutout", "Seventies dimensional":"p-retro", "Neon sign":"p-neon", "Pixel terminal":"p-pixel",
+      "Art Deco frame":"p-deco", "Organic serif":"p-organic", "Technical frame":"p-tech", "Cyber glitch":"p-cyber"
+    };
+
+    function cssFor(className) {
+      const rules = [...document.styleSheets[0].cssRules];
+      const found = rules.filter(rule => rule.cssText && rule.cssText.includes(`.${className}`));
+      return found.map(rule => rule.cssText).join("\n");
+    }
+
+    function makeCard([name,cats,usage,description,html], index) {
+      const article = document.createElement("article");
+      article.className = "card";
+      article.dataset.search = `${name} ${cats} ${usage} ${description}`.toLowerCase();
+      article.dataset.categories = cats;
+      const wrapper = document.createElement("div");
+      wrapper.className = `preview ${previewClasses[name] || ""}`;
+      wrapper.innerHTML = html.replace('class="', 'class="sample ');
+      const className = html.match(/class="([^"]+)/)?.[1]?.split(" ")[0] || "";
+      article.append(wrapper);
+      article.insertAdjacentHTML("beforeend", `<div class="meta"><div class="meta-row"><h2>${String(index+1).padStart(2,"0")} · ${name}</h2><span class="tag">${usage}</span></div><p>${description}</p><div class="actions"><button class="copy-btn" data-copy="html">Copy HTML</button><button class="copy-btn" data-copy="css">Copy CSS</button></div></div>`);
+      article.querySelectorAll(".copy-btn").forEach(btn => btn.addEventListener("click", async () => {
+        const value = btn.dataset.copy === "html" ? html : cssFor(className);
+        await navigator.clipboard.writeText(value);
+        const original = btn.textContent; btn.textContent = "Copied"; setTimeout(() => btn.textContent = original, 1200);
+      }));
+      return article;
+    }
+
+    patterns.forEach((pattern, i) => grid.append(makeCard(pattern, i)));
+
+    const filters = document.querySelector("#filters");
+    [...categorySet].forEach(category => {
+      const button = document.createElement("button");
+      button.className = "filter-btn"; button.type = "button";
+      button.textContent = category[0].toUpperCase() + category.slice(1);
+      button.dataset.category = category; button.setAttribute("aria-pressed", category === "all");
+      button.addEventListener("click", () => {
+        state.category = category;
+        filters.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === button));
+        render();
+      });
+      filters.append(button);
+    });
+
+    function render() {
+      let visible = 0;
+      grid.querySelectorAll(".card").forEach(card => {
+        const categoryMatch = state.category === "all" || card.dataset.categories.split(" ").includes(state.category);
+        const queryMatch = !state.query || card.dataset.search.includes(state.query);
+        const show = categoryMatch && queryMatch;
+        card.hidden = !show; if (show) visible++;
+      });
+      empty.style.display = visible ? "none" : "block";
+    }
+
+    document.querySelector("#search").addEventListener("input", event => { state.query = event.target.value.trim().toLowerCase(); render(); });
+    document.querySelector("#theme").addEventListener("click", event => {
+      const root = document.documentElement;
+      const dark = root.dataset.theme !== "dark";
+      root.dataset.theme = dark ? "dark" : "light";
+      event.currentTarget.textContent = dark ? "Light theme" : "Dark theme";
+    });
+    document.querySelector("#density").addEventListener("change", event => {
+      grid.style.gridTemplateColumns = event.target.value === "compact" ? "repeat(auto-fit,minmax(min(100%,290px),1fr))" : "repeat(auto-fit,minmax(min(100%,360px),1fr))";
+      grid.querySelectorAll(".preview").forEach(p => p.style.minHeight = event.target.value === "compact" ? "205px" : "245px");
+    });
+  </script>
+</body>
+</html>
