@@ -3,7 +3,11 @@
   import { BookOpen, Check, Clipboard, CodeXml, FileCode, Moon, Palette, Sun, Tags, Type, X } from '@lucide/svelte';
   import { colorModeCssFor, type ComponentColorMode } from './component-color-mode.js';
   import type { ComponentVariantId } from './component-variants.js';
-  import { fontOption, fontOptionsForSpecimen, type ComponentFontId } from './font-options.js';
+  import {
+    cssFontFamilyValue,
+    fontWorkbenchForSpecimen,
+    normalizeFontFamilyName
+  } from './font-options.js';
   import type { CatalogSpecimen } from './source-atlas';
   import SourcePreviewFrame from './SourcePreviewFrame.svelte';
 
@@ -20,22 +24,29 @@
   let copied = $state<'html' | 'css' | null>(null);
   let selectedVariantId = $state<ComponentVariantId>('original');
   let colorMode = $state<ComponentColorMode>('light');
-  let fontId = $state<ComponentFontId>('variant');
+  let customFontName = $state('');
+  let initializedFontSpecimenId = $state('');
   let unavailable = $state(false);
 
   const isTypographyLibrary = $derived(specimen.family === 'typography');
-  const isSemanticIconWidget = $derived(specimen.title === 'Semantic action icon font matrix');
   const selectedVariant = $derived(
     specimen.variants.find((variant) => variant.id === selectedVariantId) ?? specimen.variants[0]
   );
   const effectiveVariantId = $derived<ComponentVariantId>(
     isTypographyLibrary ? 'original' : (selectedVariant?.id ?? 'original')
   );
-  const effectiveFontId = $derived<ComponentFontId>(isTypographyLibrary ? fontId : 'variant');
-  const specimenFontOptions = $derived(fontOptionsForSpecimen(specimen));
+  const fontWorkbench = $derived(fontWorkbenchForSpecimen(specimen));
+  const effectiveFontName = $derived(
+    normalizeFontFamilyName(customFontName, fontWorkbench.defaultFont)
+  );
+  const effectiveFontCss = $derived(
+    isTypographyLibrary ? cssFontFamilyValue(effectiveFontName, fontWorkbench.defaultFont) : ''
+  );
 
   $effect(() => {
-    if (isSemanticIconWidget && fontId === 'variant') fontId = 'material-symbols';
+    if (!isTypographyLibrary || initializedFontSpecimenId === specimen.id) return;
+    customFontName = fontWorkbench.defaultFont;
+    initializedFontSpecimenId = specimen.id;
   });
   const visibleSource = $derived.by(() => {
     if (activeTab === 'html') return specimen.html;
@@ -46,9 +57,8 @@
     }
     const modeCss = colorModeCssFor(specimen.family, colorMode);
     if (modeCss) chunks.push(`/* Atlas color mode: Dark */\n${modeCss}`);
-    if (isTypographyLibrary && fontId !== 'variant') {
-      const font = fontOption(fontId);
-      chunks.push(`/* Atlas font override: ${font.label} */\n${font.selector} { font-family: ${font.stack}; }`);
+    if (isTypographyLibrary && effectiveFontCss) {
+      chunks.push(`/* Atlas typography workbench: ${effectiveFontName} */\n${fontWorkbench.selector} { font-family: ${effectiveFontCss}; }`);
     }
     return chunks.filter(Boolean).join('\n\n');
   });
@@ -147,36 +157,54 @@
     {/if}
 
     {#if isTypographyLibrary}
-    <div class="specimen-font-panel border-[3px] border-ink-950 bg-[#eef4ff] p-3 shadow-[4px_4px_0_#07111f]">
-      <div class="mb-3 flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <h4 class="flex items-center gap-2 text-xs font-black uppercase">
-            <Type class="size-4" aria-hidden="true" /> Font selection
-          </h4>
-          <p class="mt-1 text-[0.68rem] font-semibold text-ink-500">
-            Compare font families while preserving this typography specimen’s source layout and visual treatment.
-          </p>
+      <div class="specimen-font-panel border-[3px] border-ink-950 bg-[#eef4ff] p-3 shadow-[4px_4px_0_#07111f]">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="min-w-0">
+            <h4 class="flex items-center gap-2 text-xs font-black uppercase">
+              <Type class="size-4" aria-hidden="true" /> Font usage workbench
+            </h4>
+            <p class="mt-1 max-w-2xl text-[0.68rem] leading-5 font-semibold text-ink-500">
+              Enter one font family. The preview demonstrates where it is applied and which companion families suit the remaining interface roles.
+            </p>
+          </div>
+          <span class="border-2 border-ink-950 bg-[#ffef5c] px-2 py-1 font-mono text-[0.62rem] font-black uppercase text-ink-950">
+            {fontWorkbench.targetLabel}
+          </span>
         </div>
-        <span class="border-2 border-ink-950 bg-white px-2 py-1 font-mono text-[0.62rem] font-black uppercase">
-          {fontOption(fontId).label}
-        </span>
-      </div>
 
-      <div class="flex gap-2 overflow-x-auto pb-1" aria-label={`${specimen.title} font selection`}>
-        {#each specimenFontOptions as option}
-          <button
-            type="button"
-            onclick={() => (fontId = option.id)}
-            aria-pressed={fontId === option.id}
-            title={option.description}
-            class={`min-w-28 shrink-0 border-2 border-ink-950 px-3 py-2 text-left shadow-[2px_2px_0_#07111f] transition active:translate-x-0.5 active:translate-y-0.5 active:shadow-none ${fontId === option.id ? 'bg-[#8be9ff]' : 'bg-white hover:bg-[#fffbe0]'}`}
-          >
-            <span class="block truncate text-lg leading-none font-bold" style={`font-family:${option.stack}`}>{option.sample}</span>
-            <span class="mt-1 block truncate text-[0.6rem] font-black uppercase">{option.shortLabel}</span>
-          </button>
-        {/each}
+        <label class="mt-3 grid gap-1.5 text-[0.65rem] font-black uppercase" for={`font-family-${specimen.id}`}>
+          Font family
+          <input
+            id={`font-family-${specimen.id}`}
+            type="text"
+            value={customFontName}
+            oninput={(event) => (customFontName = (event.currentTarget as HTMLInputElement).value)}
+            placeholder={fontWorkbench.defaultFont}
+            spellcheck="false"
+            autocomplete="off"
+            class="min-h-11 w-full border-[3px] border-ink-950 bg-white px-3 font-mono text-sm font-semibold normal-case text-ink-950 outline-none"
+            aria-describedby={`font-usage-${specimen.id}`}
+          />
+        </label>
+
+        <div id={`font-usage-${specimen.id}`} class="mt-3 border-2 border-ink-950 bg-white p-3">
+          <p class="text-[0.7rem] leading-5 font-semibold text-ink-600">{fontWorkbench.usage}</p>
+          <div class="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4" aria-label={`${specimen.title} interface font roles`}>
+            {#each fontWorkbench.roles as role}
+              <div class={`min-w-0 border-2 border-ink-950 p-2 ${role.usesInput ? 'bg-[#8be9ff]' : 'bg-[#fff7df]'}`}>
+                <span class="block text-[0.58rem] font-black tracking-[0.05em] text-ink-500 uppercase">{role.label}</span>
+                <strong
+                  class="mt-1 block truncate text-sm"
+                  style={role.usesInput ? `font-family:${effectiveFontCss}` : undefined}
+                  title={role.usesInput ? effectiveFontName : role.family}
+                >
+                  {role.usesInput ? effectiveFontName : role.family}
+                </strong>
+              </div>
+            {/each}
+          </div>
+        </div>
       </div>
-    </div>
     {/if}
 
     <div class="specimen-mode-panel flex flex-col gap-3 border-[3px] border-ink-950 bg-[#fff7df] p-3 shadow-[4px_4px_0_#07111f] sm:flex-row sm:items-center sm:justify-between">
@@ -256,7 +284,8 @@
     height={previewHeight}
     variantId={effectiveVariantId}
     {colorMode}
-    fontId={effectiveFontId}
+    fontFamily={effectiveFontCss}
+    fontTarget={fontWorkbench.target}
     {unavailable}
   />
 

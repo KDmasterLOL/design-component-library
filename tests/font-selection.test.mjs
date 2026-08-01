@@ -6,8 +6,11 @@ import { fileURLToPath } from 'node:url';
 import {
   applySiteFont,
   COMPONENT_FONT_STYLE,
+  cssFontFamilyValue,
   fontOptions,
   fontOptionsForSpecimen,
+  fontWorkbenchForSpecimen,
+  normalizeFontFamilyName,
   resolveComponentFont,
   resolveSiteFont,
   SITE_FONT_STORAGE_KEY,
@@ -62,6 +65,33 @@ test('specialized font families appear only on relevant specimens', () => {
   assert.ok(semanticWidget.every((option) => option.kind === 'symbol'));
 });
 
+test('typography workbench accepts one safe family and assigns role-specific targets', () => {
+  assert.equal(normalizeFontFamilyName('"IBM Plex Sans", Arial'), 'IBM Plex Sans');
+  assert.equal(normalizeFontFamilyName('Bad; font { value }', 'Inter'), 'Bad font value');
+  assert.equal(cssFontFamilyValue('IBM Plex Sans'), '"IBM Plex Sans"');
+  assert.equal(cssFontFamilyValue('system-ui'), 'system-ui');
+
+  const prose = fontWorkbenchForSpecimen({
+    family: 'typography',
+    title: 'Long form article prose',
+    tags: ['Typography', 'Prose', 'Article']
+  });
+  assert.equal(prose.target, 'preview');
+  assert.equal(prose.defaultFont, 'Charter');
+  assert.ok(prose.roles.some((role) => role.usesInput));
+  assert.ok(prose.roles.some((role) => role.family === 'ui-monospace'));
+
+  const icons = fontWorkbenchForSpecimen({
+    family: 'typography',
+    title: 'Semantic action icon font matrix',
+    tags: ['Typography', 'Icons', 'Semantic']
+  });
+  assert.equal(icons.target, 'glyphs');
+  assert.equal(icons.defaultFont, 'Material Symbols Rounded');
+  assert.match(icons.selector, /semantic-icon-glyph/);
+  assert.ok(icons.roles.some((role) => role.label === 'Accessible labels'));
+});
+
 test('site font application updates dataset and CSS variable', () => {
   const root = {
     dataset: {},
@@ -95,6 +125,8 @@ test('component preview initializes and updates independent font state', () => {
   assert.match(preview, /data-atlas-font="monospace"/);
   assert.match(COMPONENT_FONT_STYLE, /data-atlas-font="editorial-serif"/);
   assert.match(COMPONENT_FONT_STYLE, /font-family: var\(--atlas-font-family\) !important/);
+  assert.match(COMPONENT_FONT_STYLE, /data-atlas-custom-font="true"/);
+  assert.match(COMPONENT_FONT_STYLE, /--atlas-custom-font-family/);
 });
 
 test('site font controls remain global while per-card font controls are typography-only', async () => {
@@ -116,9 +148,14 @@ test('site font controls remain global while per-card font controls are typograp
   assert.match(controls, /aria-label="Site font"/);
   assert.match(controls, /Switch site to/);
   assert.match(card, /const isTypographyLibrary = \$derived\(specimen\.family === 'typography'\)/);
-  assert.match(card, /\{#if isTypographyLibrary\}[\s\S]*Font selection/);
-  assert.match(card, /fontOptionsForSpecimen/);
-  assert.match(card, /effectiveFontId = \$derived<ComponentFontId>\(isTypographyLibrary \? fontId : 'variant'\)/);
-  assert.match(frame, /dataset\.atlasFont = fontId/);
-  assert.match(frame, /atlas:fontchange/);
+  assert.match(card, /\{#if isTypographyLibrary\}[\s\S]*Font usage workbench/);
+  assert.match(card, /type="text"[\s\S]*customFontName/);
+  assert.match(card, /fontWorkbenchForSpecimen/);
+  assert.match(card, /fontFamily=\{effectiveFontCss\}/);
+  assert.match(card, /fontTarget=\{fontWorkbench\.target\}/);
+  assert.doesNotMatch(card, /overflow-x-auto/);
+  assert.doesNotMatch(card, /specimenFontOptions/);
+  assert.match(frame, /dataset\.atlasFontTarget = fontTarget/);
+  assert.match(frame, /--atlas-custom-font-family/);
+  assert.match(frame, /atlas:fontfamilychange/);
 });

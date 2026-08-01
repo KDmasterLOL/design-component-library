@@ -1,6 +1,9 @@
 /** @typedef {'variant'|'system-sans'|'neo-grotesk'|'humanist'|'geometric'|'rounded'|'condensed'|'accessible-sans'|'text-sans'|'technical-sans'|'display-sans'|'editorial-serif'|'transitional-serif'|'didone-display'|'slab-serif'|'monospace'|'coding-mono'|'terminal-mono'|'data-numeric'|'multilingual-sans'|'cjk-sans'|'arabic-sans'|'math'|'symbols'|'emoji'|'material-symbols'|'fluent-icons'|'apple-symbols'|'font-awesome'|'bootstrap-icons'|'remix-icons'|'phosphor-icons'|'tabler-icons'} ComponentFontId */
 /** @typedef {Exclude<ComponentFontId, 'variant'|'math'|'symbols'|'emoji'|'material-symbols'|'fluent-icons'|'apple-symbols'|'font-awesome'|'bootstrap-icons'|'remix-icons'|'phosphor-icons'|'tabler-icons'>} SiteFontId */
 /** @typedef {'variant'|'text'|'code'|'data'|'multilingual'|'math'|'symbol'|'emoji'} FontKind */
+/** @typedef {'preview'|'glyphs'|'math'|'emoji'} FontWorkbenchTarget */
+/** @typedef {{label:string,family:string,usesInput?:boolean}} FontUsageRole */
+/** @typedef {{defaultFont:string,target:FontWorkbenchTarget,targetLabel:string,usage:string,selector:string,roles:FontUsageRole[]}} FontWorkbench */
 
 export const SITE_FONT_STORAGE_KEY = 'source-atlas-site-font';
 
@@ -83,6 +86,166 @@ export function fontOptionsForSpecimen(specimen) {
   });
 }
 
+const GENERIC_FONT_FAMILIES = new Set([
+  'serif', 'sans-serif', 'monospace', 'cursive', 'fantasy', 'system-ui',
+  'ui-serif', 'ui-sans-serif', 'ui-monospace', 'ui-rounded', 'math', 'emoji',
+  'fangsong', 'sans-serif-condensed'
+]);
+
+/**
+ * The typography workbench intentionally accepts one family, not a scrollable preset list.
+ * Comma-separated input is reduced to the first family and unsafe CSS delimiters are removed.
+ * @param {unknown} value
+ * @param {string} fallback
+ */
+export function normalizeFontFamilyName(value, fallback = 'system-ui') {
+  const firstFamily = String(value ?? '')
+    .split(',')[0]
+    .replace(/[{};\n\r\\]/g, ' ')
+    .replace(/^['"]|['"]$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 96);
+  return firstFamily || fallback;
+}
+
+/** @param {unknown} value @param {string} fallback */
+export function cssFontFamilyValue(value, fallback = 'system-ui') {
+  const family = normalizeFontFamilyName(value, fallback);
+  return GENERIC_FONT_FAMILIES.has(family.toLowerCase())
+    ? family
+    : `"${family.replace(/"/g, '')}"`;
+}
+
+/**
+ * Describe how one editable family is used by a typography specimen.
+ * @param {{family?:string,title?:string,tags?:string[]}} specimen
+ * @returns {FontWorkbench}
+ */
+export function fontWorkbenchForSpecimen(specimen) {
+  const signal = `${specimen.family ?? ''} ${specimen.title ?? ''} ${(specimen.tags ?? []).join(' ')}`.toLowerCase();
+  const role = (label, family, usesInput = false) => ({ label, family, usesInput });
+
+  if (/semantic action icon font matrix/.test(signal)) {
+    return {
+      defaultFont: 'Material Symbols Rounded',
+      target: 'glyphs',
+      targetLabel: 'Semantic icon glyphs',
+      usage: 'Compare one icon font across navigation, action, state, media, and object semantics. Text labels retain the interface font.',
+      selector: '[data-atlas-preview] :is(.semantic-icon-glyph,.icon-glyph,.theme-icon,.symbol-glyph,[data-icon])',
+      roles: [
+        role('Action icons', 'Selected icon font', true),
+        role('Accessible labels', 'system-ui'),
+        role('Search and filters', 'system-ui'),
+        role('Status metadata', 'ui-monospace')
+      ]
+    };
+  }
+
+  if (/icon|symbol|theme/.test(signal)) {
+    let defaultFont = 'Noto Sans Symbols 2';
+    if (/material symbols sharp/.test(signal)) defaultFont = 'Material Symbols Sharp';
+    else if (/material symbols/.test(signal)) defaultFont = 'Material Symbols Rounded';
+    else if (/fluent/.test(signal)) defaultFont = 'Segoe Fluent Icons';
+    else if (/apple|sf symbols/.test(signal)) defaultFont = 'Apple Symbols';
+    else if (/font awesome/.test(signal)) defaultFont = 'Font Awesome 7 Free';
+    else if (/bootstrap/.test(signal)) defaultFont = 'bootstrap-icons';
+
+    return {
+      defaultFont,
+      target: 'glyphs',
+      targetLabel: 'Icon and symbol glyphs',
+      usage: 'Apply the entered family only to icon glyphs. Labels and supporting prose remain readable in the interface font.',
+      selector: '[data-atlas-preview] :is(.icon-glyph,.theme-icon,.symbol-glyph,.semantic-icon-glyph,[data-icon])',
+      roles: [
+        role('Icons', 'Selected icon font', true),
+        role('Labels', 'system-ui'),
+        role('Tooltips', 'system-ui'),
+        role('Codepoints', 'ui-monospace')
+      ]
+    };
+  }
+
+  if (/emoji/.test(signal)) {
+    return {
+      defaultFont: 'Noto Color Emoji',
+      target: 'emoji',
+      targetLabel: 'Emoji glyphs',
+      usage: 'Use one color-emoji family for expressive glyphs while preserving ordinary text typography.',
+      selector: '[data-atlas-preview] :is(.emoji-glyph,[data-emoji])',
+      roles: [role('Emoji', 'Selected emoji font', true), role('Labels', 'system-ui'), role('Body text', 'system-ui')]
+    };
+  }
+
+  if (/math|formula|scientific|equation/.test(signal)) {
+    return {
+      defaultFont: 'STIX Two Math',
+      target: 'math',
+      targetLabel: 'Mathematical expressions',
+      usage: 'Apply the family to formulas and technical symbols without replacing surrounding interface copy.',
+      selector: '[data-atlas-preview] :is(math,.math-sample,.formula)',
+      roles: [role('Formula', 'Selected math font', true), role('Explanation', 'system-ui'), role('Code', 'ui-monospace')]
+    };
+  }
+
+  let defaultFont = 'Inter';
+  if (/\b(?:code|coding)\b/.test(signal)) defaultFont = 'JetBrains Mono';
+  else if (/\b(?:terminal|logs?)\b/.test(signal)) defaultFont = 'Cascadia Mono';
+  else if (/\b(?:data|numeric|table|dashboard|metric|metrics)\b/.test(signal)) defaultFont = 'IBM Plex Sans';
+  else if (/cjk|chinese|japanese|korean/.test(signal)) defaultFont = 'Noto Sans CJK SC';
+  else if (/arabic|rtl/.test(signal)) defaultFont = 'Noto Sans Arabic';
+  else if (/serif|article|editorial|prose|reading|report/.test(signal)) defaultFont = 'Charter';
+  else if (/accessible|low vision/.test(signal)) defaultFont = 'Atkinson Hyperlegible';
+  else if (/technical|industrial/.test(signal)) defaultFont = 'IBM Plex Sans';
+  else if (/display|marketing|hero|brand/.test(signal)) defaultFont = 'Avenir';
+  else if (/rounded|friendly/.test(signal)) defaultFont = 'SF Pro Rounded';
+  else if (/condensed|dense/.test(signal)) defaultFont = 'Roboto Condensed';
+
+  const roles = /pairing/.test(signal)
+    ? [
+        role('Primary display/body', 'Selected font', true),
+        role('Interface labels', 'system-ui'),
+        role('Code and IDs', 'ui-monospace'),
+        role('Icons', 'Noto Sans Symbols 2')
+      ]
+    : /\b(?:article|prose|reading|editorial)\b/.test(signal)
+      ? [
+          role('Reading text', 'Selected font', true),
+          role('Navigation and metadata', 'system-ui'),
+          role('Inline code', 'ui-monospace'),
+          role('Editorial symbols', 'Noto Sans Symbols 2')
+        ]
+    : /\b(?:component|button|form|navigation|tab|tabs|chip|chips|status)\b/.test(signal)
+      ? [
+          role('Component text', 'Selected font', true),
+          role('Supporting text', 'system-ui'),
+          role('Numerals', 'tabular-nums'),
+          role('Icons', 'Noto Sans Symbols 2')
+        ]
+      : /\b(?:data|numeric|table|dashboard|metric|metrics)\b/.test(signal)
+        ? [
+            role('Metrics and table values', 'Selected font', true),
+            role('Column labels', 'system-ui'),
+            role('Identifiers', 'ui-monospace'),
+            role('Status icons', 'Noto Sans Symbols 2')
+          ]
+        : [
+            role('Primary specimen text', 'Selected font', true),
+            role('Interface controls', 'system-ui'),
+            role('Code and metadata', 'ui-monospace'),
+            role('Symbols', 'Noto Sans Symbols 2')
+          ];
+
+  return {
+    defaultFont,
+    target: 'preview',
+    targetLabel: 'Complete specimen preview',
+    usage: 'Apply one family to the demonstrated typography role while the role map shows suitable companions for the rest of an interface.',
+    selector: '[data-atlas-preview]',
+    roles
+  };
+}
+
 /** @param {Document} document @param {SiteFontId} fontId */
 export function applySiteFont(document, fontId) {
   const resolved = resolveSiteFont(fontId);
@@ -114,4 +277,15 @@ html[data-atlas-font="condensed"] body { font-stretch: condensed; }
 html[data-atlas-font="monospace"] body,
 html[data-atlas-font="coding-mono"] body { font-variant-ligatures: contextual; }
 html[data-atlas-font="data-numeric"] body { font-variant-numeric: tabular-nums lining-nums; }
+
+html[data-atlas-custom-font="true"][data-atlas-font-target="preview"] body,
+html[data-atlas-custom-font="true"][data-atlas-font-target="preview"] body * {
+  font-family: var(--atlas-custom-font-family) !important;
+}
+
+html[data-atlas-custom-font="true"][data-atlas-font-target="glyphs"] body :is(.icon-glyph,.theme-icon,.symbol-glyph,.semantic-icon-glyph,[data-icon]),
+html[data-atlas-custom-font="true"][data-atlas-font-target="math"] body :is(math,.math-sample,.formula),
+html[data-atlas-custom-font="true"][data-atlas-font-target="emoji"] body :is(.emoji-glyph,[data-emoji]) {
+  font-family: var(--atlas-custom-font-family) !important;
+}
 `;

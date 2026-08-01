@@ -50,6 +50,22 @@ export type SiteFontId = Exclude<
 >;
 
 export type FontKind = 'variant' | 'text' | 'code' | 'data' | 'multilingual' | 'math' | 'symbol' | 'emoji';
+export type FontWorkbenchTarget = 'preview' | 'glyphs' | 'math' | 'emoji';
+
+export type FontUsageRole = {
+  label: string;
+  family: string;
+  usesInput?: boolean;
+};
+
+export type FontWorkbench = {
+  defaultFont: string;
+  target: FontWorkbenchTarget;
+  targetLabel: string;
+  usage: string;
+  selector: string;
+  roles: FontUsageRole[];
+};
 
 export type FontOption = {
   id: ComponentFontId;
@@ -74,5 +90,12 @@ export function fontOptionsForSpecimen(specimen: {
   title?: string;
   tags?: string[];
 }): readonly FontOption[];
+export function normalizeFontFamilyName(value: unknown, fallback?: string): string;
+export function cssFontFamilyValue(value: unknown, fallback?: string): string;
+export function fontWorkbenchForSpecimen(specimen: {
+  family?: string;
+  title?: string;
+  tags?: string[];
+}): FontWorkbench;
 export function applySiteFont(document: Document, fontId: SiteFontId): void;
 export const COMPONENT_FONT_STYLE: string;

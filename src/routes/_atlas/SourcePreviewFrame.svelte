@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { createAvailabilityController } from './component-availability.js';
   import type { ComponentColorMode } from './component-color-mode.js';
-  import type { ComponentFontId } from './font-options.js';
+  import type { ComponentFontId, FontWorkbenchTarget } from './font-options.js';
   import type { ComponentVariantId } from './component-variants.js';
 
   let {
@@ -12,6 +12,8 @@
     variantId = 'original',
     colorMode = 'light',
     fontId = 'variant',
+    fontFamily = '',
+    fontTarget = 'preview',
     unavailable = false
   }: {
     srcdoc: string;
@@ -20,6 +22,8 @@
     variantId?: ComponentVariantId;
     colorMode?: ComponentColorMode;
     fontId?: ComponentFontId;
+    fontFamily?: string;
+    fontTarget?: FontWorkbenchTarget;
     unavailable?: boolean;
   } = $props();
 
@@ -39,6 +43,8 @@
     variantId;
     colorMode;
     fontId;
+    fontFamily;
+    fontTarget;
     unavailable;
     applyPreviewState();
   });
@@ -102,10 +108,20 @@
     doc.documentElement.dataset.atlasVariant = variantId;
     doc.documentElement.dataset.atlasColorMode = colorMode;
     doc.documentElement.dataset.atlasFont = fontId;
+    doc.documentElement.dataset.atlasFontTarget = fontTarget;
+    doc.documentElement.dataset.atlasCustomFont = String(Boolean(fontFamily));
+    if (fontFamily) {
+      doc.documentElement.style.setProperty('--atlas-custom-font-family', fontFamily);
+    } else {
+      doc.documentElement.style.removeProperty('--atlas-custom-font-family');
+    }
     availabilityController.apply(doc, unavailable);
     doc.dispatchEvent(new CustomEvent('atlas:variantchange', { detail: { variantId } }));
     doc.dispatchEvent(new CustomEvent('atlas:colormodechange', { detail: { colorMode } }));
     doc.dispatchEvent(new CustomEvent('atlas:fontchange', { detail: { fontId } }));
+    doc.dispatchEvent(
+      new CustomEvent('atlas:fontfamilychange', { detail: { fontFamily, fontTarget } })
+    );
     doc.dispatchEvent(
       new CustomEvent('atlas:availabilitychange', { detail: { unavailable } })
     );

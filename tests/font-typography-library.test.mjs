@@ -107,6 +107,11 @@ test('semantic icon matrix exposes common actions and missing-glyph behavior wit
   const categories = [...card.querySelectorAll('[data-icon-category]')];
   assert.deepEqual(categories.map((button) => button.textContent), ['All', 'Navigation', 'Actions', 'State', 'Media', 'Objects']);
 
+  assert.equal(card.querySelectorAll('.semantic-icon-item').length, 15, 'action icons should be the bounded initial view');
+
+  const all = card.querySelector('[data-icon-category="All"]');
+  all.click();
+  await flush(window);
   const required = ['Arrow down', 'Arrow up', 'Back', 'Globe', 'Info', 'Players', 'Remove', 'Restart', 'Robot', 'Settings'];
   const labels = [...card.querySelectorAll('.semantic-icon-item small')].map((node) => node.textContent);
   assert.equal(labels.length, 60);
@@ -114,7 +119,7 @@ test('semantic icon matrix exposes common actions and missing-glyph behavior wit
 
   const status = card.querySelector('.semantic-icon-status');
   assert.match(status.textContent, /unavailable|icons/i);
-  assert.match(card.textContent, /Unsupported fonts or missing mappings render □/);
+  assert.match(card.textContent, /Unsupported fonts or missing semantic mappings render □/);
   assert.equal(card.querySelector('svg'), null);
 
   const actions = card.querySelector('[data-icon-category="Actions"]');
@@ -132,6 +137,10 @@ test('semantic icon matrix exposes common actions and missing-glyph behavior wit
   const html = await readFile(sourceFile, 'utf8');
   assert.doesNotMatch(html, /semantic-icons\//);
   assert.match(html, /glyph\.textContent = '□'/);
+  assert.match(html, /atlas:fontfamilychange/);
+  assert.match(html, /currentIconFontConfig/);
+  assert.doesNotMatch(html, /\.semantic-icon-matrix\{[^}]*overflow:auto/);
+  assert.doesNotMatch(html, /\.semantic-icon-matrix\{[^}]*max-height/);
   assert.match(html, /@fortawesome\/fontawesome-free@latest/);
   assert.match(html, /bootstrap-icons@latest/);
   assert.match(html, /remixicon@4\.9\.0/);

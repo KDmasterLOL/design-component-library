@@ -79,7 +79,7 @@ section{max-width:1500px;margin:34px auto}
 .axis-demo{--axis-weight:500;--axis-width:100;--axis-size:42}.axis-word{font-family:var(--grotesk);font-size:calc(var(--axis-size)*1px);font-weight:var(--axis-weight);font-stretch:calc(var(--axis-width)*1%);line-height:1;white-space:nowrap}.axis-controls{display:grid;gap:7px}.axis-controls label{display:grid;grid-template-columns:72px 1fr 42px;gap:8px;align-items:center;font:11px var(--mono)}.axis-controls input{width:100%}
 .spacing-demo p{margin:0;max-width:64ch;font-family:var(--serif);font-size:16px;line-height:1.55}.spacing-demo[data-spacing=stress] p{line-height:1.5;letter-spacing:.12em;word-spacing:.16em;margin-bottom:2em}.spacing-toggle{width:max-content;border:2px solid #111827;background:var(--yellow);padding:7px 10px;font-weight:800;cursor:pointer}
 .token-list{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:baseline}.token-list code{font:11px var(--mono);color:#64748b}.token-list b{font-size:14px}.token-list span{height:1px;background:#cbd5e1}
-.semantic-icon-widget{justify-content:flex-start;min-height:520px}.semantic-icon-toolbar{display:grid;grid-template-columns:minmax(190px,1fr) auto;gap:12px;align-items:end}.semantic-icon-toolbar label{display:grid;gap:5px;font:800 10px var(--mono);text-transform:uppercase}.semantic-icon-search{height:42px;border:2px solid #111827;background:white;color:#111827;padding:0 11px}.semantic-icon-status{display:inline-flex;min-height:42px;align-items:center;border:2px solid #111827;background:var(--yellow);padding:0 10px;font:800 10px var(--mono);text-transform:uppercase}.semantic-icon-categories{display:flex;flex-wrap:wrap;gap:7px}.semantic-icon-filter{min-height:34px;border:2px solid #111827;background:white;color:#111827;padding:0 9px;font:800 10px var(--mono);text-transform:uppercase;cursor:pointer}.semantic-icon-filter[aria-pressed=true]{background:var(--violet);box-shadow:2px 2px 0 #111827}.semantic-icon-matrix{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px;max-height:390px;overflow:auto;padding:2px}.semantic-icon-item{display:grid;place-items:center;min-height:86px;border:2px solid #111827;background:white;color:#111827;padding:9px 6px;cursor:pointer}.semantic-icon-item:hover,.semantic-icon-item:focus-visible{background:#eef9ff}.semantic-icon-item .semantic-icon-glyph{display:grid;place-items:center;min-width:34px;min-height:34px;font-size:29px;line-height:1}.semantic-icon-item small{margin-top:7px;font:800 9px var(--mono);text-align:center;text-transform:uppercase;color:#475569}.semantic-icon-empty{grid-column:1/-1;border:2px dashed #64748b;padding:30px;text-align:center;color:#64748b}.semantic-icon-widget[data-font-state=missing] .semantic-icon-status{background:#ffd2c8}.semantic-icon-widget[data-font-state=ready] .semantic-icon-status{background:var(--lime)}
+.semantic-icon-widget{justify-content:flex-start;min-height:0}.semantic-icon-toolbar{display:grid;grid-template-columns:minmax(190px,1fr) auto;gap:12px;align-items:end}.semantic-icon-toolbar label{display:grid;gap:5px;font:800 10px var(--mono);text-transform:uppercase}.semantic-icon-search{height:42px;border:2px solid #111827;background:white;color:#111827;padding:0 11px}.semantic-icon-status{display:inline-flex;min-height:42px;align-items:center;border:2px solid #111827;background:var(--yellow);padding:0 10px;font:800 10px var(--mono);text-transform:uppercase}.semantic-icon-categories{display:flex;flex-wrap:wrap;gap:7px}.semantic-icon-filter{min-height:34px;border:2px solid #111827;background:white;color:#111827;padding:0 9px;font:800 10px var(--mono);text-transform:uppercase;cursor:pointer}.semantic-icon-filter[aria-pressed=true]{background:var(--violet);box-shadow:2px 2px 0 #111827}.semantic-icon-matrix{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px;padding:2px}.semantic-icon-item{display:grid;place-items:center;min-height:86px;border:2px solid #111827;background:white;color:#111827;padding:9px 6px;cursor:pointer}.semantic-icon-item:hover,.semantic-icon-item:focus-visible{background:#eef9ff}.semantic-icon-item .semantic-icon-glyph{display:grid;place-items:center;min-width:34px;min-height:34px;font-size:29px;line-height:1}.semantic-icon-item small{margin-top:7px;font:800 9px var(--mono);text-align:center;text-transform:uppercase;color:#475569}.semantic-icon-empty{grid-column:1/-1;border:2px dashed #64748b;padding:30px;text-align:center;color:#64748b}.semantic-icon-widget[data-font-state=missing] .semantic-icon-status{background:#ffd2c8}.semantic-icon-widget[data-font-state=ready] .semantic-icon-status{background:var(--lime)}
 .material-symbols-rounded,.material-symbols-sharp{font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;font-feature-settings:'liga';-webkit-font-feature-settings:'liga';-webkit-font-smoothing:antialiased}.material-symbols-rounded{font-family:'Material Symbols Rounded'}.material-symbols-sharp{font-family:'Material Symbols Sharp'}
 footer{max-width:1500px;margin:40px auto 0;border:3px solid var(--line);background:#111827;color:white;padding:20px;font-size:13px;line-height:1.6}
 @media(max-width:720px){body{padding:18px}.grid{grid-template-columns:1fr}.icon-grid{grid-template-columns:repeat(4,1fr)}header.hero{padding:24px}}
@@ -395,7 +395,7 @@ footer{max-width:1500px;margin:40px auto 0;border:3px solid var(--line);backgrou
       <div class="stage" style="font-family:var(--ui)"><div class="ui-row"><button class="ui-button icon-label" aria-label="Open settings"><span class="icon-glyph" style="font-family:'Unavailable Icon Font'" aria-hidden="true">□</span> Settings</button><button class="ui-button secondary icon-label" aria-label="Open search"><span class="icon-glyph" style="font-family:'Unavailable Icon Font'" aria-hidden="true">□</span> Search</button></div><p class="type-caption">The visible square exposes missing font support instead of silently substituting another icon design.</p><p class="stack">icon font unavailable → □ · accessible text label remains</p></div>
     </article>
     <article class="card" data-tags="Typography, Icons, Icon font, Semantic, Actions, Interactive" data-name="Semantic action icon font matrix">
-      <div class="meta"><h2>65. Semantic action icon font matrix</h2><p>Compare common semantic actions across icon-only font families. Includes the supplied arrow down, arrow up, back, globe, info, players, remove, restart, robot, and settings actions plus an expanded UI action set.</p><span class="tag">Semantic icon widget</span></div>
+      <div class="meta"><h2>65. Semantic action icon font matrix</h2><p>Enter one icon-font family in the atlas workbench and compare it across common semantic actions. Includes arrow down, arrow up, back, globe, info, players, remove, restart, robot, settings, and an expanded UI action set.</p><span class="tag">Semantic icon widget</span></div>
       <div class="stage semantic-icon-widget" data-font-state="loading">
         <div class="semantic-icon-toolbar">
           <label>Search semantic actions<input class="semantic-icon-search" type="search" placeholder="Search icons…" autocomplete="off"></label>
@@ -403,7 +403,7 @@ footer{max-width:1500px;margin:40px auto 0;border:3px solid var(--line);backgrou
         </div>
         <div class="semantic-icon-categories" role="group" aria-label="Semantic icon categories"></div>
         <div class="semantic-icon-matrix" role="list" aria-label="Semantic action icons"></div>
-        <p class="stack">Only icon-font families are selectable. Unsupported fonts or missing mappings render □ by design.</p>
+        <p class="stack">The typed family is applied only to glyphs. Unsupported fonts or missing semantic mappings render □ by design.</p>
       </div>
     </article>
   </div>
@@ -415,14 +415,14 @@ footer{max-width:1500px;margin:40px auto 0;border:3px solid var(--line);backgrou
 
 <script>
 (() => {
-  const iconFontConfigs = {
-    'material-symbols': { label:'Material Symbols Rounded', families:['Material Symbols Rounded'], key:'material', mode:'ligature', classes:['material-symbols-rounded'] },
-    'font-awesome': { label:'Font Awesome Free', families:['Font Awesome 7 Free','Font Awesome 6 Free'], key:'fa', mode:'class', classes:['fa-solid'] },
-    'bootstrap-icons': { label:'Bootstrap Icons', families:['bootstrap-icons'], key:'bi', mode:'class', classes:['bi'] },
-    'remix-icons': { label:'Remix Icon', families:['remixicon'], key:'ri', mode:'class', classes:[] },
-    'phosphor-icons': { label:'Phosphor Icons', families:['Phosphor','Phosphor-Regular'], key:'ph', mode:'class', classes:['ph'] },
-    'tabler-icons': { label:'Tabler Icons', families:['tabler-icons'], key:'ti', mode:'class', classes:['ti'] }
-  };
+  const iconFontConfigs = [
+    { label:'Material Symbols Rounded', families:['Material Symbols Rounded'], aliases:['material symbols rounded','material symbols'], key:'material', mode:'ligature', classes:['material-symbols-rounded'] },
+    { label:'Font Awesome Free', families:['Font Awesome 7 Free','Font Awesome 6 Free'], aliases:['font awesome 7 free','font awesome 6 free','font awesome free'], key:'fa', mode:'class', classes:['fa-solid'] },
+    { label:'Bootstrap Icons', families:['bootstrap-icons'], aliases:['bootstrap-icons','bootstrap icons'], key:'bi', mode:'class', classes:['bi'] },
+    { label:'Remix Icon', families:['remixicon'], aliases:['remixicon','remix icon'], key:'ri', mode:'class', classes:[] },
+    { label:'Phosphor Icons', families:['Phosphor','Phosphor-Regular'], aliases:['phosphor','phosphor-regular','phosphor icons'], key:'ph', mode:'class', classes:['ph'] },
+    { label:'Tabler Icons', families:['tabler-icons'], aliases:['tabler-icons','tabler icons'], key:'ti', mode:'class', classes:['ti'] }
+  ];
 
   const semanticIcons = `
 arrow-down|Arrow down|Navigation|arrow_downward|arrow-down|arrow-down|arrow-down-line|arrow-down|arrow-down
@@ -490,13 +490,30 @@ cart|Cart|Objects|shopping_cart|cart-shopping|cart|shopping-cart-line|shopping-c
     return { id,label,category,material,fa,bi,ri,ph,ti };
   });
 
-  let semanticCategory = 'All';
+  let semanticCategory = 'Actions';
   let semanticQuery = '';
   let semanticRenderToken = 0;
 
-  function currentIconFont() {
-    const id = document.documentElement.dataset.atlasFont;
-    return iconFontConfigs[id] ? id : 'material-symbols';
+  function normalizeFamily(value) {
+    return String(value || '')
+      .split(',')[0]
+      .replace(/^['"]|['"]$/g, '')
+      .trim();
+  }
+
+  function currentIconFontConfig() {
+    const cssValue = getComputedStyle(document.documentElement)
+      .getPropertyValue('--atlas-custom-font-family');
+    const family = normalizeFamily(cssValue) || 'Material Symbols Rounded';
+    const normalized = family.toLowerCase();
+    return iconFontConfigs.find((config) => config.aliases.includes(normalized)) ?? {
+      label: family,
+      families: [family],
+      aliases: [normalized],
+      key: null,
+      mode: 'unknown',
+      classes: []
+    };
   }
 
   async function iconFontAvailable(config) {
@@ -553,8 +570,7 @@ cart|Cart|Objects|shopping_cart|cart-shopping|cart|shopping-cart-line|shopping-c
     if (!stage || !grid || !status) return;
 
     const token = ++semanticRenderToken;
-    const fontId = currentIconFont();
-    const config = iconFontConfigs[fontId];
+    const config = currentIconFontConfig();
     stage.dataset.fontState = 'loading';
     status.textContent = `Checking ${config.label}…`;
     const available = await iconFontAvailable(config);
@@ -604,6 +620,7 @@ cart|Cart|Objects|shopping_cart|cart-shopping|cart|shopping-cart-line|shopping-c
   renderSemanticCategories();
   renderSemanticIcons();
   document.addEventListener('atlas:fontchange', renderSemanticIcons);
+  document.addEventListener('atlas:fontfamilychange', renderSemanticIcons);
   window.addEventListener('load', renderSemanticIcons);
   document.fonts?.addEventListener?.('loadingdone', renderSemanticIcons);
 
