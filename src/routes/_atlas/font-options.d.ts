@@ -24,6 +24,9 @@ export type ComponentFontId =
   | 'math'
   | 'symbols'
   | 'emoji'
+  | 'emoji-noto'
+  | 'emoji-segoe'
+  | 'emoji-apple'
   | 'material-symbols'
   | 'fluent-icons'
   | 'apple-symbols'
@@ -39,6 +42,9 @@ export type SiteFontId = Exclude<
   | 'math'
   | 'symbols'
   | 'emoji'
+  | 'emoji-noto'
+  | 'emoji-segoe'
+  | 'emoji-apple'
   | 'material-symbols'
   | 'fluent-icons'
   | 'apple-symbols'
@@ -49,22 +55,33 @@ export type SiteFontId = Exclude<
   | 'tabler-icons'
 >;
 
-export type FontKind = 'variant' | 'text' | 'code' | 'data' | 'multilingual' | 'math' | 'symbol' | 'emoji';
-export type FontWorkbenchTarget = 'preview' | 'glyphs' | 'math' | 'emoji';
+export type FontKind =
+  | 'variant'
+  | 'text'
+  | 'code'
+  | 'data'
+  | 'multilingual'
+  | 'math'
+  | 'symbol'
+  | 'emoji';
 
-export type FontUsageRole = {
+export type FontWorkbenchTarget = 'variant' | 'preview' | 'glyphs' | 'math' | 'emoji';
+export type FontWorkbenchKind = 'native' | 'roles' | 'single';
+
+export type FontWorkbenchRole = {
+  id: string;
   label: string;
-  family: string;
-  usesInput?: boolean;
+  description: string;
+  selector: string;
+  optionIds: ComponentFontId[];
+  defaultId: ComponentFontId;
 };
 
 export type FontWorkbench = {
-  defaultFont: string;
-  target: FontWorkbenchTarget;
-  targetLabel: string;
-  usage: string;
-  selector: string;
-  roles: FontUsageRole[];
+  kind: FontWorkbenchKind;
+  title: string;
+  description: string;
+  roles: FontWorkbenchRole[];
 };
 
 export type FontOption = {
@@ -93,9 +110,7 @@ export function fontOptionsForSpecimen(specimen: {
 export function normalizeFontFamilyName(value: unknown, fallback?: string): string;
 export function cssFontFamilyValue(value: unknown, fallback?: string): string;
 export function fontWorkbenchForSpecimen(specimen: {
-  family?: string;
-  title?: string;
-  tags?: string[];
+  typographyWorkbench?: string | null;
 }): FontWorkbench;
 export function applySiteFont(document: Document, fontId: SiteFontId): void;
 export const COMPONENT_FONT_STYLE: string;

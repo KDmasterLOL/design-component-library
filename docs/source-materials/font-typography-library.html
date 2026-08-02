@@ -142,7 +142,7 @@ footer{max-width:1500px;margin:40px auto 0;border:3px solid var(--line);backgrou
 <section>
   <div class="section-head"><div><h2>02 · Type scales and tokens</h2><p>Reusable role tokens are more stable than selecting arbitrary sizes for every page. Productive scales prioritize tasks; expressive scales create larger brand moments.</p></div></div>
   <div class="grid">
-    <article class="card" data-tags="Typography, Type scale, Productive, Product UI" data-name="Productive UI type scale">
+    <article class="card" data-atlas-widget data-atlas-workbench="ui-scale" data-tags="Typography, Type scale, Productive, Product UI" data-name="Productive UI type scale">
       <div class="meta"><h2>11. Productive UI type scale</h2><p>A compact role scale for task-oriented products, dense interfaces, and repeated components.</p><span class="tag">Productive</span></div>
       <div class="stage scale" style="font-family:var(--grotesk)"><span><b style="font-size:28px">Page title</b><code>28 / 1.2 / 650</code></span><span><b style="font-size:20px">Section heading</b><code>20 / 1.3 / 650</code></span><span><b style="font-size:16px">Body</b><code>16 / 1.5 / 400</code></span><span><b style="font-size:14px">Compact body</b><code>14 / 1.45 / 400</code></span><span><b style="font-size:12px">Label</b><code>12 / 1.3 / 600</code></span></div>
     </article>
@@ -184,7 +184,7 @@ footer{max-width:1500px;margin:40px auto 0;border:3px solid var(--line);backgrou
       <div class="meta"><h2>19. Readable measure and rhythm</h2><p>A visual comparison showing why long lines and tight leading make continuous reading harder.</p><span class="tag">Measure</span></div>
       <div class="stage"><div style="display:grid;gap:13px"><div style="max-width:62ch;font-family:var(--serif);font-size:16px;line-height:1.65"><b>Controlled measure</b> keeps the next line easy to locate and leaves enough vertical rhythm for sustained reading.</div><div style="font-family:var(--serif);font-size:14px;line-height:1.2;color:#64748b"><b>Over-dense measure</b> stretches across the entire available surface with tight leading, which may save space but weakens scanability and reading comfort.</div></div></div>
     </article>
-    <article class="card" data-tags="Typography, Pairing, Prose, Sans serif, Serif" data-name="Sans and serif pairing">
+    <article class="card" data-atlas-widget data-atlas-workbench="editorial-pairing" data-tags="Typography, Pairing, Prose, Sans serif, Serif" data-name="Sans and serif pairing">
       <div class="meta"><h2>20. Sans + serif pairing</h2><p>Use the sans family for navigation and metadata; use the serif family for narrative body and editorial display.</p><span class="tag">Pairing</span></div>
       <div class="stage"><p style="font:750 12px var(--grotesk);text-transform:uppercase;letter-spacing:.1em">Research note · typography systems</p><p style="font:700 36px/1.05 var(--serif);letter-spacing:-.035em">Structure first, character second.</p><p style="font:16px/1.65 var(--serif)">Pairings work when roles are explicit and the families share compatible proportions.</p></div>
     </article>
@@ -222,7 +222,7 @@ footer{max-width:1500px;margin:40px auto 0;border:3px solid var(--line);backgrou
       <div class="meta"><h2>27. Tabs, chips, and badges</h2><p>Compact label roles separate navigation, filters, and status metadata without using one uppercase style everywhere.</p><span class="tag">Compact UI</span></div>
       <div class="stage" style="font-family:var(--grotesk)"><div class="ui-row"><span class="type-chip" style="background:var(--yellow)">Selected tab</span><span class="type-chip">Filter chip</span><span class="type-chip" style="font-size:10px;letter-spacing:.06em;background:var(--pink)">Beta</span><span class="type-chip" style="font-size:10px;background:var(--lime)">Active</span></div></div>
     </article>
-    <article class="card" data-tags="Typography, Component, Table, Data" data-name="Table and dense data">
+    <article class="card" data-atlas-widget data-atlas-workbench="data-table" data-tags="Typography, Component, Table, Data" data-name="Table and dense data">
       <div class="meta"><h2>28. Table and dense data</h2><p>Compact rows, small but explicit headers, and tabular numerals for values that must align vertically.</p><span class="tag">Data table</span></div>
       <div class="stage" style="font-family:var(--grotesk)"><table class="table-demo"><thead><tr><th>Service</th><th>Latency</th><th>Errors</th></tr></thead><tbody><tr><td>Search</td><td>128 ms</td><td>0.12%</td></tr><tr><td>Storage</td><td>84 ms</td><td>0.03%</td></tr><tr><td>Billing</td><td>203 ms</td><td>0.48%</td></tr></tbody></table></div>
     </article>
@@ -234,7 +234,7 @@ footer{max-width:1500px;margin:40px auto 0;border:3px solid var(--line);backgrou
       <div class="meta"><h2>30. Status and alert typography</h2><p>Status combines icon, text, and boundary so meaning survives low saturation and color-vision differences.</p><span class="tag">Status</span></div>
       <div class="stage" style="font-family:var(--humanist)"><div class="status-row"><span class="status ok"><span aria-hidden="true">✓</span> Available</span><span class="status warn"><span aria-hidden="true">!</span> Needs review</span><span class="status bad"><span aria-hidden="true">×</span> Failed</span></div><p class="type-caption">Use sentence case and write the actual state, not only an icon.</p></div>
     </article>
-    <article class="card" data-tags="Typography, Component, Code, Keyboard" data-name="Code keyboard and output">
+    <article class="card" data-atlas-widget data-atlas-workbench="code-ui" data-tags="Typography, Component, Code, Keyboard" data-name="Code keyboard and output">
       <div class="meta"><h2>31. Code, keyboard, and output</h2><p>Monospace roles distinguish executable code, keyboard input, variables, and machine output.</p><span class="tag">Technical</span></div>
       <div class="stage dark"><div class="code-demo"><span style="color:#ff7b72">const</span> theme = <span style="color:#a5d6ff">'dark'</span>;<br><br>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to open commands.</div></div>
     </article>
@@ -274,11 +274,11 @@ footer{max-width:1500px;margin:40px auto 0;border:3px solid var(--line);backgrou
 <section>
   <div class="section-head"><div><h2>06 · Interactive typography tests</h2><p>Use controls to test typography as a responsive system rather than a static screenshot.</p></div></div>
   <div class="grid">
-    <article class="card" data-tags="Typography, Variable font, Interactive, Axes" data-name="Variable font axes playground">
+    <article class="card" data-atlas-widget data-atlas-workbench="native" data-tags="Typography, Variable font, Interactive, Axes" data-name="Variable font axes playground">
       <div class="meta"><h2>38. Variable font axes playground</h2><p>Weight, width, and size controls demonstrate the registered axes commonly available in variable fonts.</p><span class="tag">Axes</span></div>
       <div class="stage axis-demo"><p class="axis-word">Responsive typography</p><div class="axis-controls"><label>Weight<input type="range" min="200" max="900" value="500" data-axis="weight"><output>500</output></label><label>Width<input type="range" min="70" max="125" value="100" data-axis="width"><output>100</output></label><label>Size<input type="range" min="24" max="64" value="42" data-axis="size"><output>42</output></label></div><p class="stack">Prefer font-weight, font-stretch, and font-optical-sizing; use font-variation-settings for axes without dedicated properties.</p></div>
     </article>
-    <article class="card" data-tags="Typography, Accessible, Text spacing, Interactive" data-name="Text spacing stress test">
+    <article class="card" data-atlas-widget data-atlas-workbench="native" data-tags="Typography, Accessible, Text spacing, Interactive" data-name="Text spacing stress test">
       <div class="meta"><h2>39. Text-spacing stress test</h2><p>Applies expanded line, letter, word, and paragraph spacing to verify content does not clip or overlap.</p><span class="tag">WCAG test</span></div>
       <div class="stage spacing-demo" data-spacing="default"><button type="button" class="spacing-toggle" aria-pressed="false">Apply spacing stress</button><p>Components must tolerate user-controlled text spacing. Fixed-height cards, tightly packed buttons, and clipped labels often fail this test even when the default layout looks correct.</p></div>
     </article>
@@ -344,7 +344,7 @@ footer{max-width:1500px;margin:40px auto 0;border:3px solid var(--line);backgrou
       <div class="meta"><h2>53. Arabic interface fallback</h2><p>Arabic-capable fonts with suitable Latin companions and right-to-left layout support.</p><span class="tag">Arabic</span></div>
       <div class="stage" style="font-family:var(--arabic)"><p class="type-title" dir="rtl" lang="ar" style="font-size:34px;font-weight:700">نظام الطباعة للواجهات</p><p class="type-sample" dir="rtl" lang="ar">يجب اختبار الارتفاع والمسافات واتجاه النص مع المحتوى الحقيقي.</p><p class="stack">"Noto Sans Arabic", "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif</p></div>
     </article>
-    <article class="card" data-tags="Typography, Font family, Emoji, Communication" data-name="Color emoji stack">
+    <article class="card" data-atlas-widget data-atlas-workbench="emoji" data-tags="Typography, Font family, Emoji, Communication" data-name="Color emoji stack">
       <div class="meta"><h2>54. Color emoji stack</h2><p>Platform color emoji for reactions, communication, and expressive status—not for critical unlabeled controls.</p><span class="tag">Emoji</span></div>
       <div class="stage" style="font-family:var(--emoji)"><p class="emoji-glyph" style="font-size:40px;line-height:1.2">🚀 ✅ ⚠️ 🎛️ 🌙 ☀️</p><p class="type-sample" style="font-family:var(--ui)">Pair emoji with text when the state matters.</p><p class="stack">"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", emoji</p></div>
     </article>
@@ -394,8 +394,8 @@ footer{max-width:1500px;margin:40px auto 0;border:3px solid var(--line);backgrou
       <div class="meta"><h2>64. Icon-font missing-glyph behavior</h2><p>Private-use icon fonts intentionally show a missing-glyph square when the selected font or semantic mapping is unavailable.</p><span class="tag">Missing glyph</span></div>
       <div class="stage" style="font-family:var(--ui)"><div class="ui-row"><button class="ui-button icon-label" aria-label="Open settings"><span class="icon-glyph" style="font-family:'Unavailable Icon Font'" aria-hidden="true">□</span> Settings</button><button class="ui-button secondary icon-label" aria-label="Open search"><span class="icon-glyph" style="font-family:'Unavailable Icon Font'" aria-hidden="true">□</span> Search</button></div><p class="type-caption">The visible square exposes missing font support instead of silently substituting another icon design.</p><p class="stack">icon font unavailable → □ · accessible text label remains</p></div>
     </article>
-    <article class="card" data-tags="Typography, Icons, Icon font, Semantic, Actions, Interactive" data-name="Semantic action icon font matrix">
-      <div class="meta"><h2>65. Semantic action icon font matrix</h2><p>Enter one icon-font family in the atlas workbench and compare it across common semantic actions. Includes arrow down, arrow up, back, globe, info, players, remove, restart, robot, settings, and an expanded UI action set.</p><span class="tag">Semantic icon widget</span></div>
+    <article class="card" data-atlas-widget data-atlas-workbench="icons" data-tags="Typography, Icons, Icon font, Semantic, Actions, Interactive" data-name="Semantic action icon font matrix">
+      <div class="meta"><h2>65. Semantic action icon font matrix</h2><p>Select one compatible icon-font family from the atlas grid and compare it across common semantic actions. Includes arrow down, arrow up, back, globe, info, players, remove, restart, robot, settings, and an expanded UI action set.</p><span class="tag">Semantic icon widget</span></div>
       <div class="stage semantic-icon-widget" data-font-state="loading">
         <div class="semantic-icon-toolbar">
           <label>Search semantic actions<input class="semantic-icon-search" type="search" placeholder="Search icons…" autocomplete="off"></label>
@@ -403,7 +403,7 @@ footer{max-width:1500px;margin:40px auto 0;border:3px solid var(--line);backgrou
         </div>
         <div class="semantic-icon-categories" role="group" aria-label="Semantic icon categories"></div>
         <div class="semantic-icon-matrix" role="list" aria-label="Semantic action icons"></div>
-        <p class="stack">The typed family is applied only to glyphs. Unsupported fonts or missing semantic mappings render □ by design.</p>
+        <p class="stack">The selected family is applied only to glyphs. Unsupported fonts or missing semantic mappings render □ by design.</p>
       </div>
     </article>
   </div>

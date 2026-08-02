@@ -28,6 +28,7 @@ export type CatalogSpecimen = {
   shape: 'free' | 'pill' | 'circle' | 'square';
   variants: ComponentVariantOption[];
   supportsAvailability: boolean;
+  typographyWorkbench?: string | null;
   searchText: string;
 };
 
@@ -103,6 +104,7 @@ export function extractSpecimens(
       shape,
       variants,
       supportsAvailability,
+      typographyWorkbench: item.dataset.atlasWorkbench ?? null,
       searchText: normalizeWhitespace(`${title} ${description} ${tags.join(' ')} ${rawSearch} ${section}`.toLowerCase())
     }];
   });

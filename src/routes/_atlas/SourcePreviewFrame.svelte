@@ -5,6 +5,12 @@
   import type { ComponentFontId, FontWorkbenchTarget } from './font-options.js';
   import type { ComponentVariantId } from './component-variants.js';
 
+  type FontAssignment = {
+    roleId?: string;
+    selector: string;
+    family: string;
+  };
+
   let {
     srcdoc,
     title,
@@ -14,6 +20,7 @@
     fontId = 'variant',
     fontFamily = '',
     fontTarget = 'preview',
+    fontAssignments = [],
     unavailable = false
   }: {
     srcdoc: string;
@@ -24,6 +31,7 @@
     fontId?: ComponentFontId;
     fontFamily?: string;
     fontTarget?: FontWorkbenchTarget;
+    fontAssignments?: FontAssignment[];
     unavailable?: boolean;
   } = $props();
 
@@ -45,6 +53,7 @@
     fontId;
     fontFamily;
     fontTarget;
+    fontAssignments;
     unavailable;
     applyPreviewState();
   });
@@ -101,17 +110,40 @@
     resizeAnimationFrame = requestAnimationFrame(measureFrame);
   }
 
+  function applyFontAssignments(doc: Document): string {
+    const styleSelector = 'style[data-atlas-font-workbench]';
+    let style = doc.querySelector<HTMLStyleElement>(styleSelector);
+    const css = fontAssignments
+      .map((assignment) => `${assignment.selector} { font-family: ${assignment.family} !important; }`)
+      .join('\n');
+
+    if (!css) {
+      style?.remove();
+    } else {
+      if (!style) {
+        style = doc.createElement('style');
+        style.dataset.atlasFontWorkbench = '';
+        doc.head.append(style);
+      }
+      style.textContent = css;
+    }
+
+    return fontAssignments[0]?.family ?? fontFamily;
+  }
+
   function applyPreviewState(): void {
     const doc = frame?.contentDocument;
     if (!doc) return;
 
+    const primaryFontFamily = applyFontAssignments(doc);
     doc.documentElement.dataset.atlasVariant = variantId;
     doc.documentElement.dataset.atlasColorMode = colorMode;
     doc.documentElement.dataset.atlasFont = fontId;
     doc.documentElement.dataset.atlasFontTarget = fontTarget;
-    doc.documentElement.dataset.atlasCustomFont = String(Boolean(fontFamily));
-    if (fontFamily) {
-      doc.documentElement.style.setProperty('--atlas-custom-font-family', fontFamily);
+    doc.documentElement.dataset.atlasCustomFont = String(Boolean(primaryFontFamily));
+    doc.documentElement.dataset.atlasFontWorkbench = String(fontAssignments.length > 0);
+    if (primaryFontFamily) {
+      doc.documentElement.style.setProperty('--atlas-custom-font-family', primaryFontFamily);
     } else {
       doc.documentElement.style.removeProperty('--atlas-custom-font-family');
     }
@@ -120,7 +152,9 @@
     doc.dispatchEvent(new CustomEvent('atlas:colormodechange', { detail: { colorMode } }));
     doc.dispatchEvent(new CustomEvent('atlas:fontchange', { detail: { fontId } }));
     doc.dispatchEvent(
-      new CustomEvent('atlas:fontfamilychange', { detail: { fontFamily, fontTarget } })
+      new CustomEvent('atlas:fontfamilychange', {
+        detail: { fontFamily: primaryFontFamily, fontTarget, fontAssignments }
+      })
     );
     doc.dispatchEvent(
       new CustomEvent('atlas:availabilitychange', { detail: { unavailable } })

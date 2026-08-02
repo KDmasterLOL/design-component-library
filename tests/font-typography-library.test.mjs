@@ -28,53 +28,43 @@ async function flush(window) {
   await new Promise((resolve) => window.setTimeout(resolve, 0));
 }
 
-test('font and typography library exposes sixty-five role-based specimens', async () => {
+test('font source keeps its reference material but curates eight unique atlas widgets', async () => {
   const window = await loadLibrary();
   const { document } = window;
-  const cards = [...document.querySelectorAll('article.card')];
+  const sourceCards = [...document.querySelectorAll('article.card')];
+  const atlasWidgets = [...document.querySelectorAll('article.card[data-atlas-widget]')];
 
-  assert.equal(cards.length, 65);
-  assert.ok(cards.every((card) => card.dataset.tags?.trim()), 'every typography specimen needs tags');
-  assert.ok(cards.every((card) => card.dataset.name?.trim()), 'every typography specimen needs a stable name');
-  assert.ok(cards.every((card) => card.querySelector('.stage')), 'every typography specimen needs a preview stage');
+  assert.equal(sourceCards.length, 65, 'the full source reference should remain available');
+  assert.equal(atlasWidgets.length, 8, 'the atlas should expose only the purpose-built widgets');
+  assert.ok(sourceCards.every((card) => card.dataset.tags?.trim()), 'every source specimen needs tags');
+  assert.ok(sourceCards.every((card) => card.dataset.name?.trim()), 'every source specimen needs a stable name');
+  assert.ok(atlasWidgets.every((card) => card.dataset.atlasWorkbench?.trim()));
 
-  const names = cards.map((card) => card.dataset.name);
-  for (const required of [
-    'System UI sans',
-    'Long form article prose',
-    'Button and action labels',
-    'Dashboard numerals',
-    'Sun moon and system theme icons',
-    'Variable font axes playground',
-    'Text spacing stress test',
-    'Accessible sans',
-    'Coding monospace',
-    'Mathematics font',
-    'Unicode symbol fallback stack',
-    'Material Symbols Rounded',
-    'Segoe Fluent Icons',
-    'Apple Symbols and SF Symbols',
-    'Font Awesome webfont',
-    'Bootstrap Icons font',
-    'Semantic action icon font matrix'
-  ]) {
-    assert.ok(names.includes(required), `missing ${required}`);
-  }
+  assert.deepEqual(
+    atlasWidgets.map((card) => card.dataset.name),
+    [
+      'Productive UI type scale',
+      'Sans and serif pairing',
+      'Table and dense data',
+      'Code keyboard and output',
+      'Variable font axes playground',
+      'Text spacing stress test',
+      'Color emoji stack',
+      'Semantic action icon font matrix'
+    ]
+  );
+
+  assert.deepEqual(
+    atlasWidgets.map((card) => card.dataset.atlasWorkbench),
+    ['ui-scale', 'editorial-pairing', 'data-table', 'code-ui', 'native', 'native', 'emoji', 'icons']
+  );
 
   await window.happyDOM.abort();
 });
 
-test('typography library theme icons and accessibility controls are interactive', async () => {
+test('selected native typography widgets retain their own focused interactions', async () => {
   const window = await loadLibrary();
   const { document } = window;
-
-  const themeCard = document.querySelector('[data-name="Sun moon and system theme icons"]');
-  const themeStage = themeCard.querySelector('.theme-stage');
-  const darkButton = themeCard.querySelector('[data-theme-choice="dark"]');
-  darkButton.click();
-  await flush(window);
-  assert.equal(themeStage.dataset.fontTheme, 'dark');
-  assert.equal(darkButton.getAttribute('aria-pressed'), 'true');
 
   const spacingCard = document.querySelector('[data-name="Text spacing stress test"]');
   const spacingStage = spacingCard.querySelector('.spacing-demo');
@@ -150,7 +140,7 @@ test('semantic icon matrix exposes common actions and missing-glyph behavior wit
   await window.happyDOM.abort();
 });
 
-test('font source library is registered as a typography family', async () => {
+test('font source library registers only marked typography widgets', async () => {
   const sourceMaterials = await readFile(
     path.join(projectRoot, 'src/routes/_atlas/source-materials.ts'),
     'utf8'
@@ -162,7 +152,8 @@ test('font source library is registered as a typography family', async () => {
 
   assert.match(sourceMaterials, /slug: 'fonts-typography'/);
   assert.match(sourceMaterials, /font-typography-library\.html/);
-  assert.match(sourceMaterials, /Sixty-five role-based font/);
+  assert.match(sourceMaterials, /Eight purpose-built typography widgets/);
+  assert.match(sourceMaterials, /article\.card\[data-atlas-widget\]/);
   assert.equal(componentFamilyForLibrary('fonts-typography'), 'typography');
   assert.match(comprehensiveStyles, /data-atlas-family="typography"/);
 });

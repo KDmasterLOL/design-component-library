@@ -4,9 +4,9 @@
   import { colorModeCssFor, type ComponentColorMode } from './component-color-mode.js';
   import type { ComponentVariantId } from './component-variants.js';
   import {
-    cssFontFamilyValue,
+    fontOption,
     fontWorkbenchForSpecimen,
-    normalizeFontFamilyName
+    type ComponentFontId
   } from './font-options.js';
   import type { CatalogSpecimen } from './source-atlas';
   import SourcePreviewFrame from './SourcePreviewFrame.svelte';
@@ -24,8 +24,7 @@
   let copied = $state<'html' | 'css' | null>(null);
   let selectedVariantId = $state<ComponentVariantId>('original');
   let colorMode = $state<ComponentColorMode>('light');
-  let customFontName = $state('');
-  let initializedFontSpecimenId = $state('');
+  let fontSelections = $state<Record<string, ComponentFontId>>({});
   let unavailable = $state(false);
 
   const isTypographyLibrary = $derived(specimen.family === 'typography');
@@ -36,18 +35,18 @@
     isTypographyLibrary ? 'original' : (selectedVariant?.id ?? 'original')
   );
   const fontWorkbench = $derived(fontWorkbenchForSpecimen(specimen));
-  const effectiveFontName = $derived(
-    normalizeFontFamilyName(customFontName, fontWorkbench.defaultFont)
-  );
-  const effectiveFontCss = $derived(
-    isTypographyLibrary ? cssFontFamilyValue(effectiveFontName, fontWorkbench.defaultFont) : ''
-  );
-
-  $effect(() => {
-    if (!isTypographyLibrary || initializedFontSpecimenId === specimen.id) return;
-    customFontName = fontWorkbench.defaultFont;
-    initializedFontSpecimenId = specimen.id;
+  const fontAssignments = $derived.by(() => {
+    if (!isTypographyLibrary) return [];
+    return fontWorkbench.roles.map((role) => {
+      const selectedId = fontSelections[selectionKey(role.id)] ?? role.defaultId;
+      return {
+        roleId: role.id,
+        selector: role.selector,
+        family: fontOption(selectedId).stack
+      };
+    });
   });
+
   const visibleSource = $derived.by(() => {
     if (activeTab === 'html') return specimen.html;
 
@@ -57,8 +56,12 @@
     }
     const modeCss = colorModeCssFor(specimen.family, colorMode);
     if (modeCss) chunks.push(`/* Atlas color mode: Dark */\n${modeCss}`);
-    if (isTypographyLibrary && effectiveFontCss) {
-      chunks.push(`/* Atlas typography workbench: ${effectiveFontName} */\n${fontWorkbench.selector} { font-family: ${effectiveFontCss}; }`);
+    if (isTypographyLibrary && fontAssignments.length > 0) {
+      chunks.push(
+        `/* Atlas typography role selections */\n${fontAssignments
+          .map((assignment) => `${assignment.selector} { font-family: ${assignment.family}; }`)
+          .join('\n')}`
+      );
     }
     return chunks.filter(Boolean).join('\n\n');
   });
@@ -73,6 +76,14 @@
       'bg-[#ffb86c]'
     ];
     return styles[index % styles.length];
+  }
+
+  function selectionKey(roleId: string): string {
+    return `${specimen.id}:${roleId}`;
+  }
+
+  function selectFont(roleId: string, fontId: ComponentFontId): void {
+    fontSelections = { ...fontSelections, [selectionKey(roleId)]: fontId };
   }
 
   async function copySource(kind: 'html' | 'css'): Promise<void> {
@@ -102,7 +113,7 @@
     <p class="text-sm leading-6 text-ink-600">{specimen.description}</p>
 
     <div class="flex flex-wrap gap-2" aria-label="Component tags">
-      {#each specimen.tags as tag, index}
+      {#each specimen.tags as tag, index (`${tag}-${index}`)}
         <span class={`inline-flex items-center gap-1 border-2 border-ink-950 px-2 py-1 text-[0.66rem] font-black tracking-[0.04em] uppercase shadow-[2px_2px_0_#07111f] ${tagClass(index)}`}>
           {#if index === 0}<Tags class="size-3" aria-hidden="true" />{/if}
           {tag}
@@ -136,7 +147,7 @@
         </summary>
 
         <div class="specimen-variant-grid grid gap-2 overflow-y-auto px-3 pb-3" aria-label={`${specimen.title} design variants`}>
-          {#each specimen.variants as variant}
+          {#each specimen.variants as variant (variant.id)}
             <button
               type="button"
               onclick={() => (selectedVariantId = variant.id)}
@@ -156,89 +167,91 @@
       </details>
     {/if}
 
-    {#if isTypographyLibrary}
+    {#if isTypographyLibrary && fontWorkbench.kind !== 'native'}
       <div class="specimen-font-panel border-[3px] border-ink-950 bg-[#eef4ff] p-3 shadow-[4px_4px_0_#07111f]">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div class="min-w-0">
-            <h4 class="flex items-center gap-2 text-xs font-black uppercase">
-              <Type class="size-4" aria-hidden="true" /> Font usage workbench
-            </h4>
-            <p class="mt-1 max-w-2xl text-[0.68rem] leading-5 font-semibold text-ink-500">
-              Enter one font family. The preview demonstrates where it is applied and which companion families suit the remaining interface roles.
-            </p>
-          </div>
-          <span class="border-2 border-ink-950 bg-[#ffef5c] px-2 py-1 font-mono text-[0.62rem] font-black uppercase text-ink-950">
-            {fontWorkbench.targetLabel}
-          </span>
+        <div class="min-w-0">
+          <h4 class="flex items-center gap-2 text-xs font-black uppercase">
+            <Type class="size-4" aria-hidden="true" /> {fontWorkbench.title}
+          </h4>
+          <p class="mt-1 max-w-2xl text-[0.68rem] leading-5 font-semibold text-ink-500">
+            {fontWorkbench.description}
+          </p>
         </div>
 
-        <label class="mt-3 grid gap-1.5 text-[0.65rem] font-black uppercase" for={`font-family-${specimen.id}`}>
-          Font family
-          <input
-            id={`font-family-${specimen.id}`}
-            type="text"
-            value={customFontName}
-            oninput={(event) => (customFontName = (event.currentTarget as HTMLInputElement).value)}
-            placeholder={fontWorkbench.defaultFont}
-            spellcheck="false"
-            autocomplete="off"
-            class="min-h-11 w-full border-[3px] border-ink-950 bg-white px-3 font-mono text-sm font-semibold normal-case text-ink-950 outline-none"
-            aria-describedby={`font-usage-${specimen.id}`}
-          />
-        </label>
-
-        <div id={`font-usage-${specimen.id}`} class="mt-3 border-2 border-ink-950 bg-white p-3">
-          <p class="text-[0.7rem] leading-5 font-semibold text-ink-600">{fontWorkbench.usage}</p>
-          <div class="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4" aria-label={`${specimen.title} interface font roles`}>
-            {#each fontWorkbench.roles as role}
-              <div class={`min-w-0 border-2 border-ink-950 p-2 ${role.usesInput ? 'bg-[#8be9ff]' : 'bg-[#fff7df]'}`}>
-                <span class="block text-[0.58rem] font-black tracking-[0.05em] text-ink-500 uppercase">{role.label}</span>
-                <strong
-                  class="mt-1 block truncate text-sm"
-                  style={role.usesInput ? `font-family:${effectiveFontCss}` : undefined}
-                  title={role.usesInput ? effectiveFontName : role.family}
-                >
-                  {role.usesInput ? effectiveFontName : role.family}
-                </strong>
+        <div class={`mt-3 grid gap-2 ${fontWorkbench.roles.length > 1 ? 'xl:grid-cols-2' : ''}`}>
+          {#each fontWorkbench.roles as role (role.id)}
+            <fieldset class="min-w-0 border-2 border-ink-950 bg-white p-2.5">
+              <legend class="px-1 text-[0.65rem] font-black tracking-[0.04em] uppercase">
+                {role.label}
+              </legend>
+              <p class="text-[0.64rem] leading-4 font-semibold text-ink-500">{role.description}</p>
+              <div class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {#each role.optionIds as optionId (optionId)}
+                  {@const option = fontOption(optionId)}
+                  {@const selected = (fontSelections[selectionKey(role.id)] ?? role.defaultId) === optionId}
+                  <label
+                    class={`grid min-h-16 cursor-pointer grid-cols-[auto_1fr] items-center gap-2 border-2 border-ink-950 p-2 shadow-[2px_2px_0_#07111f] transition active:translate-x-0.5 active:translate-y-0.5 active:shadow-none ${selected ? 'bg-[#8be9ff]' : 'bg-[#fff7df] hover:bg-[#ffef5c]'}`}
+                    title={option.description}
+                  >
+                    <input
+                      class="sr-only"
+                      type="radio"
+                      name={`font-${specimen.id}-${role.id}`}
+                      value={option.id}
+                      checked={selected}
+                      onchange={() => selectFont(role.id, optionId)}
+                    />
+                    <span
+                      class="grid min-h-9 min-w-9 place-items-center border-2 border-ink-950 bg-white px-1 text-sm font-bold"
+                      style={`font-family:${option.stack}`}
+                      aria-hidden="true"
+                    >
+                      {option.sample}
+                    </span>
+                    <span class="min-w-0 truncate text-[0.62rem] font-black uppercase">{option.shortLabel}</span>
+                  </label>
+                {/each}
               </div>
-            {/each}
-          </div>
+            </fieldset>
+          {/each}
         </div>
       </div>
     {/if}
 
-    <div class="specimen-mode-panel flex flex-col gap-3 border-[3px] border-ink-950 bg-[#fff7df] p-3 shadow-[4px_4px_0_#07111f] sm:flex-row sm:items-center sm:justify-between">
-      <div>
-        <h4 class="text-xs font-black uppercase">Preview color mode</h4>
-        <p class="mt-1 text-[0.68rem] font-semibold text-ink-500">
-          Switch only this component between its light and dark implementations.
-        </p>
-      </div>
-      <button
-        type="button"
-        role="switch"
-        aria-label={`Toggle ${specimen.title} dark mode`}
-        aria-checked={colorMode === 'dark'}
-        onclick={() => (colorMode = colorMode === 'light' ? 'dark' : 'light')}
-        class={`grid min-h-12 w-full max-w-44 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-[3px] border-ink-950 px-3 text-xs font-black uppercase shadow-[3px_3px_0_#07111f] transition active:translate-x-0.5 active:translate-y-0.5 active:shadow-none sm:w-44 ${colorMode === 'dark' ? 'bg-[#172235] text-white' : 'bg-[#ffef5c] text-ink-950'}`}
-      >
-        <span class="inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap">
-          {#if colorMode === 'dark'}
-            <Moon class="size-4 shrink-0" aria-hidden="true" /> Dark
-          {:else}
-            <Sun class="size-4 shrink-0" aria-hidden="true" /> Light
-          {/if}
-        </span>
-        <span
-          class={`atlas-switch-track relative h-7 w-12 shrink-0 rounded-full border-2 transition-colors ${colorMode === 'dark' ? 'border-white bg-[#8be9ff]' : 'border-ink-950 bg-white'}`}
-          aria-hidden="true"
+    {#if !isTypographyLibrary}
+      <div class="specimen-mode-panel flex flex-col gap-3 border-[3px] border-ink-950 bg-[#fff7df] p-3 shadow-[4px_4px_0_#07111f] sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h4 class="text-xs font-black uppercase">Preview color mode</h4>
+          <p class="mt-1 text-[0.68rem] font-semibold text-ink-500">
+            Switch only this component between its light and dark implementations.
+          </p>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-label={`Toggle ${specimen.title} dark mode`}
+          aria-checked={colorMode === 'dark'}
+          onclick={() => (colorMode = colorMode === 'light' ? 'dark' : 'light')}
+          class={`grid min-h-12 w-full max-w-44 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-[3px] border-ink-950 px-3 text-xs font-black uppercase shadow-[3px_3px_0_#07111f] transition active:translate-x-0.5 active:translate-y-0.5 active:shadow-none sm:w-44 ${colorMode === 'dark' ? 'bg-[#172235] text-white' : 'bg-[#ffef5c] text-ink-950'}`}
         >
+          <span class="inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap">
+            {#if colorMode === 'dark'}
+              <Moon class="size-4 shrink-0" aria-hidden="true" /> Dark
+            {:else}
+              <Sun class="size-4 shrink-0" aria-hidden="true" /> Light
+            {/if}
+          </span>
           <span
-            class={`atlas-switch-thumb absolute top-1/2 left-1 size-5 -translate-y-1/2 rounded-full border-2 bg-white transition-transform duration-150 ${colorMode === 'dark' ? 'translate-x-5 border-ink-950' : 'translate-x-0 border-ink-950'}`}
-          ></span>
-        </span>
-      </button>
-    </div>
+            class={`atlas-switch-track relative h-7 w-12 shrink-0 rounded-full border-2 transition-colors ${colorMode === 'dark' ? 'border-white bg-[#8be9ff]' : 'border-ink-950 bg-white'}`}
+            aria-hidden="true"
+          >
+            <span
+              class={`atlas-switch-thumb absolute top-1/2 left-1 size-5 -translate-y-1/2 rounded-full border-2 bg-white transition-transform duration-150 ${colorMode === 'dark' ? 'translate-x-5 border-ink-950' : 'translate-x-0 border-ink-950'}`}
+            ></span>
+          </span>
+        </button>
+      </div>
+    {/if}
 
     {#if specimen.supportsAvailability}
       <div class="specimen-availability-panel flex flex-col gap-3 border-[3px] border-ink-950 bg-[#eefcff] p-3 shadow-[4px_4px_0_#07111f] sm:flex-row sm:items-center sm:justify-between">
@@ -284,8 +297,7 @@
     height={previewHeight}
     variantId={effectiveVariantId}
     {colorMode}
-    fontFamily={effectiveFontCss}
-    fontTarget={fontWorkbench.target}
+    {fontAssignments}
     {unavailable}
   />
 
